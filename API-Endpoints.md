@@ -1,6 +1,5 @@
 <a id="api-endpoint-reference"></a>
 
-Read this file directly; no Swagger UI or site build is required.
 See [API authentication and examples](API-Guide) and [all data models](API-Data-Models).
 The YAML blocks preserve the complete authored operation contract, including nested request schemas, defaults, enums and response codes.
 References beginning with `#/definitions/` name entries in the data-model reference.

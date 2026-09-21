@@ -192,12 +192,12 @@ Insert selected behavior through existing focused components and narrow props/ev
 For the workflow editor, upstream navigation and responsive/collapsible behavior must coexist with version, parameter, RBAC, and validation controls.
 For task details, keep upstream schedule/integration origin rendering while runner-attempt orchestration stays in `TaskRunnerDetails`.
 
-### Documentation Submodule
+<a id="documentation-submodule"></a>
 
-The root `docs` submodule points directly to `git@github.com:freefair/semaphore-ex.wiki.git`.
-The Wiki is the sole maintained English documentation source on `master`; no docs upstream remote is required.
-Merge, verify, and publish documentation first, then commit the resulting submodule pointer in the root repository.
-Never point the root repository at a documentation commit that is not reachable from the configured fork.
+### Wiki documentation
+
+Update the relevant Wiki pages when a merge changes documented product behavior.
+Use [Editing the Wiki](Editing-the-Wiki) for publication; product maintenance does not require a local documentation checkout.
 
 ## Merge Procedure
 
@@ -215,16 +215,15 @@ that prescribe rebasing do not override this repository policy.
    ```
 
 3. Read the exact ref records, seam/schema diffs, incoming migration decisions,
-   and root/docs conflict previews. Confirm ancestry and expected origin tips.
+   and product conflict previews. Confirm ancestry and expected origin tips.
    If local and origin tips differ, reconcile that explicitly before the sync.
 4. Create a clearly named local recovery branch at each pre-merge head. Keep
    recovery points until cleanup is explicitly authorized.
 5. Review incoming documentation changes and adapt relevant English content directly
    in the Wiki checkout. Verify, commit and publish its `master` branch once
    authorized; do not merge the retired docs fork.
-6. Read the remote docs head back, then merge the recorded root upstream SHA into
-   `develop` with `git merge --no-ff --no-commit <recorded-root-upstream-sha>`.
-   Point the submodule at the verified published docs commit.
+6. Merge the recorded product upstream SHA into `develop` with
+   `git merge --no-ff --no-commit <recorded-root-upstream-sha>`.
 7. Resolve each conflict against the relevant slice specs and current upstream
    behavior. Keep permissions, configured enablement, credentials, and durable
    lifecycle transitions authoritative.
@@ -261,7 +260,6 @@ npm --prefix web run test:unit
 go run github.com/go-task/task/v3/cmd/task@v3.53.1 build:edition
 docker build --check --file deployment/docker/server/Dockerfile .
 docker build --check --file deployment/docker/runner/Dockerfile .
-node tools/check-docs.mjs
 ```
 
 Run Go vet for both modules and lint every manually merged frontend file.
@@ -302,10 +300,7 @@ reviewed result. Push the merged history normally:
 git push origin develop:develop
 ```
 
-Inside the docs submodule, use `git push origin master:master`. Use
-`GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes'` for network Git operations.
-A normal push must be a fast-forward of the current remote history; never use force
-to get around a concurrent update.
+Wiki publication is independent of the product push.
 
 Read the remote branch SHA after the push and require exact equality with the local
 head. Wait for every required push-triggered workflow. Inspect failed job logs and

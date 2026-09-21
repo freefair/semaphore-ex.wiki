@@ -1,12 +1,12 @@
 <a id="configuration"></a>
 
-All configuration documentation is available as checked-in Markdown.
 Start with the loading guide and use the reference for exact parameter names.
 
 | Guide | Contents |
 |---|---|
 | [Configuration file](Configuration-File) | YAML and JSON, lookup order, server/runner examples, secrets, restart behavior |
 | [Environment variables](Environment-Variables) | Scalar, array and object values; override precedence |
+| [Feature flags](Feature-Flags) | Feature availability, enable switches and lifecycle controls, with links to each feature |
 | [Complete parameter reference](Configuration-Reference) | Every startup parameter, environment binding, type, default and meaning |
 | [Additional schemas](Configuration-Schemas) | Logger fields, encryption keys file, native and Docker bootstrap variables |
 | [CLI reference](CLI-Commands) | Command-line flags and defaults |
@@ -22,35 +22,9 @@ It replaces the former partial table so there is one authoritative list of names
 
 ## Feature controls
 
-The [generated reference](Configuration-Reference) lists startup configuration and boolean defaults, including flags inside named app and provider objects.
-A setting accepted by the parser is not necessarily an effective feature switch: legacy compatibility fields and unsupported values are identified in their descriptions.
-Optional infrastructure, configured policies, and permissions still determine whether an included feature can be used.
-
-Startup settings such as `ha.enabled`, `metrics.enabled`, file-log `enabled` flags, and alert-channel flags control their configured subsystem.
-Their defaults are `false`; enabling one still requires its destination, infrastructure, or per-task alert selection where applicable.
-`runner.enabled` supplies the initial enabled state during registration and does not start or stop a runner process.
-`teams.invites_enabled` controls invitation UI visibility, while backend project permissions remain authoritative; `teams.members_can_leave` currently has no runtime consumer.
-
-The `/api/info` feature booleans describe which implementations are included.
-For example, HA can be included while `ha.enabled` is `false`.
-The backend capability registry below has no generic `config.json` or environment-variable binding for its IDs:
-
-| Capability ID | Initial effective state | Where behavior is controlled |
-|---|---|---|
-| `lifecycle_test` | `disabled` without a saved row | Administrator-only contract fixture, configured through `/api/capabilities/lifecycle-test`; not a product switch. See [Capability lifecycle](Capability-Lifecycle). |
-| `runtime_secrets` | `active` without a saved row | Persisted administrator configuration through `/api/capabilities/runtime-secrets`. `active` grants read/write/execute; `read_only` grants read/execute; `disabled` and expired retain read only. See [Runtime secrets](Runtime-Secrets). |
-| `totp` | `disabled` without a saved row | Administrator TOTP lifecycle: `disabled`, `shadow`, `optional`, `required_selected`, or `required`. Legacy TOTP booleans do not select this rollout. See [TOTP lifecycle](TOTP-Capability-Lifecycle). |
-| `project_runners` | `active` | Runner registration, enabled state, project scope, and permissions. See [Runners](Runners). |
-| `ldap` | `active` capability; new providers are `disabled` | Each database-managed provider has `disabled`, `shadow`, `selected_users`, and `active` states. Legacy LDAP environment variables do not enable these providers. See [LDAP](LDAP). |
-| `workflow_triggers` | `active` | Trigger configuration, lifecycle, and project permissions. |
-| `project_roles` | `active` | Administrator/project role and membership rules. |
-| `execution_preflight` | `active` | Execution authorization and the reviewed plan. |
-| `deployment_windows` | `active` | Configured project deployment windows and policy. |
-| `policy_guardrails` | `active` | Configured rules and admission policy. |
-
-Capability access never replaces authenticated routes, role permissions, or resource ownership checks.
-State names are feature-specific: the `lifecycle_test` read-only example denies execution, whereas runtime-secret read-only mode intentionally permits existing resolution.
-Audit-webhook export is another persisted control: configure its endpoint and signing key in the administrator UI, then pause or resume delivery there. See [Audit webhook](Logs#audit-webhook).
+See [Feature flags](Feature-Flags) for the full list of reported feature flags, startup enable switches, compatibility fields and backend capabilities, with links to each feature.
+Reported availability, configured enablement and user permissions are separate controls.
+A feature can be included while disabled or unconfigured on a particular instance.
 
 <a id="frequently-asked-questions"></a>
 <a id="1-how-to-configure-a-public-url-for-semaphore-ui"></a>

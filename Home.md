@@ -1,8 +1,5 @@
 <a id="semaphore-ex-documentation"></a>
 
-These Markdown files are the documentation. Read them in GitHub or any local Markdown viewer.
-No documentation server, Node dependencies, compilation or website is required.
-
 ## Quick start
 
 Read [Getting started](Getting-Started) to install Semaphore and run a first task.
@@ -34,6 +31,4 @@ For an existing server, start with the [complete configuration reference](Config
 
 ## All pages
 
-[Complete page index](Contents) lists every English guide, reference, design document and plan.
-This Wiki is the sole maintained documentation source.
-Edit pages here or through the product repository's `docs` checkout of this same Wiki repository.
+[Complete page index](Contents) lists the guides and references.

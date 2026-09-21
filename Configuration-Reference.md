@@ -12,12 +12,10 @@ They have no individual environment variables.
 Boolean defaults describe an omitted value in normal startup configuration;
 they do not imply that a parsed compatibility setting controls the running feature.
 
-This reference documents the configuration contract of Semaphore EX.
 See [Configuration](Configuration) for loading options and
 [Feature controls](Configuration#feature-controls) for the distinction
 between startup settings, persisted capability lifecycles, and permission checks.
 
-Maintain this Markdown reference directly alongside configuration changes.
 See [Loading and examples](Configuration-File) for precedence,
 required deployment values and YAML examples, and [Additional configuration schemas](Configuration-Schemas)
 for logger members, the encryption keys file, bootstrap environment variables and runtime settings.

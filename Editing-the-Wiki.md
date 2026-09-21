@@ -1,49 +1,34 @@
 <a id="maintain-the-wiki-documentation"></a>
 
-## Quick start
+## Edit a page
 
-The GitHub Wiki is the only maintained English documentation source.
-The product's `docs` submodule is a checkout of this same Wiki Git repository.
-
-From the product checkout:
-
-```bash
-GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git submodule update --init docs
-node tools/check-docs.mjs
-```
-
-Read or edit Markdown directly; no documentation application or site build exists.
-
-## Edit and publish
-
-1. Confirm the Wiki remote is `git@github.com:freefair/semaphore-ex.wiki.git` and inspect `git -C docs status` before switching revisions.
-2. Fetch the Wiki's `master` branch with `GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git -C docs fetch origin master`.
-3. On a clean checkout, use `git -C docs switch master` and `git -C docs merge --ff-only origin/master`; on a fresh detached clone use `git -C docs switch -c master --track origin/master` if the local branch is absent.
-4. Edit a page, or edit it through GitHub's Wiki editor and fetch that commit locally.
-5. Run `node tools/check-docs.mjs` from the product repository. Update the relevant Markdown reference when a configuration, CLI or API contract changes.
-6. Commit changes in the Wiki checkout and publish with `GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git -C docs push origin HEAD:master`.
-7. Stage and commit the product's updated `docs` pointer, then publish the product branch.
-
-Use a repository-local author identity and normal fast-forward pushes.
-Keep uncommitted edits when adopting a newer Wiki revision; resolve conflicts rather than resetting them.
+1. Open the page in the [Semaphore EX Wiki](https://github.com/freefair/semaphore-ex/wiki).
+2. Select **Edit** and update the English content.
+3. Use **Preview** to check headings, lists, tables and links.
+4. Enter an edit message and select **Save Page**.
 
 ## Page names and links
 
-Use unique root-level Markdown filenames such as `Configuration.md`.
-Link to `[Configuration](Configuration)` inside the Wiki.
-GitHub renders the page title from its filename. Start the body with introductory text and use `##` for sections; omit a duplicate `#` title. Preserve a stable custom anchor with a separate HTML anchor if needed.
-Maintain `_Sidebar.md` directly as Markdown, using short link labels and nested `<details>` sections grouped by reader task. Add each page to its relevant sidebar group and to [Contents](Contents). Keep implementation plans and architecture records collapsed under Development. The native alphabetical Pages list is a supplementary search index.
-Store images under `static/` and link using the Wiki's raw GitHub asset URL.
+Choose a short, descriptive page name, such as `Feature-Flags` or `OIDC-Keycloak`.
+GitHub displays the page name as its title; start the body with introductory text or `##` sections.
+Use `[Feature flags](Feature-Flags)` for a page link and append a heading anchor when linking to a section.
+Keep existing anchors when changing headings that other pages link to.
 
-## Reference pages
+## Navigation
 
-Edit configuration, CLI, API endpoint and API model references directly as Markdown.
-Update defaults, field descriptions, examples and links alongside contract changes.
-`task docs:check` only reads files to check links, anchors and Markdown formatting.
-There is no reference generation, compilation or frontend build in the documentation workflow.
+Maintain `_Sidebar.md` as a Markdown link list with indented subtopics.
+Add user guides and references to [Contents](Contents) and the relevant sidebar topic.
+Architecture decision records and implementation plans remain outside both navigation lists.
+Preserve the user's sidebar organization when updating link targets.
 
-## Prior hosting
+## Reference maintenance
 
-The separate documentation fork is no longer checked out or synchronized.
-Its GitHub Pages publication at the former project-site path is disabled.
-No scheduled mirroring workflow or publishing credential is required.
+Update parameter names, defaults, behavior and examples when their implementation changes.
+Keep [Feature flags](Feature-Flags) aligned with reported flags, startup configuration and capability lifecycle controls.
+Check links and preview the affected pages before saving.
+
+## Git editing
+
+For bulk edits, use a temporary checkout of `git@github.com:freefair/semaphore-ex.wiki.git` on `master`.
+Fetch the current remote state before editing and publish with a normal fast-forward push.
+Documentation publication is independent of the product repository.

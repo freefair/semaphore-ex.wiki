@@ -1,8 +1,8 @@
 <a id="complete-documentation-index"></a>
 
-Every page below is a directly readable Markdown file.
+<a id="introduction"></a>
 
-## introduction
+## Introduction
 
 - [Introduction](Introduction)
 - [Architecture](Architecture)
@@ -11,11 +11,15 @@ Every page below is a directly readable Markdown file.
 - [Security model](Security-Model)
 - [What is Semaphore](What-Is-Semaphore)
 
-## getting-started
+<a id="getting-started"></a>
+
+## Getting started
 
 - [Get Started](Getting-Started)
 
-## admin-guide
+<a id="admin-guide"></a>
+
+## Administration
 
 - [Admin Guide](Administration)
 - [Authentication](Authentication)
@@ -74,7 +78,9 @@ Every page below is a directly readable Markdown file.
 - [🔐 Security](Security)
 - [Upgrading](Upgrading)
 
-## user-guide
+<a id="user-guide"></a>
+
+## User guide
 
 - [User Guide](User-Guide)
 - [Your account](Your-Account)
@@ -125,7 +131,11 @@ Every page below is a directly readable Markdown file.
 - [Teams](Teams)
 - [Workflows](Workflows)
 
-## reference
+<a id="reference"></a>
+
+## Reference
+
+- [Feature flags](Feature-Flags)
 
 - [Reference](Reference)
 - [API endpoint reference](API-Endpoints)
@@ -141,33 +151,16 @@ Every page below is a directly readable Markdown file.
 - [Additional configuration schemas](Configuration-Schemas)
 - [Configuration options](Configuration-Reference)
 
-## faq
+<a id="faq"></a>
+
+## Troubleshooting
 
 - [Troubleshooting](Troubleshooting)
 
-## developer-guide
+<a id="developer-guide"></a>
 
-- [ADR 0001: Preserve the Replaceable Enhanced Module Boundary](ADR-0001-Module-Boundary)
-- [ADR 0002: Make Capabilities Backend-Authoritative](ADR-0002-Backend-Capabilities)
-- [ADR 0003: Keep SQL Authoritative and Use Redis for HA Coordination](ADR-0003-SQL-and-Redis)
-- [ADR 0004: Encrypt and Version Terraform HTTP State](ADR-0004-Terraform-State)
-- [ADR 0005: Snapshot and Reconcile Workflow Runs](ADR-0005-Workflow-Snapshots)
-- [ADR 0006: Resolve Secret References at Execution Time](ADR-0006-Runtime-Secrets)
-- [ADR 0007: Generate Executor Workloads from Policy](ADR-0007-Executor-Policy)
-- [ADR 0008: Use IANA Schedule Timezones and Backend Occurrences](ADR-0008-Schedule-Timezones)
-- [ADR 0009: Store Initial Bounded Artifacts in SQL](ADR-0009-Artifact-Storage)
-- [ADR 0010: Ship One Full-Featured Product](ADR-0010-Single-Product)
-- [ADR 0011: Merge Reference Navigation with Product Contracts](ADR-0011-Reference-Integration)
-- [ADR 0012: Share Task Repository SSH Identities](ADR-0012-SSH-Identities)
-- [ADR 0013: Use One Reference for Duration Labels](ADR-0013-Duration-Labels)
-- [ADR 0014: Keep Build Cache with Published Images](ADR-0014-Image-Build-Cache)
-- [ADR 0015: Preserve Upstream Process Cancellation](ADR-0015-Process-Cancellation)
-- [ADR 0016: Separate Audit Retry and Transport Tests](ADR-0016-Audit-Retry-Tests)
-- [ADR 0017: Preserve Git SSH Host Policy During Command Construction](ADR-0017-SSH-Host-Policy)
-- [ADR 0018: Support Numeric EX Release Components](ADR-0018-Release-Numbering)
-- [ADR 0019: Preserve Generated SSH Key Contracts During Upstream Sync](ADR-0019-SSH-Key-Contracts)
-- [ADR 0020: Document Effective Feature Controls](ADR-0020-Feature-Controls)
-- [ADR 0021: Publish plain Markdown documentation](ADR-0021-Plain-Markdown)
+## Development
+
 - [Audit Webhook Export](Audit-Webhook-Export)
 - [Capability Lifecycle](Capability-Lifecycle)
 - [Debug Log Filtering](Debug-Log-Filtering)
@@ -183,68 +176,6 @@ Every page below is a directly readable Markdown file.
 - [LDAP Capability Lifecycle](LDAP-Capability-Lifecycle)
 - [Migration Policy](Migration-Policy)
 - [OIDC Group Mapping](OIDC-Group-Mapping)
-- [Feature Branch Assessment](Feature-Branch-Assessment)
-- [Product Feature Scope](Product-Feature-Scope)
-- [Product Implementation Plan](Product-Implementation-Plan)
-- [Slice 001 — Module Compatibility Contract](Slice-001-Core-Contract)
-- [Slice 002 — Historical Build Compatibility](Slice-002-Dual-Build)
-- [Slice 003 — Backend Capabilities Control Activation and Downgrade](Slice-003-Capability-Lifecycle)
-- [Slice 004 — Enhanced Migrations Are Verified Across SQL Dialects](Slice-004-Migration-Matrix)
-- [Slice 005 — Enhanced Features Inherit Security and Observability Guards](Slice-005-Security-Observability)
-- [Slice 010 — A Project Administrator Registers an Isolated Runner](Slice-010-Project-Runner-Registration)
-- [Slice 011 — A Project Administrator Manages Runner Lifecycle](Slice-011-Runner-Lifecycle)
-- [Slice 012 — Operators See Runner Health and Task History](Slice-012-Runner-Health-History)
-- [Slice 013 — Lost Runner Assignments Reach a Deterministic Result](Slice-013-Runner-Reconciliation)
-- [Slice 014 — A Task Is Routed by Runner Tags with an Explanation](Slice-014-Tag-Placement)
-- [Slice 015 — A Template Selects the Runner Executor Image](Slice-015-Executor-Image)
-- [Slice 016 — Runner Registration Enforces an Explicit Secure Mode](Slice-016-Runner-Secure-Mode)
-- [Slice 020 — Persisted Task Summary](Slice-020-Task-Summary)
-- [Slice 021 — Structured File Logs](Slice-021-Structured-File-Logs)
-- [Slice 022 — Audit Webhook Export](Slice-022-Audit-Webhook-Export)
-- [Slice 023 — Debug Log Filtering](Slice-023-Debug-Log-Filter)
-- [Slice 024 — Vault and OpenBao Runtime Secrets](Slice-024-Vault-OpenBao-Runtime)
-- [Slice 025 — Managed Secret Storage](Slice-025-Secret-Storage-Management)
-- [Slice 026 — TOTP Capability Lifecycle](Slice-026-TOTP-Capability)
-- [Slice 027 — LDAP Capability Lifecycle](Slice-027-LDAP-Capability)
-- [Slice 030 — Workflow Editor and Validation](Slice-030-Workflow-Editor-Validation)
-- [Slice 031 — Linear Workflow Run](Slice-031-Workflow-Linear-Run)
-- [Slice 032 — Conditional Parallel Workflow](Slice-032-Workflow-Conditional-Parallel)
-- [Slice 033 — Workflow Artifacts](Slice-033-Workflow-Artifacts)
-- [Slice 034 — Workflow Parameters and Node Overrides](Slice-034-Workflow-Parameters-Overrides)
-- [Slice 035 — Workflow Triggers](Slice-035-Workflow-Triggers)
-- [Slice 036 — Workflow Approvals](Slice-036-Workflow-Approvals)
-- [Slice 037 — Workflow Reconciliation](Slice-037-Workflow-Reconciliation)
-- [Slice 040 — HA Cluster Dashboard](Slice-040-HA-Cluster-Dashboard)
-- [Slice 041 — Cross-Node Coordination](Slice-041-HA-Cross-Node-Coordination)
-- [Slice 042 — HA Task Recovery](Slice-042-HA-Task-Recovery)
-- [Slice 043 — HA Workflow Progression](Slice-043-HA-Workflows)
-- [Slice 044 — HA Resilience Verification](Slice-044-HA-Resilience)
-- [Slice 045 — Custom Project Roles](Slice-045-Project-Roles)
-- [Slice 046 — Global and Template Roles](Slice-046-Global-Template-Roles)
-- [Slice 047 — LDAP Group Mapping](Slice-047-LDAP-Group-Mapping)
-- [Slice 048 — OIDC Group Mapping](Slice-048-OIDC-Group-Mapping)
-- [Slice 050 — Docker Executor](Slice-050-Docker-Executor)
-- [Slice 051 — Docker Executor Hardening](Slice-051-Docker-Executor-Hardening)
-- [Slice 052 — Kubernetes Executor](Slice-052-Kubernetes-Executor)
-- [Slice 053 — Kubernetes Executor Hardening](Slice-053-Kubernetes-Executor-Hardening)
-- [Slice 054 — Workflow RBAC and Role Approvals](Slice-054-Workflow-RBAC-Approvals)
-- [Slice 055 — Workflow Versions and Cross-Project References](Slice-055-Workflow-Versions-Cross-Project)
-- [Slice 056 — Notification Governance](Slice-056-Notification-Governance)
-- [Slice 057 — PagerDuty Delivery](Slice-057-PagerDuty)
-- [Slice 058 — Opsgenie Delivery](Slice-058-Opsgenie)
-- [Slice 059 — ServiceNow Delivery](Slice-059-ServiceNow)
-- [Slice 060 — Global Credential Grants](Slice-060-Global-Credential-Grants)
-- [Slice 061 — Credential Resolution and Audit](Slice-061-Credential-Resolution-Audit)
-- [Slice 062 — Server-Generated SSH Keys](Slice-062-Generated-SSH-Keys)
-- [Slice 063 — Template Search](Slice-063-Template-Search)
-- [Slice 064 — Per-Schedule Timezones](Slice-064-Schedule-Timezones)
-- [Slice 070 — Execution Preflight Preview](Slice-070-Preflight-Preview)
-- [Slice 071 — Deployment Windows](Slice-071-Deployment-Windows)
-- [Slice 072 — Policy Guardrails](Slice-072-Policy-Guardrails)
-- [Slice 073 — Signed Webhooks](Slice-073-Signed-Webhooks)
-- [Slice 074 — Artifact Retention and Provenance](Slice-074-Artifact-Retention)
-- [Product Implementation Slices](Implementation-Slices)
-- [Current Slice](Implementation-Status)
 - [Full-Product Upstream Maintenance](Upstream-Maintenance)
 - [Options for Faster Upstream Updates](Upstream-Update-Options)
 - [Policy Guardrails](Policy-Guardrails)
@@ -280,4 +211,3 @@ Every page below is a directly readable Markdown file.
 ## Documentation maintenance
 
 - [Maintain the Wiki documentation](Editing-the-Wiki)
-- [ADR 0022: Use the product Wiki as the documentation source](ADR-0022-Canonical-Wiki)

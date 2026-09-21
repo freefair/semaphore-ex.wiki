@@ -18,6 +18,7 @@
   - [Snap (deprecated)](Snap-Installation)
   - [Upgrading](Upgrading)
 - [Configuration](Configuration)
+  - [Feature flags](Feature-Flags)
   - [All configuration parameters](Configuration-Reference)
   - [Additional schemas](Configuration-Schemas)
   - [Configuration file](Configuration-File)

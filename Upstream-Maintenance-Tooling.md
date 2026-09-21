@@ -35,7 +35,7 @@ compiles through embedding, but fails both the inventory check and the behavior 
 
 The application repository provides:
 
-- `tools/upstream-sync/preflight.sh`: exact root/docs ref capture, optional fetch,
+- `tools/upstream-sync/preflight.sh`: exact product ref capture, optional fetch,
   upstream seam and migration diffs, explicit incoming migration decisions, and
   isolated merge conflict previews. Staged and unstaged inputs have retained binary patches and fingerprints; untracked source must be staged first. It does not change branch tips or worktrees.
 - `tools/upstream-sync/verify.sh`: ordered local verification with retained logs,
@@ -48,16 +48,8 @@ Semantic conflict decisions remain with the maintainer. A clean textual merge or
 a recorded resolution is not evidence that permissions, lifecycle behavior, or
 persistence contracts survived.
 
-## Documentation verification
+## Wiki updates
 
-Documentation is published as directly readable Markdown; see [ADR 0021](ADR-0021-Plain-Markdown).
-From the product repository run:
-
-```bash
-node tools/check-docs.mjs
-task docs:check
-```
-
-The checker validates file links, anchors, page-index coverage and absence of site-only syntax or vendor-site dependencies.
-There is no locale compilation, documentation server, package installation or site deployment.
-Reference generation is an optional maintainer operation whose Markdown output remains committed.
+Update the relevant Wiki guides when product behavior changes.
+Follow [Editing the Wiki](Editing-the-Wiki) for editing and publication.
+Documentation publication is independent of product builds and their verification gates.
