@@ -32,7 +32,7 @@ Keep uncommitted edits when adopting a newer Wiki revision; resolve conflicts ra
 Use unique root-level Markdown filenames such as `Admin-Guide-Configuration.md`.
 Link to `[Configuration](Admin-Guide-Configuration)` inside the Wiki.
 GitHub renders the page title from its filename. Start the body with introductory text and use `##` for sections; omit a duplicate `#` title. Preserve a stable custom anchor with a separate HTML anchor if needed.
-GitHub provides the native searchable Pages navigation. Add each new page to [Contents](Contents) for grouped navigation; no custom sidebar is maintained.
+Maintain `_Sidebar.md` directly as Markdown, using short link labels and nested `<details>` sections grouped by reader task. Add each page to its relevant sidebar group and to [Contents](Contents). Keep implementation plans and architecture records collapsed under Development. The native alphabetical Pages list is a supplementary search index.
 Store images under `static/` and link using the Wiki's raw GitHub asset URL.
 
 ## Reference pages

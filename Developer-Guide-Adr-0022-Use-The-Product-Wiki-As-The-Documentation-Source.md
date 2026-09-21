@@ -22,7 +22,10 @@ source, not synchronized copies.
 Keep page filenames globally unique and use Wiki page links without `.md`.
 Store referenced images in the Wiki's `static` directory.
 Maintain references directly as Markdown. Remove documentation generators and their pipeline dependencies.
-GitHub supplies page titles and native navigation; omit duplicate body titles and a custom sidebar.
+GitHub supplies page titles; omit duplicate body titles.
+Maintain a complete, hand-authored `_Sidebar.md` with short labels and collapsible topic groups.
+The native alphabetical list of 254 pages is not a usable primary navigation: it hides subject relationships and truncates long names.
+Group guides by reader task and keep developer internals, decisions and implementation plans under collapsed Development sections.
 The product's Markdown checker validates the Wiki files without compiling them.
 
 A mirror of the previous docs repository is explicitly rejected.
