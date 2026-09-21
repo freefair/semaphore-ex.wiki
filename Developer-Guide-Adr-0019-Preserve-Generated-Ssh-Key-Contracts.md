@@ -7,7 +7,7 @@ Accepted
 ## Context
 
 Upstream adds server-generated SSH keys through a `generate_ssh_key` flag on generic access-key create and update requests.
-The full product already implements [Slice 062](Developer-Guide-Plans-Pro-Slices-062-Generated-Ssh-Keys) through dedicated generation and rotation endpoints.
+The full product already implements [Slice 062](Developer-Guide-Plans-Implementation-Slices-062-Generated-Ssh-Keys) through dedicated generation and rotation endpoints.
 Its contract includes Ed25519 by default, explicit RSA-3072 compatibility, confirmation before rotation, encrypted persistence, public fingerprints, and audited changes.
 Merging both request paths would create competing lifecycle and response contracts for the same credential.
 

@@ -86,7 +86,7 @@
   - [x] Preserve shipped migration IDs and append upstream schema additions
   - [x] Publish multilingual full-product documentation and verify canonical security fallbacks
   - [x] Verify durable delay transitions, immutable template directories, and local release gates
-  - [x] Assess [future update options](Developer-Guide-Plans-Pro-Slices-Upstream-Update-Options) without changing the maintenance strategy
+  - [x] Assess [future update options](Developer-Guide-Plans-Implementation-Slices-Upstream-Update-Options) without changing the maintenance strategy
 
 - [x] Maintenance — Rebase full-product fork onto upstream `develop`
   - [x] Diagnose and fix the pre-existing red Full Product Build and Dev pipelines

@@ -1,6 +1,6 @@
 <a id="slice-002--historical-build-compatibility"></a>
 
-The original dual-build acceptance record below is historical. Semaphore EX now ships one full-featured build, as defined by [ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product) and the [build guide](Developer-Guide-Edition-Builds). The disabled upstream implementation is compatibility scaffolding, not a release artifact.
+The original dual-build acceptance record below is historical. Semaphore EX now ships one full-featured build, as defined by [ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product) and the [build guide](Developer-Guide-Product-Builds). The disabled upstream implementation is compatibility scaffolding, not a release artifact.
 
 | Field | Value |
 |---|---|

@@ -2,7 +2,8 @@
 
 ## Status
 
-Reference-generation workflow superseded by [ADR 0022](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source); other decisions remain applicable.
+Superseded for documentation publication by [ADR 0022](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source).
+The decisions below record the former workflow; current documentation is manually edited English Wiki Markdown.
 
 ## Context
 

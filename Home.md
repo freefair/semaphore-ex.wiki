@@ -17,9 +17,9 @@ For an existing server, start with the [complete configuration reference](Refere
 | Daily use | [User guide](User-Guide), [projects](User-Guide-Projects), [templates](User-Guide-Task-Templates), [tasks](User-Guide-Tasks) |
 | Operations | [Runners](Admin-Guide-Runners), [HA](Admin-Guide-Ha), [logs](Admin-Guide-Logs), [metrics](Admin-Guide-Metrics), [upgrades](Admin-Guide-Upgrading) |
 | Reference | [Every configuration parameter](Reference-Configuration), [additional schemas and Docker variables](Reference-Configuration-Schemas), [CLI](Reference-Cli-Commands), [API](Reference-Api) |
-| Product | [Included capabilities](Editions), [workflows](User-Guide-Workflows), [roles](User-Guide-Rbac) |
+| Product | [Included capabilities](Product-Capabilities), [workflows](User-Guide-Workflows), [roles](User-Guide-Rbac) |
 | Troubleshooting | [FAQ](Faq-Troubleshooting) |
-| Development | [All developer guides](CONTENTS#developer-guide), [architecture decisions](CONTENTS#developer-guide) |
+| Development | [All developer guides](Contents#developer-guide), [architecture decisions](Contents#developer-guide) |
 
 <a id="guides-by-tool"></a>
 

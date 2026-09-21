@@ -1,7 +1,7 @@
 <a id="upstream-maintenance-tooling"></a>
 
 The full-product fork uses repository-owned maintenance inventories and commands.
-The operational policy is [Full-Product Upstream Maintenance](Developer-Guide-Plans-Pro-Slices-Upstream-Maintenance).
+The operational policy is [Full-Product Upstream Maintenance](Developer-Guide-Plans-Implementation-Slices-Upstream-Maintenance).
 The executable input reference is `maintenance/README.md` in the application repository.
 
 ## Migration Identity

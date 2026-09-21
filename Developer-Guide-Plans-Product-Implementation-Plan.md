@@ -3,7 +3,7 @@
 Semaphore EX ships one full-featured product. Implemented features are included without commercial plans, activation or subscription quotas.
 Configuration, authorization and operational readiness determine whether a feature can run.
 
-This page replaces the initial delivery-model comparison. The implementation record is maintained in the [slice index](Developer-Guide-Plans-Pro-Slices) and [delivery status](Developer-Guide-Plans-Pro-Slices-STATUS).
+This page replaces the initial delivery-model comparison. The implementation record is maintained in the [slice index](Developer-Guide-Plans-Implementation-Slices) and [delivery status](Developer-Guide-Plans-Implementation-Slices-STATUS).
 
 ## Architecture
 
@@ -12,17 +12,17 @@ Shared types, routes and migrations remain in the root module; feature implement
 The `pro/` import path and disabled upstream implementation are compatibility details, not separate supported products.
 SQL is the durable authority; Redis supports coordination where configured.
 
-See [the product build model](Developer-Guide-Edition-Builds), [module contracts](Developer-Guide-Enhanced-Module-Contract), and [ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product).
+See [the product build model](Developer-Guide-Product-Builds), [module contracts](Developer-Guide-Enhanced-Module-Contract), and [ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product).
 
 ## Capabilities and delivery
 
-Use [Product capabilities](Editions) for the supported feature overview and the [configuration reference](Reference-Configuration) for configuration parameters.
-The [implementation slices](Developer-Guide-Plans-Pro-Slices) retain detailed acceptance criteria and dependencies for runners, workflows, roles, secrets, high availability, auditing and execution policy.
-The [delivery status](Developer-Guide-Plans-Pro-Slices-STATUS) records later additions and completed work; old selection checkboxes are not an availability matrix.
+Use [Product capabilities](Product-Capabilities) for the supported feature overview and the [configuration reference](Reference-Configuration) for configuration parameters.
+The [implementation slices](Developer-Guide-Plans-Implementation-Slices) retain detailed acceptance criteria and dependencies for runners, workflows, roles, secrets, high availability, auditing and execution policy.
+The [delivery status](Developer-Guide-Plans-Implementation-Slices-STATUS) records later additions and completed work; old selection checkboxes are not an availability matrix.
 
 ## Maintenance
 
-Follow the [upstream maintenance runbook](Developer-Guide-Plans-Pro-Slices-Upstream-Maintenance) for contract changes and merges.
+Follow the [upstream maintenance runbook](Developer-Guide-Plans-Implementation-Slices-Upstream-Maintenance) for contract changes and merges.
 Preserve shipped migrations, backend permissions and configured feature controls.
 Edit the [Wiki documentation](Developer-Guide-Documentation) directly when behavior changes.
 

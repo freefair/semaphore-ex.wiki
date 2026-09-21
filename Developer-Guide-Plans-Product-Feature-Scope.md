@@ -5,9 +5,9 @@ All implemented capabilities are included; administrators configure optional int
 
 ## Current scope
 
-- [Product capabilities](Editions) describes the available feature groups.
-- [Delivery status](Developer-Guide-Plans-Pro-Slices-STATUS) records implemented work and later additions.
-- [Implementation slices](Developer-Guide-Plans-Pro-Slices) retain the engineering contracts and acceptance criteria.
+- [Product capabilities](Product-Capabilities) describes the available feature groups.
+- [Delivery status](Developer-Guide-Plans-Implementation-Slices-STATUS) records implemented work and later additions.
+- [Implementation slices](Developer-Guide-Plans-Implementation-Slices) retain the engineering contracts and acceptance criteria.
 - [Configuration options](Reference-Configuration) documents settings and their runtime meaning.
 
 ## Planning new work

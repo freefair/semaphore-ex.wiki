@@ -19,7 +19,7 @@ that.
 | [Architecture](Introduction-Architecture) | The server, the database, the file cache, runners, and executors. |
 | [Core concepts](Introduction-Concepts) | Projects, resources, templates, and tasks, plus a glossary of every term the UI uses. |
 | [Security model](Introduction-Security-Model) | Trust boundaries, who can cause code to run, and what is encrypted. |
-| [Product capabilities](Editions) | Included features, configuration controls, and unimplemented capabilities. |
+| [Product capabilities](Product-Capabilities) | Included features, configuration controls, and unimplemented capabilities. |
 | [Prerequisites](Introduction-Prerequisites) | The host, database, network access, and credentials to prepare. |
 
 <a id="where-to-start"></a>

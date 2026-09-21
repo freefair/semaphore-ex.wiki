@@ -1,6 +1,6 @@
 <a id="options-for-faster-upstream-updates"></a>
 
-The regular-merge option is adopted by the [maintenance procedure](Developer-Guide-Plans-Pro-Slices-Upstream-Maintenance).
+The regular-merge option is adopted by the [maintenance procedure](Developer-Guide-Plans-Implementation-Slices-Upstream-Maintenance).
 The ownership ledger, contract checks, assessment tooling, and measured documentation
 build policy are described in [maintenance tooling](Developer-Guide-Upstream-Maintenance-Tooling).
 The comparison below preserves the reasoning behind that choice.

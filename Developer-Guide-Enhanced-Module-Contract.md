@@ -17,7 +17,7 @@ The executable contract is versioned independently from product releases.
 An implementation is compatible only when its `CompatibilityVersion` equals the core `CoreContractVersion`.
 Changing an interface, constructor signature, response contract, or shared record requires a contract-version decision and synchronized contract tests in both repositories.
 Release artifacts additionally record the exact core and enhanced source revisions; the semantic contract version is not a substitute for those immutable revisions.
-See [Reproducible Edition Builds](Developer-Guide-Edition-Builds) for the build, artifact, and runtime identity contracts.
+See [Reproducible Edition Builds](Developer-Guide-Product-Builds) for the build, artifact, and runtime identity contracts.
 See [Capability Lifecycle](Developer-Guide-Capability-Lifecycle) for backend enforcement, state semantics, and downgrade behavior.
 See [Project Runner Registration](Developer-Guide-Project-Runner-Registration) for the first project-runner consumer of this contract.
 See [Project Runner Lifecycle](Developer-Guide-Project-Runner-Lifecycle) for safe mutations, assignment conflicts, cache acknowledgement, and historical attribution.
@@ -29,10 +29,10 @@ See [Project Runner Executor Images](Developer-Guide-Project-Runner-Executor-Ima
 See [Docker Executor](Developer-Guide-Docker-Executor) for runner-side Docker configuration, task bundle boundaries, lifecycle behavior, and daemon trust limitations.
 See [Audit Webhook Export](Developer-Guide-Audit-Webhook-Export) for the versioned envelope, transactional outbox, delivery policy, and administration contract.
 See [Signed Webhooks](Developer-Guide-Signed-Webhooks) for canonical HMAC bytes, receiver verification, durable replay identity, current/next rotation, and redacted history.
-See [Notification Governance](Developer-Guide-Plans-Pro-Slices-056-Notification-Governance) for provider-neutral routing, source-owned outbox transactions, delivery lifecycle, permissions, and adapter boundaries.
-See [PagerDuty Delivery](Developer-Guide-Plans-Pro-Slices-057-Pagerduty) for the fixed regional Events API v2 transport, PD-CEF mapping, deduplication, and provider-result policy.
-See [Opsgenie Delivery](Developer-Guide-Plans-Pro-Slices-058-Opsgenie) for fixed regional Alert API v2 transport, typed responders, asynchronous request tracking, alias deduplication, and close semantics.
-See [ServiceNow Delivery](Developer-Guide-Plans-Pro-Slices-059-Servicenow) for the restricted incident Table API transport, exact record identity, lifecycle reconciliation, and field allow-list.
+See [Notification Governance](Developer-Guide-Plans-Implementation-Slices-056-Notification-Governance) for provider-neutral routing, source-owned outbox transactions, delivery lifecycle, permissions, and adapter boundaries.
+See [PagerDuty Delivery](Developer-Guide-Plans-Implementation-Slices-057-Pagerduty) for the fixed regional Events API v2 transport, PD-CEF mapping, deduplication, and provider-result policy.
+See [Opsgenie Delivery](Developer-Guide-Plans-Implementation-Slices-058-Opsgenie) for fixed regional Alert API v2 transport, typed responders, asynchronous request tracking, alias deduplication, and close semantics.
+See [ServiceNow Delivery](Developer-Guide-Plans-Implementation-Slices-059-Servicenow) for the restricted incident Table API transport, exact record identity, lifecycle reconciliation, and field allow-list.
 See [Debug Log Filtering](Developer-Guide-Debug-Log-Filtering) for per-instance matching, reload, structured debug output, and diagnostics.
 See [Deployment Windows](Developer-Guide-Deployment-Windows) for deterministic project admission, durable blocked occurrences, emergency overrides, governance, and bounded audit provenance.
 See [Policy Guardrails](Developer-Guide-Policy-Guardrails) for bounded declarative execution policy, immutable global/project revisions, atomic admission, and governance.
