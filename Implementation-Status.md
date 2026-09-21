@@ -1,0 +1,186 @@
+<a id="current-slice"></a>
+
+- [x] Maintenance — Effective feature-flag documentation
+  - [x] Distinguish parsed configuration, persisted lifecycle, and authorization controls
+  - [x] Document boolean defaults and named application/provider flags in the configuration reference
+  - [x] Verify all twelve audit findings, rendered reference, and locale fallbacks
+
+- [x] Maintenance — Upstream generated SSH key compatibility
+  - [x] Preserve dedicated generation and confirmed rotation, encrypted persistence, and public metadata
+  - [x] Adopt image-only dependency installation while retaining product build metadata
+  - [x] Complete focused, browser, Terra, and retained full-product gates
+  - [x] Publish verified documentation and application commits after approval
+
+- [x] Maintenance — Git SSH command construction
+  - [x] Emit one SSH executable and share host-key options across both Git command builders
+  - [x] Use the documented known-hosts fallback while preserving the configured verification mode
+  - [x] Verify command arguments and retain task-scoped identity regressions ([ADR 0017](ADR-0017-SSH-Host-Policy))
+
+- [x] Maintenance — Deterministic audit retry regression
+  - [x] Separate service retry outcomes from TLS scheduling and transport timeout classification
+  - [x] Retain signed HTTPS delivery, stable event identity, authorization, and durable attempt assertions
+  - [x] Preserve production deadlines and retry behavior ([ADR 0016](ADR-0016-Audit-Retry-Tests))
+
+- [x] Maintenance — Upstream process cancellation compatibility
+  - [x] Preserve synchronized cancellation, process-group cleanup, and graceful-stop finalization
+  - [x] Keep SQL-authoritative task admission and task-scoped SSH cleanup
+  - [x] Adapt cancellation fixtures to the fork's waiting-state and public stop contracts
+  - [x] Retain the generated frontend placeholder and translated quickstart video
+
+- [x] Maintenance — Independent release image caches
+  - [x] Keep cache metadata with each published server or runner image
+  - [x] Avoid Docker writes to the shared Actions cache quota
+  - [x] Preserve cold-cache fallback and fatal build/push errors
+  - [x] Keep manual Beta dry runs import-only
+
+- [x] Task-scoped Repository SSH identity
+  - [x] Offer Repository and Inventory SSH identities through one task agent
+  - [x] Preserve Inventory host authentication and Repository clone behavior
+  - [x] Cover requirements, all task apps, remote runners and container execution
+  - [x] Verify nested Git authentication and cleanup after failure or cancellation
+  - [x] Support project defaults, always-included keys and template/run overrides
+  - [x] Route explicit hosts and require mappings from five distinct identities
+  - [x] Publish documented behavior and signed EX release [v2.20.0-ex.2](https://github.com/freefair/semaphore-ex/releases/tag/v2.20.0-ex.2)
+
+- [x] Terraform provider integration
+  - [x] Persist environment storage bindings and accept Terragrunt inventories
+  - [x] Provide stable API-token references and revision-guarded trigger deletion
+  - [x] Expose the template permission catalog and normalize JWT audiences
+  - [x] Implement encrypted HTTP state, alias credential bindings, and durable locks
+  - [x] Document explicit legacy state rekey/check and append migration 2.20.70
+  - [x] Complete provider acceptance and final server regression gates
+
+- [x] Maintenance — Upstream reference and navigation compatibility
+  - [x] Merge source-driven reference generation and upstream logging/lint updates
+  - [x] Preserve full-product behavior, security guidance, and canonical locale fallbacks
+  - [x] Retain upstream documentation navigation and moved-page redirects
+  - [x] Publish verified documentation and application commits, then verify their workflows
+
+- [x] Maintenance — First production-ready fork release
+  - [x] Build with Go 1.26.8 everywhere and clear reachable govulncheck findings
+  - [x] Point module requirements at the synced upstream revision so Dependabot stops reporting fixed advisories
+  - [x] Apply non-breaking frontend dependency updates and pin vuetify-loader to a working line
+  - [x] Tag scheme `vX.Y.Z-ex.N`, gated release workflows, ghcr.io images, `semaphore-ex` packages
+  - [x] Release notes from CHANGELOG.md, signed checksums with the committed public key
+  - [x] Fork identity: README, SECURITY.md, issue templates, package and image metadata, third-party licenses
+  - [x] Documentation published from the docs fork through GitHub Pages
+  - [x] Release procedure in `maintenance/RELEASING.md`
+
+- [x] Maintenance — Upstream session, template, and runner compatibility
+  - [x] Map unique template names and error-alert suppression to local migrations 2.20.68 and 2.20.69
+  - [x] Preserve error-alert suppression in immutable template versions and fingerprints
+  - [x] Resolve task template names before enforcing template-specific permissions
+  - [x] Preserve HA runner assignment, finalization, and redacted diagnostics
+  - [x] Retain negative temporary workflow IDs and authored public Swagger fragments
+
+- [x] Maintenance — Repeatable upstream merges for the long-lived fork
+  - [x] Preserve shipped migration IDs with an append-only ownership ledger
+  - [x] Inventory exported seams and detect inherited placeholders with behavioral coverage
+  - [x] Retain exact-ref assessments, conflict previews, and verification evidence
+  - [x] Adopt Enhanced-module and focused-UI boundaries for future changes
+  - [x] Measure serial and bounded parallel docs builds and verify canonical security fallbacks
+  - [x] Codify regular merges, ordinary pushes, and explicit recovery-point cleanup
+
+- [x] Maintenance — Upstream delay-node and working-directory compatibility
+  - [x] Rebase application and documentation histories while preserving every fork commit
+  - [x] Preserve shipped migration IDs and append upstream schema additions
+  - [x] Publish multilingual full-product documentation and verify canonical security fallbacks
+  - [x] Verify durable delay transitions, immutable template directories, and local release gates
+  - [x] Assess [future update options](Upstream-Update-Options) without changing the maintenance strategy
+
+- [x] Maintenance — Rebase full-product fork onto upstream `develop`
+  - [x] Diagnose and fix the pre-existing red Full Product Build and Dev pipelines
+    - [x] Generate the embedded frontend before clean-checkout Go compilation
+    - [x] Pass complete VCS metadata into the gitless HA image build
+    - [x] Update Dredd workflow fixtures to current atomic interfaces
+  - [x] Register and verify the official root and documentation upstream remotes
+  - [x] Rebase the 224-commit product stack onto current `semaphoreui/semaphore`
+    - [x] Preserve upstream UI, logging, runner, IAM, and dependency updates during conflict resolution
+    - [x] Add the new fail-closed `StorageRequiresSecret` Enhanced seam and regression coverage
+  - [x] Document the feature map, conflict invariants, verification gates, and guarded push procedure
+  - [x] Create and validate the reusable `semaphore-upstream-sync` Codex skill
+  - [x] Complete final product build, browser, and Terra security verification
+    - [x] Build the full product and run root plus Enhanced Go verification
+    - [x] Verify Vault/OpenBao and workflow editor behavior in Chromium at desktop and mobile widths
+    - [x] Confirm the three remaining frontend failures reproduce on the exact upstream base
+    - [x] Complete the Terra security diff scan with full changed-file coverage and no reportable findings
+  - [x] Repair post-push pipeline regressions
+    - [x] Make MySQL and MariaDB forward/rollback migrations portable
+    - [x] Supply required Dredd query examples
+    - [x] Fix HA approval setup and PostgreSQL integer-boolean bindings
+    - [x] Recover concurrent idempotent workflow starts across HA nodes
+    - [x] Re-run the complete local release gates
+    - [x] Reproduce and repair the full-product Dredd contract fixtures locally
+    - [x] Make project-role locking portable across MySQL and MariaDB
+    - [x] Make workflow graph inserts independent of `LONGTEXT` defaults and reserved identifiers
+    - [x] Diagnose and repair HA node recovery after a Docker network partition
+      - [x] Confirm the failure boundary from the GitHub report artifact
+      - [x] Reproduce the exact fault sequence with retained container diagnostics
+      - [x] Prevent stale task generations from releasing the current control lease
+      - [x] Bound cluster SQL operations so broken connections can be replaced
+      - [x] Hydrate SQL-authoritative runner assignments on every HA node
+      - [x] Start the recovery runner only after the old assignment is revoked
+      - [x] Verify partition and later dependency recovery inside each node instead of through Docker's transient host-port forwarding
+      - [x] Keep rolling-replacement drain and readiness checks independent of stale published node ports
+      - [x] Verify the root-cause fix through the complete HA resilience gate
+  - [x] Push root `develop` with an exact force-with-lease and verify required GitHub pipelines
+
+<a id="all-slices"></a>
+
+- [x] 001 — Core contract
+- [x] 002 — Dual-build verification
+- [x] 003 — Capability lifecycle
+- [x] 004 — Migration matrix
+- [x] 005 — Security and observability baseline
+- [x] 010 — Project runner registration
+- [x] 011 — Runner lifecycle
+- [x] 012 — Runner health and history
+- [x] 013 — Runner reconciliation
+- [x] 014 — Tag placement
+- [x] 015 — Executor image
+- [x] 016 — Runner secure mode
+- [x] 020 — Task summary
+- [x] 021 — Structured file logs
+- [x] 022 — Audit webhook export
+- [x] 023 — Debug log filtering
+- [x] 024 — Vault and OpenBao runtime secrets
+- [x] 025 — Managed secret storage
+- [x] 026 — TOTP capability lifecycle
+- [x] 027 — LDAP capability lifecycle
+- [x] 030 — Workflow editor and validation
+- [x] 031 — Linear workflow run
+- [x] 032 — Conditional parallel workflow
+- [x] 033 — Workflow artifacts
+- [x] 034 — Workflow parameters and overrides
+- [x] 035 — Workflow triggers
+- [x] 036 — Workflow approvals
+- [x] 037 — Workflow reconciliation
+- [x] 040 — HA cluster dashboard
+- [x] 041 — Cross-node coordination
+- [x] 042 — HA task recovery
+- [x] 043 — HA workflow progression
+- [x] 044 — HA resilience verification
+- [x] 045 — Custom project roles
+- [x] 046 — Global and template roles
+- [x] 047 — LDAP group mapping
+- [x] 048 — OIDC group mapping
+- [x] 050 — Docker executor
+- [x] 051 — Docker executor hardening
+- [x] 052 — Kubernetes executor
+- [x] 053 — Kubernetes executor hardening
+- [x] 054 — Workflow RBAC and role approvals
+- [x] 055 — Workflow versions and cross-project references
+- [x] 056 — Notification governance
+- [x] 057 — PagerDuty delivery
+- [x] 058 — Opsgenie delivery
+- [x] 059 — ServiceNow delivery
+- [x] 060 — Global credential grants
+- [x] 061 — Credential resolution and audit
+- [x] 062 — Server-generated SSH keys
+- [x] 063 — Template search
+- [x] 064 — Per-schedule timezones
+- [x] 070 — Execution preflight
+- [x] 071 — Deployment windows
+- [x] 072 — Policy guardrails
+- [x] 073 — Signed webhooks
+- [x] 074 — Artifact retention and provenance

@@ -112,17 +112,17 @@ helm upgrade --install semaphore semaphoreui/semaphore \
 
 The chart's `appVersion` identifies the Semaphore version. Configure persistent storage, the database, administrator credentials, the access-key encryption key, and ingress/TLS in `values.yaml` before production use.
 
-Use the [local configuration guide](Admin-Guide-Configuration-Config-File) for configuration examples and startup commands.
+Use the [local configuration guide](Configuration-File) for configuration examples and startup commands.
 
 <details>
 <summary>Not sure which installation method to choose?</summary>
 
 | Installation method | Choose it for | Detailed guide |
 | --- | --- | --- |
-| **Native package** | A supported Linux server | [Package manager installation](Admin-Guide-Installation-Package-Manager) |
-| **Docker Compose** | A quick isolated setup or container host | [Docker installation](Admin-Guide-Installation-Docker) |
-| **Binary archive** | macOS, Windows, FreeBSD, or Linux without a suitable package | [Binary installation](Admin-Guide-Installation-Binary-File) |
-| **Kubernetes with Helm** | An existing Kubernetes cluster | [Kubernetes installation](Admin-Guide-Installation-K8s) |
+| **Native package** | A supported Linux server | [Package manager installation](Package-Installation) |
+| **Docker Compose** | A quick isolated setup or container host | [Docker installation](Docker-Installation) |
+| **Binary archive** | macOS, Windows, FreeBSD, or Linux without a suitable package | [Binary installation](Binary-Installation) |
+| **Kubernetes with Helm** | An existing Kubernetes cluster | [Kubernetes installation](Kubernetes-Installation) |
 
 The detailed guides cover production databases, services, secrets, storage, ingress, and upgrades.
 
@@ -132,7 +132,7 @@ For this Ansible walkthrough, `git --version` and `ansible-playbook --version` m
 
 > **Production installation**
 >
-> Before using Semaphore in production, review [Configuration](Admin-Guide-Configuration), [Security](Admin-Guide-Security), [Runners](Admin-Guide-Runners), [High availability](Admin-Guide-Ha), and [Upgrading](Admin-Guide-Upgrading).
+> Before using Semaphore in production, review [Configuration](Configuration), [Security](Security), [Runners](Runners), [High availability](High-Availability), and [Upgrading](Upgrading).
 
 ## 2. Sign in
 
@@ -142,7 +142,7 @@ For this Ansible walkthrough, `git --version` and `ansible-playbook --version` m
 
 ![Semaphore sign-in screen](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/sign-in.jpg)
 
-Use the administrator account for the first setup because it can create projects and users. Regular users sign in on the same page after an administrator creates their account and grants project access. See [User management](User-Guide-Admin-Users).
+Use the administrator account for the first setup because it can create projects and users. Regular users sign in on the same page after an administrator creates their account and grants project access. See [User management](Manage-Users).
 
 ## 3. Create a project
 
@@ -160,7 +160,7 @@ Do not select **Create Demo Project**: it adds sample resources, while this guid
 
 ![Empty New Project form with all available fields](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/new-project-empty.jpg)
 
-The new project opens with sections for **Task Templates**, **Workflows**, **Schedule**, **Inventory**, **Variable Groups**, **Key Store**, and **Repositories**. See [Projects](User-Guide-Projects) for project settings, team access, activity, and history.
+The new project opens with sections for **Task Templates**, **Workflows**, **Schedule**, **Inventory**, **Variable Groups**, **Key Store**, and **Repositories**. See [Projects](Projects) for project settings, team access, activity, and history.
 
 <details>
 <summary>Watch this step</summary>
@@ -188,20 +188,20 @@ A UI action, API request, or schedule can start a **Task Template** directly or 
 
 | Concept | What it does |
 | --- | --- |
-| [**Project**](User-Guide-Projects) | An isolated workspace containing automation resources, permissions, and run history. |
-| [**Repository**](User-Guide-Repositories) | Points to the Git branch or tag containing the automation files used by a task. |
-| [**Key Store**](User-Guide-Key-Store) | Stores reusable SSH keys, login credentials, tokens, and Ansible Vault passwords outside Git and task input. |
-| [**Inventory**](User-Guide-Inventory) | Tells Ansible which hosts and groups to manage and which credentials to use. |
-| [**Variable Group**](User-Guide-Environment) | Stores reusable Ansible variables, environment variables, and secrets for one or more templates. |
-| [**Task Template**](User-Guide-Task-Templates) | Saves what to run: automation type, file, repository, inventory, variables, prompts, and execution options. |
-| [**Task (task run)**](User-Guide-Tasks) | One execution, with its own inputs, status, timestamps, log, details, and result. |
+| [**Project**](Projects) | An isolated workspace containing automation resources, permissions, and run history. |
+| [**Repository**](Repositories) | Points to the Git branch or tag containing the automation files used by a task. |
+| [**Key Store**](Key-Store) | Stores reusable SSH keys, login credentials, tokens, and Ansible Vault passwords outside Git and task input. |
+| [**Inventory**](Inventory) | Tells Ansible which hosts and groups to manage and which credentials to use. |
+| [**Variable Group**](Variable-Groups) | Stores reusable Ansible variables, environment variables, and secrets for one or more templates. |
+| [**Task Template**](Task-Templates) | Saves what to run: automation type, file, repository, inventory, variables, prompts, and execution options. |
+| [**Task (task run)**](Tasks) | One execution, with its own inputs, status, timestamps, log, details, and result. |
 | **Workflow** | Connects task templates into a multi-step path with success, failure, approval, and note branches. |
-| [**Schedule**](User-Guide-Schedules) | Starts a task template or workflow once or repeatedly from a cron expression. |
-| [**Runner**](Admin-Guide-Runners) | Runs queued tasks outside the main Semaphore server, for example in another network or security boundary. |
+| [**Schedule**](Schedules) | Starts a task template or workflow once or repeatedly from a cron expression. |
+| [**Runner**](Runners) | Runs queued tasks outside the main Semaphore server, for example in another network or security boundary. |
 
 ## 5. Connect the repository
 
-A Repository connects Semaphore to automation stored in Git; Semaphore does not store the playbook itself. Connect your own repository, or use the public demo values below to follow the example exactly. [Integrations](User-Guide-Integrations) are a separate feature for starting automation from GitHub, GitLab, or another webhook source.
+A Repository connects Semaphore to automation stored in Git; Semaphore does not store the playbook itself. Connect your own repository, or use the public demo values below to follow the example exactly. [Integrations](Integrations) are a separate feature for starting automation from GitHub, GitLab, or another webhook source.
 
 1. Open **Repositories** and select **New Repository**.
 2. Enter your repository name, URL, branch, and credential. If you are following the public demo, use:
@@ -221,7 +221,7 @@ Your repository should now appear in the list. Semaphore clones or updates it on
 
 ![Connected Demo repository in the project repository list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/connected-repository.jpg)
 
-For a private repository, select a suitable Key Store credential instead of `None`. See [Repositories](User-Guide-Repositories) for local paths, HTTPS, SSH, branches, credentials, and requirements files.
+For a private repository, select a suitable Key Store credential instead of `None`. See [Repositories](Repositories) for local paths, HTTPS, SSH, branches, credentials, and requirements files.
 
 ## 6. Add an SSH key for a remote managed host
 
@@ -240,7 +240,7 @@ The demo uses `localhost` with `ansible_connection=local`, so it does not open a
 
 The screenshot contains a placeholder, not a working secret. Never publish a private key in documentation, screenshots, task arguments, or source control.
 
-Semaphore can store secrets locally or use external secret-storage integrations such as [HashiCorp Vault](User-Guide-Key-Store-Hashicorp-Vault) and [Devolutions Server](User-Guide-Key-Store-Devolutions-Server). See [Key Store](User-Guide-Key-Store) for all supported credential types and storage options.
+Semaphore can store secrets locally or use external secret-storage integrations such as [HashiCorp Vault](Secrets-Hashicorp-Vault) and [Devolutions Server](Secrets-Devolutions-Server). See [Key Store](Key-Store) for all supported credential types and storage options.
 
 ## 7. Create the Ansible inventory
 
@@ -271,7 +271,7 @@ If you created `inventory.ini` in your own repository, commit and push it to the
 
 Leaving **Repository** empty means Semaphore resolves this relative inventory path from the Repository selected in the Task Template. Select a Repository here only when the inventory lives elsewhere. For a remote host, use the SSH key from step 6 as **User Credentials**.
 
-See [Inventory](User-Guide-Inventory) for static, file-based, and dynamic inventories.
+See [Inventory](Inventory) for static, file-based, and dynamic inventories.
 
 ## 8. Add a Variable Group (optional)
 
@@ -292,7 +292,7 @@ The first task works without a Variable Group. As an example, create one that se
 
 ![Variable Group configured in the table editor](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/variable-group-table.jpg)
 
-See [Variable Groups](User-Guide-Environment) for precedence rules and secret-storage options.
+See [Variable Groups](Variable-Groups) for precedence rules and secret-storage options.
 
 ## 9. Create the Ansible task template
 
@@ -355,7 +355,7 @@ Other useful fields include:
 - **Prompts** allow a UI user, schedule, or API request to override enabled values for a specific run.
 - **Runner tag** controls where the task executes; it does not select an Ansible target.
 
-See [Ansible templates](User-Guide-Apps-Ansible) and [Task Templates](User-Guide-Task-Templates) for all fields and execution options.
+See [Ansible templates](Ansible) and [Task Templates](Task-Templates) for all fields and execution options.
 
 ## 10. Run the template and inspect the task
 
@@ -398,7 +398,7 @@ If **Summary** is unavailable, verify the run in **Log**; `PLAY RECAP` remains t
 
 ### Find previous runs
 
-Close the task window to return to the template's **Tasks** tab. Every run has its own task number, status, user, start time, duration, and preserved log. **Dashboard → History** shows runs from every template in the project. See [Tasks](User-Guide-Tasks) and [Project history](User-Guide-Projects-History) for more detail.
+Close the task window to return to the template's **Tasks** tab. Every run has its own task number, status, user, start time, duration, and preserved log. **Dashboard → History** shows runs from every template in the project. See [Tasks](Tasks) and [Project history](Project-History) for more detail.
 
 ![Ansible template history with successful task runs](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-template-history.jpg)
 
@@ -421,7 +421,7 @@ After the task succeeds from the UI, you can run it automatically. For example, 
 
 ![Cron schedule configured to run the example task every day at 03:00](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/create-cron-schedule.jpg)
 
-Semaphore shows the configured timezone and calculates the next run before you save. A scheduled run uses the same repository, inventory, Variable Groups, and execution settings as the template. If the template exposes prompts, the schedule can provide values for them. See [Schedules](User-Guide-Schedules) for cron syntax, timezone configuration, one-time runs, and scheduled parameters.
+Semaphore shows the configured timezone and calculates the next run before you save. A scheduled run uses the same repository, inventory, Variable Groups, and execution settings as the template. If the template exposes prompts, the schedule can provide values for them. See [Schedules](Schedules) for cron syntax, timezone configuration, one-time runs, and scheduled parameters.
 
 After saving, verify that the schedule is **Enabled** and that **Next run** shows the expected time. Scheduled tasks appear in the template's **Tasks** tab and in **Dashboard → History**.
 
@@ -429,10 +429,10 @@ After saving, verify that the schedule is **Enabled** and that **Next run** show
 
 Once the first Ansible task succeeds:
 
-- Add the appropriate private credential in [Key Store](User-Guide-Key-Store) when your Repository requires authentication.
+- Add the appropriate private credential in [Key Store](Key-Store) when your Repository requires authentication.
 - Build a **Workflow** when several templates need ordered success, failure, approval, or note paths.
-- Use [Integrations](User-Guide-Integrations) for authenticated webhook triggers from GitHub, GitLab, or another system.
-- Use the [API](Reference-Api) to manage resources and start templates programmatically.
-- Add a [remote runner](Admin-Guide-Runners) when execution must happen in another network, operating system, or security boundary.
+- Use [Integrations](Integrations) for authenticated webhook triggers from GitHub, GitLab, or another system.
+- Use the [API](API-Guide) to manage resources and start templates programmatically.
+- Add a [remote runner](Runners) when execution must happen in another network, operating system, or security boundary.
 
-For production, put Semaphore behind HTTPS, back up the database and access-key encryption secret together, configure centralized authentication, and review [Security](Admin-Guide-Security), [Logs](Admin-Guide-Logs), and [Upgrading](Admin-Guide-Upgrading).
+For production, put Semaphore behind HTTPS, back up the database and access-key encryption secret together, configure centralized authentication, and review [Security](Security), [Logs](Logs), and [Upgrading](Upgrading).

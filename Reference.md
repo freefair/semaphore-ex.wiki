@@ -13,10 +13,10 @@ go stale the first time an option changed, and nobody would notice.
 
 | Page | What it covers |
 |---|---|
-| [Configuration options](Reference-Configuration) | Every key of the YAML/JSON configuration with its environment variable, type, and default. Generated. |
-| [Additional schemas](Reference-Configuration-Schemas) | Logger fields, encryption keys file and native/container environment variables. |
-| [CLI](Reference-Cli) | The `semaphore` command: what each command group does, how the configuration file is found, and a generated list of every command and flag. |
-| [API](Reference-Api) | Authentication, [218 operations](Reference-Api-Endpoints) and [140 data models](Reference-Api-Models), all in Markdown. |
+| [Configuration options](Configuration-Reference) | Every key of the YAML/JSON configuration with its environment variable, type, and default. Generated. |
+| [Additional schemas](Configuration-Schemas) | Logger fields, encryption keys file and native/container environment variables. |
+| [CLI](CLI-Guide) | The `semaphore` command: what each command group does, how the configuration file is found, and a generated list of every command and flag. |
+| [API](API-Guide) | Authentication, [218 operations](API-Endpoints) and [140 data models](API-Data-Models), all in Markdown. |
 
 <a id="related-pages"></a>
 
@@ -24,6 +24,6 @@ go stale the first time an option changed, and nobody would notice.
 
 The guides explain when and why to use what is listed here:
 
-- [Configuration](Admin-Guide-Configuration) — how options are supplied and which ones matter first.
-- [Admin Guide](Admin-Guide) — installing, securing, and operating a server.
+- [Configuration](Configuration) — how options are supplied and which ones matter first.
+- [Admin Guide](Administration) — installing, securing, and operating a server.
 - [User Guide](User-Guide) — working inside a project.

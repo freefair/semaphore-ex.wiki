@@ -15,18 +15,18 @@ that.
 
 | Page | What it covers |
 |---|---|
-| [What is Semaphore](Introduction-What-Is-Semaphore) | The problem it solves, who it is for, and when a different tool fits better. |
-| [Architecture](Introduction-Architecture) | The server, the database, the file cache, runners, and executors. |
-| [Core concepts](Introduction-Concepts) | Projects, resources, templates, and tasks, plus a glossary of every term the UI uses. |
-| [Security model](Introduction-Security-Model) | Trust boundaries, who can cause code to run, and what is encrypted. |
+| [What is Semaphore](What-Is-Semaphore) | The problem it solves, who it is for, and when a different tool fits better. |
+| [Architecture](Architecture) | The server, the database, the file cache, runners, and executors. |
+| [Core concepts](Concepts) | Projects, resources, templates, and tasks, plus a glossary of every term the UI uses. |
+| [Security model](Security-Model) | Trust boundaries, who can cause code to run, and what is encrypted. |
 | [Product capabilities](Product-Capabilities) | Included features, configuration controls, and unimplemented capabilities. |
-| [Prerequisites](Introduction-Prerequisites) | The host, database, network access, and credentials to prepare. |
+| [Prerequisites](Prerequisites) | The host, database, network access, and credentials to prepare. |
 
 <a id="where-to-start"></a>
 
 ## Where to start
 
-Start with [What is Semaphore](Introduction-What-Is-Semaphore). If you already know
+Start with [What is Semaphore](What-Is-Semaphore). If you already know
 what it does and are here to deploy it, go straight to
-[Prerequisites](Introduction-Prerequisites) and then
-[Installation](Admin-Guide-Installation).
+[Prerequisites](Prerequisites) and then
+[Installation](Installation).

@@ -6,31 +6,31 @@ No documentation server, Node dependencies, compilation or website is required.
 ## Quick start
 
 Read [Getting started](Getting-Started) to install Semaphore and run a first task.
-For an existing server, start with the [complete configuration reference](Reference-Configuration).
+For an existing server, start with the [complete configuration reference](Configuration-Reference).
 
 ## Guides
 
 | Area | Start here |
 |---|---|
-| Introduction | [Overview](Introduction), [architecture](Introduction-Architecture), [prerequisites](Introduction-Prerequisites) |
-| Administration | [Installation](Admin-Guide-Installation), [configuration](Admin-Guide-Configuration), [authentication](Admin-Guide-Authentication), [security](Admin-Guide-Security) |
-| Daily use | [User guide](User-Guide), [projects](User-Guide-Projects), [templates](User-Guide-Task-Templates), [tasks](User-Guide-Tasks) |
-| Operations | [Runners](Admin-Guide-Runners), [HA](Admin-Guide-Ha), [logs](Admin-Guide-Logs), [metrics](Admin-Guide-Metrics), [upgrades](Admin-Guide-Upgrading) |
-| Reference | [Every configuration parameter](Reference-Configuration), [additional schemas and Docker variables](Reference-Configuration-Schemas), [CLI](Reference-Cli-Commands), [API](Reference-Api) |
-| Product | [Included capabilities](Product-Capabilities), [workflows](User-Guide-Workflows), [roles](User-Guide-Rbac) |
-| Troubleshooting | [FAQ](Faq-Troubleshooting) |
+| Introduction | [Overview](Introduction), [architecture](Architecture), [prerequisites](Prerequisites) |
+| Administration | [Installation](Installation), [configuration](Configuration), [authentication](Authentication), [security](Security) |
+| Daily use | [User guide](User-Guide), [projects](Projects), [templates](Task-Templates), [tasks](Tasks) |
+| Operations | [Runners](Runners), [HA](High-Availability), [logs](Logs), [metrics](Metrics), [upgrades](Upgrading) |
+| Reference | [Every configuration parameter](Configuration-Reference), [additional schemas and Docker variables](Configuration-Schemas), [CLI](CLI-Commands), [API](API-Guide) |
+| Product | [Included capabilities](Product-Capabilities), [workflows](Workflows), [roles](Roles-and-Permissions) |
+| Troubleshooting | [FAQ](Troubleshooting) |
 | Development | [All developer guides](Contents#developer-guide), [architecture decisions](Contents#developer-guide) |
 
 <a id="guides-by-tool"></a>
 
 ## Guides by tool
 
-- [Ansible](User-Guide-Apps-Ansible)
-- [Terraform and OpenTofu](User-Guide-Apps-Terraform)
-- [Terragrunt](User-Guide-Apps-Terragrunt)
-- [Shell](User-Guide-Apps-Bash)
-- [PowerShell](User-Guide-Apps-Powershell)
-- [Python](User-Guide-Apps-Python)
+- [Ansible](Ansible)
+- [Terraform and OpenTofu](Terraform-and-OpenTofu)
+- [Terragrunt](Terragrunt)
+- [Shell](Bash-Scripts)
+- [PowerShell](PowerShell)
+- [Python](Python)
 
 ## All pages
 
