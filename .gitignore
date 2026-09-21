@@ -1,0 +1,9 @@
+# Local editor state and pre-migration caches are not documentation.
+.DS_Store
+node_modules/
+/build
+/.docusaurus*
+/book
+/book_ok
+/deploy/
+/.claude/
