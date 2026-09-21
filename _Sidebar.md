@@ -32,32 +32,6 @@
           </div>
         </a>
       </div>
-
-      <div id="Home-table-of-contents" class="js-wiki-sidebar-toc-container d-none">
-        <ul class="list-style-none tmp-mx-4 px-1">
-          <li class="my-2" style="padding-left: 24px;">
-            <a class="Link--primary"
-              data-analytics-event="{&quot;category&quot;:&quot;Wiki&quot;,&quot;action&quot;:&quot;toc_click&quot;,&quot;label&quot;:null}"
-              href="/freefair/semaphore-ex/wiki#quick-start">Quick start</a>
-          </li>
-          <li class="my-2" style="padding-left: 24px;">
-            <a class="Link--primary"
-              data-analytics-event="{&quot;category&quot;:&quot;Wiki&quot;,&quot;action&quot;:&quot;toc_click&quot;,&quot;label&quot;:null}"
-              href="/freefair/semaphore-ex/wiki#guides">Guides</a>
-          </li>
-          <li class="my-2" style="padding-left: 24px;">
-            <a class="Link--primary"
-              data-analytics-event="{&quot;category&quot;:&quot;Wiki&quot;,&quot;action&quot;:&quot;toc_click&quot;,&quot;label&quot;:null}"
-              href="/freefair/semaphore-ex/wiki#guides-by-tool">Guides by tool</a>
-          </li>
-          <li class="my-2" style="padding-left: 24px;">
-            <a class="Link--primary"
-              data-analytics-event="{&quot;category&quot;:&quot;Wiki&quot;,&quot;action&quot;:&quot;toc_click&quot;,&quot;label&quot;:null}"
-              href="/freefair/semaphore-ex/wiki#all-pages">All pages</a>
-          </li>
-        </ul>
-
-      </div>
     </div>
 
   </li>
