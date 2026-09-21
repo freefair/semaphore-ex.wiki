@@ -1,8 +1,8 @@
-# ADR 0021: Publish plain Markdown documentation
+<a id="adr-0021-publish-plain-markdown-documentation"></a>
 
 ## Status
 
-Accepted. Supersedes the website rendering and locale-build parts of ADR 0011.
+Reference-generation workflow superseded by [ADR 0022](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source); other decisions remain applicable.
 
 ## Context
 

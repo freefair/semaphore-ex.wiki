@@ -1,4 +1,4 @@
-# Slice 071 — Deployment Windows
+<a id="slice-071--deployment-windows"></a>
 
 A scheduled or manual deployment starts only inside an approved project window unless an authorized user records an explicit emergency override.
 

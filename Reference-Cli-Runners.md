@@ -1,4 +1,4 @@
-# Runners
+<a id="runners"></a>
 
 The `semaphore runner` command runs Semaphore in **runner mode** and manages a
 runner's registration with the server. A runner executes tasks on a separate

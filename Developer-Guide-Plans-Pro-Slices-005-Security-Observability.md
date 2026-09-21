@@ -1,4 +1,4 @@
-# Slice 005 — Enhanced Features Inherit Security and Observability Guards
+<a id="slice-005--enhanced-features-inherit-security-and-observability-guards"></a>
 
 A denied enhanced action produces a redacted audit event and measurable result without leaking secrets through logs, metrics, traces, or errors.
 

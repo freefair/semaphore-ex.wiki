@@ -1,4 +1,4 @@
-# Template Search
+<a id="template-search"></a>
 
 Template search extends the existing project and view template-list endpoints;
 it does not introduce a separate index or cross-project discovery surface.

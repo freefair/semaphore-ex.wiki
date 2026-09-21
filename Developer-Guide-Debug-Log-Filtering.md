@@ -1,4 +1,4 @@
-# Debug Log Filtering
+<a id="debug-log-filtering"></a>
 
 Debug log filtering narrows high-volume diagnostic output by stable component name. The same
 per-instance filter controls `DEBUG` records written to stdout, Syslog, and the optional enhanced

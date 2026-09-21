@@ -1,4 +1,4 @@
-# ADR 0017: Preserve Git SSH Host Policy During Command Construction
+<a id="adr-0017-preserve-git-ssh-host-policy-during-command-construction"></a>
 
 ## Status
 

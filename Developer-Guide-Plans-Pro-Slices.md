@@ -1,11 +1,10 @@
-# Selected Enhanced Edition Slices
+<a id="product-implementation-slices"></a>
 
-This directory is the implementation backlog for the checked items in [Enhanced Edition Feature Selection](Developer-Guide-Plans-Pro-Feature-Selection).
-The selected delivery model is D02: an independent clean-room enhanced module behind the existing Go module seam.
-Unchecked capabilities, including Terraform state, SOPS, P07 OIDC gating, external cloud secret stores, quotas, and unselected backlog ideas, are outside this backlog.
-
-The completed slice documents record the historical implementation sequence.
-[ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product) supersedes their dual-edition release assumptions: this branch ships one full-featured product, while ordinary configuration and capability lifecycle controls may still disable optional behavior.
+These pages record the implementation sequence and acceptance contracts for Semaphore EX.
+See [delivery status](Developer-Guide-Plans-Pro-Slices-STATUS) for completed work and later additions.
+Selection IDs are historical engineering references, not commercial plans.
+[ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product) supersedes dual-edition release assumptions: this branch ships one full-featured product.
+Ordinary configuration, permissions and capability lifecycle controls govern optional behavior.
 
 ## Table of Contents
 
@@ -62,7 +61,7 @@ After Slice 031, the accumulated UI diff was audited against the repository-cont
 | Order | Slice | Selection coverage | Depends on |
 |---:|---|---|---|
 | 001 | [Core contract](Developer-Guide-Plans-Pro-Slices-001-Core-Contract) | D02, F01 | — |
-| 002 | [Dual-build verification](Developer-Guide-Plans-Pro-Slices-002-Dual-Build) | F02 | 001 |
+| 002 | [Historical build compatibility](Developer-Guide-Plans-Pro-Slices-002-Dual-Build) | F02 | 001 |
 | 003 | [Capability lifecycle](Developer-Guide-Plans-Pro-Slices-003-Capability-Lifecycle) | F03, F04 | 001–002 |
 | 004 | [Migration matrix](Developer-Guide-Plans-Pro-Slices-004-Migration-Matrix) | F05 | 001 |
 | 005 | [Security and observability baseline](Developer-Guide-Plans-Pro-Slices-005-Security-Observability) | F06 | 003–004 |

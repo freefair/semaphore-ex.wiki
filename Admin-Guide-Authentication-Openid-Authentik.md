@@ -1,4 +1,4 @@
-# Authentik config
+<a id="authentik-config"></a>
 
 ```yaml title="config.json"
 {

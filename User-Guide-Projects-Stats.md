@@ -1,4 +1,4 @@
-# Stats
+<a id="stats"></a>
 
 The **Stats** tab of the project dashboard shows how tasks in the project finished over time.
 

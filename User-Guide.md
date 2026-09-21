@@ -1,4 +1,4 @@
-# User Guide
+<a id="user-guide"></a>
 
 This section is for people who already have access to a Semaphore project.
 Everything here happens in the web interface or through the project API. Installing

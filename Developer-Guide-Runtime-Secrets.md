@@ -1,4 +1,4 @@
-# Vault and OpenBao Runtime Secrets
+<a id="vault-and-openbao-runtime-secrets"></a>
 
 Enhanced Edition can resolve one field from a Vault or OpenBao KV v2 secret when a task starts.
 An administrator can also opt into outbound synchronization for explicitly selected Semaphore keys.
@@ -190,7 +190,7 @@ The backend-authoritative capability ID is `runtime_secrets`.
 Active state permits configuration reads, writes, connection tests, and task resolution.
 Read-only state permits reads and existing-reference resolution but blocks configuration and reference changes.
 Disabled state keeps configuration readable for rollback while blocking writes, connection tests, and all new resolution.
-Community Edition reports the capability as unavailable and fails closed.
+The unwired upstream compatibility implementation reports the capability as unavailable and fails closed; it is not a supported Semaphore EX build.
 
 Administrators configure the state through `PUT /api/capabilities/runtime-secrets` with the same `state` and optional `expires_at` body used by other capability lifecycle endpoints.
 

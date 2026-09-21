@@ -1,4 +1,4 @@
-# Your account
+<a id="your-account"></a>
 
 Your personal settings live in the account menu at the bottom of the sidebar. Click your name to open it.
 

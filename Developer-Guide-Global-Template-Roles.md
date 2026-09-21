@@ -1,7 +1,7 @@
-# Global and Template Roles
+<a id="global-and-template-roles"></a>
 
 Enhanced Edition separates instance-wide delegation from project membership and supports explicit per-template allow and deny overrides.
-Community Edition keeps the shared models and routes but exposes no Enhanced role data.
+The unwired upstream compatibility implementation retains shared models and routes. It is not a supported product edition.
 
 [[toc]]
 

@@ -1,4 +1,4 @@
-# Variable Groups
+<a id="variable-groups"></a>
 
 ![Variable groups list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/variable-groups-list.webp)
 

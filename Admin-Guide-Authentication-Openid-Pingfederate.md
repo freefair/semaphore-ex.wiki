@@ -1,4 +1,4 @@
-# PingFederate config
+<a id="pingfederate-config"></a>
 
 ```json title="config.json"
 {

@@ -1,4 +1,4 @@
-# Authelia config
+<a id="authelia-config"></a>
 
 <a id="authelia-configuration"></a>
 

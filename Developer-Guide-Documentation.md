@@ -1,4 +1,4 @@
-# Maintain the Wiki documentation
+<a id="maintain-the-wiki-documentation"></a>
 
 ## Quick start
 
@@ -20,7 +20,7 @@ Read or edit Markdown directly; no documentation application or site build exist
 2. Fetch the Wiki's `master` branch with `GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git -C docs fetch origin master`.
 3. On a clean checkout, use `git -C docs switch master` and `git -C docs merge --ff-only origin/master`; on a fresh detached clone use `git -C docs switch -c master --track origin/master` if the local branch is absent.
 4. Edit a page, or edit it through GitHub's Wiki editor and fetch that commit locally.
-5. Run `node tools/check-docs.mjs` from the product repository. If configuration, CLI or API contracts changed, run `task docs:gen` and include the generated reference pages.
+5. Run `node tools/check-docs.mjs` from the product repository. Update the relevant Markdown reference when a configuration, CLI or API contract changes.
 6. Commit changes in the Wiki checkout and publish with `GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git -C docs push origin HEAD:master`.
 7. Stage and commit the product's updated `docs` pointer, then publish the product branch.
 
@@ -31,16 +31,16 @@ Keep uncommitted edits when adopting a newer Wiki revision; resolve conflicts ra
 
 Use unique root-level Markdown filenames such as `Admin-Guide-Configuration.md`.
 Link to `[Configuration](Admin-Guide-Configuration)` inside the Wiki.
-Use normal Markdown headings; preserve a stable custom anchor with a separate HTML anchor if needed.
-Add each new page to [Contents](Contents) and choose a short entry in `_Sidebar.md` only when useful.
+GitHub renders the page title from its filename. Start the body with introductory text and use `##` for sections; omit a duplicate `#` title. Preserve a stable custom anchor with a separate HTML anchor if needed.
+GitHub provides the native searchable Pages navigation. Add each new page to [Contents](Contents) for grouped navigation; no custom sidebar is maintained.
 Store images under `static/` and link using the Wiki's raw GitHub asset URL.
 
 ## Reference pages
 
-`task docs:gen` writes configuration, CLI, API endpoints and API models directly into this Wiki checkout.
-Their output is committed Markdown; readers never run a generator.
-`task docs:check` checks both Markdown links and reference freshness.
-Update configuration descriptions in the product source or its reviewed description metadata.
+Edit configuration, CLI, API endpoint and API model references directly as Markdown.
+Update defaults, field descriptions, examples and links alongside contract changes.
+`task docs:check` only reads files to check links, anchors and Markdown formatting.
+There is no reference generation, compilation or frontend build in the documentation workflow.
 
 ## Prior hosting
 

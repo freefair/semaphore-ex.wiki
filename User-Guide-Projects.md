@@ -1,4 +1,4 @@
-# Projects
+<a id="projects"></a>
 
 A project is the main unit of separation in Semaphore UI. Every resource you work with belongs to exactly one project: task templates, tasks, inventories, variable groups, keys, repositories, integrations, schedules, runners, and team members.
 

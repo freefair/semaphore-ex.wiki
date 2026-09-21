@@ -1,4 +1,4 @@
-# Project Runner Reconciliation
+<a id="project-runner-reconciliation"></a>
 
 Runner reconciliation converts lost assignments into one deterministic result and prevents an older assignment from overwriting a replacement.
 SQL owns the transition: process-local state and HA coordination may reduce duplicate work, but they cannot authorize a status change by themselves.

@@ -1,4 +1,4 @@
-# Network security
+<a id="network-security"></a>
 
 For security reasons, Semaphore **should not be used** over unencrypted HTTP!
 

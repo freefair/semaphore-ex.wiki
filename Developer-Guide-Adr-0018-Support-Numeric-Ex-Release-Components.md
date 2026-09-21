@@ -1,4 +1,4 @@
-# ADR 0018: Support Numeric EX Release Components
+<a id="adr-0018-support-numeric-ex-release-components"></a>
 
 ## Status
 

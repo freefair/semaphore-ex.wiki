@@ -1,4 +1,4 @@
-# Slice 074 — Artifact Retention and Provenance
+<a id="slice-074--artifact-retention-and-provenance"></a>
 
 An authorized user can download a bounded workflow artifact, verify its checksum and producer, and see it expire under an explicit retention policy.
 

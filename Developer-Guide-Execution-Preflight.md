@@ -1,4 +1,4 @@
-# Execution Preflight
+<a id="execution-preflight"></a>
 
 Execution preflight gives an authorized Enhanced user a short-lived view of the task or workflow plan that the server will recompute immediately before enqueue. The preview explains the definition, effective input names and sources, resource and credential references, command shape, executor image, and provisional runner placement without returning input or credential values.
 
@@ -24,7 +24,7 @@ Placement candidates use stable reason codes such as `offline`, `capacity_exhaus
 | Workflow preview | `POST /api/project/{project_id}/workflows/{workflow_id}/preflight` |
 | Workflow start | `POST /api/project/{project_id}/workflows/{workflow_id}/run` |
 
-Preview accepts the same bounded input body and requires the same project, template or workflow, and start permissions as the corresponding start route. Task preview also requires template read permission because its plan contains definition and reference metadata; a run-only caller receives the same not-found response as any other hidden template. Preview additionally requires read access to the `execution_preflight` capability. Community reports that capability as unavailable and retains its existing start behavior.
+Preview accepts the same bounded input body and requires the same project, template or workflow, and start permissions as the corresponding start route. Task preview also requires template read permission because its plan contains definition and reference metadata; a run-only caller receives the same not-found response as any other hidden template. Preview additionally requires read access to the `execution_preflight` capability. The unwired upstream compatibility implementation reports that capability as unavailable; it is not a supported product build.
 
 The UI sends the reviewed `fingerprint` and opaque `review_token` in these headers:
 

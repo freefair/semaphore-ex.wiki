@@ -1,4 +1,4 @@
-# LDAP Capability Lifecycle
+<a id="ldap-capability-lifecycle"></a>
 
 The Enhanced edition manages LDAP authentication as a provider lifecycle with backend-authoritative readiness and recovery gates.
 The design keeps LDAP protocol handling behind an outbound client, stores provider state in SQL, and preserves a tested local administrator login when the directory is unavailable.

@@ -1,4 +1,4 @@
-# Slice 023 — Debug Log Filtering
+<a id="slice-023--debug-log-filtering"></a>
 
 An operator can narrow enhanced debug output to named components and immediately verify the effective filter on each instance.
 

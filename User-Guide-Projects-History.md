@@ -1,4 +1,4 @@
-# History
+<a id="history"></a>
 
 The **History** tab of the project dashboard lists all tasks of the project, newest first. It is the default view when you open a project.
 

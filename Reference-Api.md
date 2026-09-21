@@ -1,4 +1,4 @@
-# API
+<a id="api"></a>
 
 <a id="api-reference"></a>
 

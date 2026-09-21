@@ -1,4 +1,4 @@
-# Users
+<a id="users"></a>
 
 The `semaphore users` command adds, changes, removes, and inspects users, and
 manages their API tokens and TOTP (2FA) verification.

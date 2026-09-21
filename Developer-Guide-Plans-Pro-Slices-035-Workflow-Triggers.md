@@ -1,4 +1,4 @@
-# Slice 035 — Workflow Triggers
+<a id="slice-035--workflow-triggers"></a>
 
 A workflow can start from a schedule, authenticated API request, or project webhook with the same validation, authorization, and immutable input rules as a manual start.
 

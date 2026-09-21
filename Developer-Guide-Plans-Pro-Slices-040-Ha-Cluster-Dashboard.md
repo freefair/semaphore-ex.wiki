@@ -1,4 +1,4 @@
-# Slice 040 — HA Cluster Dashboard
+<a id="slice-040--ha-cluster-dashboard"></a>
 
 An administrator can run multiple enhanced server instances and see which nodes are alive, compatible, and able to accept work.
 

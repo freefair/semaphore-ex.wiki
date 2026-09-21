@@ -1,4 +1,4 @@
-# GitHub config
+<a id="github-config"></a>
 
 ```json title="config.json"
 {

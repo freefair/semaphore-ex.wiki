@@ -1,4 +1,4 @@
-# Migration Policy
+<a id="migration-policy"></a>
 
 Semaphore migrations must preserve Community data across edition changes and must behave consistently on SQLite, MySQL/MariaDB, and PostgreSQL. SQL remains authoritative; an enhanced module may add schema, but Community code must remain usable when those tables exist.
 

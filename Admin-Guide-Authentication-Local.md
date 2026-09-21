@@ -1,4 +1,4 @@
-# Local accounts
+<a id="local-accounts"></a>
 
 A local account keeps its password in the Semaphore database. Every installation
 starts with one, created by `semaphore setup` or by the `SEMAPHORE_ADMIN_*`

@@ -1,4 +1,4 @@
-# Configuration
+<a id="configuration"></a>
 
 All configuration documentation is available as checked-in Markdown.
 Start with the loading guide and use the reference for exact parameter names.

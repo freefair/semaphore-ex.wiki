@@ -1,4 +1,4 @@
-# Snap configuration
+<a id="snap-configuration"></a>
 
 Snap configurations should be used for when Semaphore was installed via Snap.
 

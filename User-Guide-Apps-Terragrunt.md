@@ -1,4 +1,4 @@
-# Terragrunt
+<a id="terragrunt"></a>
 
 [Terragrunt](https://terragrunt.gruntwork.io/) is a wrapper for Terraform and OpenTofu that keeps configurations DRY and manages dependencies between modules. Semaphore runs it the same way as [Terraform/OpenTofu](User-Guide-Apps-Terraform), with a few differences described here.
 

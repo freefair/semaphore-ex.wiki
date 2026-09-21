@@ -1,4 +1,4 @@
-# Installation
+<a id="installation"></a>
 
 Choose how to install Semaphore based on where you plan to run it and how you
 manage software. The guides below cover native packages, containers, standalone

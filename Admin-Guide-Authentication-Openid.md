@@ -1,4 +1,4 @@
-# OpenID Connect
+<a id="openid-connect"></a>
 
 Semaphore supports authentication via OpenID Connect (OIDC).
 

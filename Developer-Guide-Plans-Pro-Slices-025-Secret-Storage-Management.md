@@ -1,4 +1,4 @@
-# Slice 025 — Managed Secret Storage
+<a id="slice-025--managed-secret-storage"></a>
 
 An administrator can manage an approved Vault or OpenBao storage and deliberately synchronize selected Semaphore keys with visible, auditable results.
 

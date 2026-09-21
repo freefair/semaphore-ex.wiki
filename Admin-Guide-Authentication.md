@@ -1,4 +1,4 @@
-# Authentication
+<a id="authentication"></a>
 
 Semaphore has three ways of establishing who somebody is. They are independent and
 can all be enabled at once, so the sign-in screen may offer a password form, a

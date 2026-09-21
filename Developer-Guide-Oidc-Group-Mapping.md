@@ -1,4 +1,4 @@
-# OIDC Group Mapping
+<a id="oidc-group-mapping"></a>
 
 Enhanced OIDC group mapping converts one configured, verified claim into provider-owned global or project role assignments. It extends the existing OIDC login path without changing whether OIDC login itself is edition-gated.
 

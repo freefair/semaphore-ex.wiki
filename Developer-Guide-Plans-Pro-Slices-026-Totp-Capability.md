@@ -1,4 +1,4 @@
-# Slice 026 — TOTP Capability Lifecycle
+<a id="slice-026--totp-capability-lifecycle"></a>
 
 An administrator can safely enable TOTP, and users can enroll and use it without risking an unrecoverable administrator lockout.
 

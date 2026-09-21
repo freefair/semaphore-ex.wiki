@@ -1,4 +1,4 @@
-# Consul Dynamic Inventory with Semaphore
+<a id="consul-dynamic-inventory-with-semaphore"></a>
 
 ![Ansible Badge](https://img.shields.io/badge/ansible-%23000.svg?style=for-the-badge&logo=ansible&logoColor=white)
 ![Consul Badge](https://img.shields.io/badge/Consul-%23F24C53.svg?style=for-the-badge&logo=consul&logoColor=white)

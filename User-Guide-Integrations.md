@@ -1,4 +1,4 @@
-# Integrations
+<a id="integrations"></a>
 
 Integrations allow establishing interaction between Semaphore and external services, such as GitHub and GitLab.
 

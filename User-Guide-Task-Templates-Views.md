@@ -1,4 +1,4 @@
-# Views
+<a id="views"></a>
 
 Views group task templates into tabs above the template list. A project starts with a single **All** view; you can add your own, for example **Build**, **Deploy**, and **Tools**, so that people find the right template quickly in projects with many templates.
 

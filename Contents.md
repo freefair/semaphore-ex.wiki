@@ -1,4 +1,4 @@
-# Complete documentation index
+<a id="complete-documentation-index"></a>
 
 Every page below is a directly readable Markdown file.
 
@@ -184,10 +184,10 @@ Every page below is a directly readable Markdown file.
 - [Migration Policy](Developer-Guide-Migration-Policy)
 - [OIDC Group Mapping](Developer-Guide-Oidc-Group-Mapping)
 - [Feature Branch Assessment](Developer-Guide-Plans-Feature-Branch-Assessment)
-- [Enhanced Edition Feature Selection](Developer-Guide-Plans-Pro-Feature-Selection)
-- [Enhanced Edition Implementation Plan](Developer-Guide-Plans-Pro-Implementation-Plan)
-- [Slice 001 — Community and Enhanced Builds Share an Executable Contract](Developer-Guide-Plans-Pro-Slices-001-Core-Contract)
-- [Slice 002 — CI Produces Reproducible Community and Enhanced Artifacts](Developer-Guide-Plans-Pro-Slices-002-Dual-Build)
+- [Product Feature Scope](Developer-Guide-Plans-Pro-Feature-Selection)
+- [Product Implementation Plan](Developer-Guide-Plans-Pro-Implementation-Plan)
+- [Slice 001 — Module Compatibility Contract](Developer-Guide-Plans-Pro-Slices-001-Core-Contract)
+- [Slice 002 — Historical Build Compatibility](Developer-Guide-Plans-Pro-Slices-002-Dual-Build)
 - [Slice 003 — Backend Capabilities Control Activation and Downgrade](Developer-Guide-Plans-Pro-Slices-003-Capability-Lifecycle)
 - [Slice 004 — Enhanced Migrations Are Verified Across SQL Dialects](Developer-Guide-Plans-Pro-Slices-004-Migration-Matrix)
 - [Slice 005 — Enhanced Features Inherit Security and Observability Guards](Developer-Guide-Plans-Pro-Slices-005-Security-Observability)
@@ -243,7 +243,7 @@ Every page below is a directly readable Markdown file.
 - [Slice 072 — Policy Guardrails](Developer-Guide-Plans-Pro-Slices-072-Policy-Guardrails)
 - [Slice 073 — Signed Webhooks](Developer-Guide-Plans-Pro-Slices-073-Signed-Webhooks)
 - [Slice 074 — Artifact Retention and Provenance](Developer-Guide-Plans-Pro-Slices-074-Artifact-Retention)
-- [Selected Enhanced Edition Slices](Developer-Guide-Plans-Pro-Slices)
+- [Product Implementation Slices](Developer-Guide-Plans-Pro-Slices)
 - [Current Slice](Developer-Guide-Plans-Pro-Slices-STATUS)
 - [Full-Product Upstream Maintenance](Developer-Guide-Plans-Pro-Slices-Upstream-Maintenance)
 - [Options for Faster Upstream Updates](Developer-Guide-Plans-Pro-Slices-Upstream-Update-Options)
@@ -274,10 +274,10 @@ Every page below is a directly readable Markdown file.
 
 ## Product
 
-- [Documentation home](Home)
+- [Semaphore EX documentation](Home)
 - [Product capabilities](Editions)
 
 ## Documentation maintenance
 
 - [Maintain the Wiki documentation](Developer-Guide-Documentation)
-- [Use the product Wiki as the documentation source](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source)
+- [ADR 0022: Use the product Wiki as the documentation source](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source)

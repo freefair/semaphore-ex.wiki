@@ -1,4 +1,4 @@
-# Slice 061 — Credential Resolution and Audit
+<a id="slice-061--credential-resolution-and-audit"></a>
 
 An authorized task resolves a granted global credential only at execution time, and an administrator can audit exactly which task used which credential version.
 

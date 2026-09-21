@@ -1,4 +1,4 @@
-# Slice 055 — Workflow Versions and Cross-Project References
+<a id="slice-055--workflow-versions-and-cross-project-references"></a>
 
 An authorized user can compare and restore immutable workflow versions, and a workflow can use another project's approved resource only through an explicit grant.
 

@@ -1,4 +1,4 @@
-# Prompts
+<a id="prompts"></a>
 
 Prompts are predefined flags and options specific to each template type that you can enable to allow runtime customization. Unlike [Survey Variables](User-Guide-Task-Templates-Survey-Vars) which are custom fields you create, prompts are built-in options that correspond to specific CLI flags for Ansible, Terraform, and other tools.
 

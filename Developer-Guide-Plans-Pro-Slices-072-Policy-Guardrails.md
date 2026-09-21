@@ -1,4 +1,4 @@
-# Slice 072 — Policy Guardrails
+<a id="slice-072--policy-guardrails"></a>
 
 An administrator can publish a versioned policy, and every task or workflow start receives the same allow, warn, or deny findings before enqueue.
 

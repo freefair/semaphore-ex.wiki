@@ -1,4 +1,4 @@
-# DingTalk
+<a id="dingtalk"></a>
 
 `config.json` example:
 

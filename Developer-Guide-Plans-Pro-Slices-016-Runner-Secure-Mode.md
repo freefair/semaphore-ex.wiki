@@ -1,4 +1,4 @@
-# Slice 016 — Runner Registration Enforces an Explicit Secure Mode
+<a id="slice-016--runner-registration-enforces-an-explicit-secure-mode"></a>
 
 An administrator selects a registration policy and the server rejects runners whose transport, identity, or executor capabilities do not satisfy it.
 

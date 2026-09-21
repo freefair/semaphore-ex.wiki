@@ -1,4 +1,4 @@
-# Pocket-ID config
+<a id="pocket-id-config"></a>
 
 ```json title="config.json"
 "oidc_providers": {

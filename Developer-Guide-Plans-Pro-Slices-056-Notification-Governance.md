@@ -1,4 +1,4 @@
-# Slice 056 — Notification Governance
+<a id="slice-056--notification-governance"></a>
 
 An administrator can route selected task, workflow, approval, and system events to managed destinations and inspect the complete delivery history.
 

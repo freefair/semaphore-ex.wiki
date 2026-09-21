@@ -1,4 +1,4 @@
-# Database Migrations
+<a id="database-migrations"></a>
 
 The `semaphore migrate` command updates or rolls back the Semaphore database
 schema to match a given Semaphore version. Use it for upgrades and downgrades.

@@ -1,4 +1,4 @@
-# Enhanced Module Contract
+<a id="enhanced-module-contract"></a>
 
 Semaphore keeps enhanced behavior behind the Go module path `github.com/semaphoreui/semaphore/pro`.
 The committed root Go Workspace always selects the clean-room implementation at `test/edition-contract/enhanced` without changing imports in the core application.

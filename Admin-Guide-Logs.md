@@ -1,4 +1,4 @@
-# Logs
+<a id="logs"></a>
 
 Semaphore writes server logs to **stdout** and stores **Task** and **Activity** logs in a **database**.
 Optional structured file exports create additional persistent log files; include their retention and collection in your operations plan.

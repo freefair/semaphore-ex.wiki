@@ -1,4 +1,4 @@
-# Project Runner Executor Images
+<a id="project-runner-executor-images"></a>
 
 A template can request one credential-free OCI image for execution by a compatible Docker or Kubernetes runner. The server validates the request at every write and task-start boundary, freezes the resolved value on the task, and never silently falls back to local execution.
 

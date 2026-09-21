@@ -1,4 +1,4 @@
-# Slice 010 — A Project Administrator Registers an Isolated Runner
+<a id="slice-010--a-project-administrator-registers-an-isolated-runner"></a>
 
 A project administrator creates a runner, copies a one-time registration token, registers the runner, and sees it only in that project.
 

@@ -1,4 +1,4 @@
-# LDAP and Active Directory
+<a id="ldap-and-active-directory"></a>
 
 Configure LDAP from the System Information capability panel. The lifecycle is
 `disabled`, `shadow`, selected-user, and active; each transition validates directory

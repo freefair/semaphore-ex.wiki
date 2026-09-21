@@ -1,4 +1,4 @@
-# Kerberos authentication
+<a id="kerberos-authentication"></a>
 
 Semaphore supports Kerberos authentication when running playbooks against **Windows hosts via WinRM**.
 

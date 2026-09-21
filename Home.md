@@ -1,4 +1,4 @@
-# Semaphore EX documentation
+<a id="semaphore-ex-documentation"></a>
 
 These Markdown files are the documentation. Read them in GitHub or any local Markdown viewer.
 No documentation server, Node dependencies, compilation or website is required.

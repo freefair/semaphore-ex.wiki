@@ -1,4 +1,4 @@
-# Slice 047 — LDAP Group Mapping
+<a id="slice-047--ldap-group-mapping"></a>
 
 An administrator can preview and apply LDAP group-to-role mappings, and a directory login receives exactly the managed assignments shown in the preview.
 

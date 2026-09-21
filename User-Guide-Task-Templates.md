@@ -1,4 +1,4 @@
-# Task Templates
+<a id="task-templates"></a>
 
 A task template defines what to run and how: the application, the repository and the file to execute, the inventory, variable groups, credentials, and the options a user may change when starting a task. Every [task](User-Guide-Tasks) is created from a template.
 

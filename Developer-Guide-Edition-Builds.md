@@ -1,4 +1,4 @@
-# Reproducible Full-Product Builds
+<a id="reproducible-full-product-builds"></a>
 
 Semaphore ships one full-featured product build from this repository.
 There is no Community artifact, commercial subscription provider, license activation, or product-tier selection in the supported build and release paths.

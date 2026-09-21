@@ -1,4 +1,4 @@
-# Get Started
+<a id="get-started"></a>
 
 Semaphore UI is a web interface and API for running repeatable automation with Ansible, Terraform/OpenTofu, Bash, PowerShell, and Python. It brings together automation stored in Git, credentials, variables, schedules, workflows, and execution environments, then keeps the status and log for every run.
 

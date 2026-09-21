@@ -1,4 +1,4 @@
-# Google config
+<a id="google-config"></a>
 
 ```json title="config.json"
 {

@@ -1,4 +1,4 @@
-# Kubernetes (Helm chart)
+<a id="kubernetes-helm-chart"></a>
 
 Semaphore provides a helm chart for installation on Kubernetes.
 

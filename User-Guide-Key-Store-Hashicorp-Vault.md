@@ -1,4 +1,4 @@
-# HashiCorp Vault secret storage
+<a id="hashicorp-vault-secret-storage"></a>
 
 Semaphore UI supports HashiCorp Vault as a storage for secrets.
 

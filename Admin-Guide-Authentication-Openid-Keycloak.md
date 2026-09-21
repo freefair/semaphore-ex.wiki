@@ -1,4 +1,4 @@
-# Keycloak config
+<a id="keycloak-config"></a>
 
 ```yaml title="config.json"
 {

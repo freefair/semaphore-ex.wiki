@@ -1,4 +1,4 @@
-# Snap (deprecated)
+<a id="snap-deprecated"></a>
 
 To install Semaphore via snap, run following command in terminal:
 

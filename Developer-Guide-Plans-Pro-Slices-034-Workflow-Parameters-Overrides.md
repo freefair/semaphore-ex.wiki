@@ -1,4 +1,4 @@
-# Slice 034 — Workflow Parameters and Node Overrides
+<a id="slice-034--workflow-parameters-and-node-overrides"></a>
 
 A workflow author declares typed run parameters, and an authorized starter supplies values that become an immutable, auditable run snapshot.
 

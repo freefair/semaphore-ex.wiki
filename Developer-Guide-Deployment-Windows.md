@@ -1,8 +1,8 @@
-# Deployment Windows
+<a id="deployment-windows"></a>
 
 Deployment windows are an Enhanced, project-scoped admission policy. Every task or workflow start is evaluated immediately before its durable enqueue. The same evaluator covers authenticated manual starts, schedules, API and webhook workflow triggers, integrations, autorun, and delayed workflow nodes.
 
-Community keeps its existing start behavior. When the `deployment_windows` capability is unavailable, the governance UI is absent and the shared enqueue paths do not acquire an Enhanced dependency.
+The unwired upstream compatibility implementation retains its existing start behavior. When the `deployment_windows` capability is unavailable, the governance UI is absent and the shared enqueue paths do not acquire an Enhanced dependency.
 
 ## Policy model
 

@@ -1,4 +1,4 @@
-# Slice 015 — A Template Selects the Runner Executor Image
+<a id="slice-015--a-template-selects-the-runner-executor-image"></a>
 
 A template author sets an allowed executor image and sees that exact image used by a compatible runner.
 

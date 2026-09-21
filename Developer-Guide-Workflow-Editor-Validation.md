@@ -1,4 +1,4 @@
-# Workflow Editor and Definition Validation
+<a id="workflow-editor-and-definition-validation"></a>
 
 The Enhanced edition provides a project-scoped workflow authoring contract before workflow execution is enabled. Authorized project users can create, connect, move, validate, save, reopen, and edit a graph. SQL remains the durable authority, and the backend validates every definition before persistence.
 

@@ -1,4 +1,4 @@
-# ADR 0009: Store Initial Bounded Artifacts in SQL
+<a id="adr-0009-store-initial-bounded-artifacts-in-sql"></a>
 
 ## Status
 

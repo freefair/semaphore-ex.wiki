@@ -1,7 +1,7 @@
-# Custom Project Roles
+<a id="custom-project-roles"></a>
 
 Enhanced Edition lets a project administrator define a project-scoped role, assign it to a project member, and enforce that role at the backend API boundary.
-Community Edition keeps the same shared interfaces and built-in roles but reports custom project roles as unavailable.
+The unwired upstream compatibility implementation retains shared interfaces and built-in roles. It is not a supported product edition.
 
 [[toc]]
 
@@ -21,7 +21,7 @@ The UI reads this catalog instead of maintaining a second checkbox model.
 
 The `project_roles` capability gates every custom-role read and mutation.
 The clean-room Enhanced implementation exposes read and write access as active.
-The Community provider returns `unavailable`, and its role controller preserves the existing empty or not-found responses without accessing a repository.
+The unwired upstream compatibility provider returns `unavailable`, and its role controller preserves the existing empty or not-found responses without accessing a repository.
 
 ## Built-in Compatibility
 

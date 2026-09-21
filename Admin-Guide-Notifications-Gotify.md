@@ -1,4 +1,4 @@
-# Gotify
+<a id="gotify"></a>
 
 `config.json` example:
 

@@ -1,4 +1,4 @@
-# Project Runner Tag Placement
+<a id="project-runner-tag-placement"></a>
 
 Runner tag placement maps one task to one eligible project or global runner and records why that runner won. The decision is deterministic for the same candidate state, capacity-safe across server nodes, and visible to project members without exposing runner credentials or task secrets.
 Container image compatibility extends this candidate policy as documented in [Project Runner Executor Images](Developer-Guide-Project-Runner-Executor-Images).

@@ -1,4 +1,4 @@
-# Microsoft Teams
+<a id="microsoft-teams"></a>
 
 `config.json` example:
 

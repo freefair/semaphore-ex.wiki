@@ -1,4 +1,4 @@
-# Introduction
+<a id="introduction"></a>
 
 This section is for anyone meeting Semaphore for the first time, whether you will
 install it or only use it. It answers the questions that come before any procedure:

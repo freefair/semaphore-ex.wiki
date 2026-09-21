@@ -1,4 +1,4 @@
-# Slice 041 — Cross-Node Coordination
+<a id="slice-041--cross-node-coordination"></a>
 
 Any healthy server node can publish live events while cluster-wide scheduled work is claimed exactly once through durable authority.
 

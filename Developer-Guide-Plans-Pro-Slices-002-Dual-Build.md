@@ -1,6 +1,6 @@
-# Slice 002 — CI Produces Reproducible Community and Enhanced Artifacts
+<a id="slice-002--historical-build-compatibility"></a>
 
-A maintainer can build and identify both editions from one pinned core/enhanced revision pair.
+The original dual-build acceptance record below is historical. Semaphore EX now ships one full-featured build, as defined by [ADR 0010](Developer-Guide-Adr-0010-Ship-One-Full-Featured-Product) and the [build guide](Developer-Guide-Edition-Builds). The disabled upstream implementation is compatibility scaffolding, not a release artifact.
 
 | Field | Value |
 |---|---|
@@ -9,7 +9,7 @@ A maintainer can build and identify both editions from one pinned core/enhanced 
 | Primary paths | `Taskfile.yml`, `.github/workflows/`, container build definitions, `web/` |
 | Out of scope | Publishing or pushing artifacts |
 
-## Implementation
+## Historical implementation
 
 - [x] Define Community and enhanced matrix jobs with pinned toolchains and module revisions.
 - [x] Build server, runner, frontend, and containers for both editions.
@@ -17,7 +17,7 @@ A maintainer can build and identify both editions from one pinned core/enhanced 
 - [x] Emit edition, core revision, enhanced revision, SBOM, and provenance with each artifact.
 - [x] Add startup smoke checks for edition and effective capability payload.
 
-## Tests and Acceptance
+## Historical tests and acceptance
 
 | Layer | Required evidence |
 |---|---|

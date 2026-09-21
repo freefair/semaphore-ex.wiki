@@ -1,4 +1,4 @@
-# Slice 046 — Global and Template Roles
+<a id="slice-046--global-and-template-roles"></a>
 
 A global administrator can delegate bounded system permissions and a project administrator can restrict template actions independently of broad project access.
 

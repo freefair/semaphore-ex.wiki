@@ -1,4 +1,4 @@
-# ADR 0019: Preserve Generated SSH Key Contracts During Upstream Sync
+<a id="adr-0019-preserve-generated-ssh-key-contracts-during-upstream-sync"></a>
 
 ## Status
 

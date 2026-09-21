@@ -1,4 +1,4 @@
-# Core concepts
+<a id="core-concepts"></a>
 
 Semaphore has one central idea: a **task template** gathers everything a run needs,
 and running it produces a **task**. Learning where each piece of that "everything"

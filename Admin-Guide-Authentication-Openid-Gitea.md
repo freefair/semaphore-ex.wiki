@@ -1,4 +1,4 @@
-# Gitea config
+<a id="gitea-config"></a>
 
 ```json title="config.json"
 "oidc_providers": {

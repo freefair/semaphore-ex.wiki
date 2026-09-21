@@ -1,4 +1,4 @@
-# Key Store
+<a id="key-store"></a>
 
 The Key Store in Semaphore is used to store credentials for accessing remote Repositories, accessing remote hosts, sudo credentials, and Ansible vault passwords.
 

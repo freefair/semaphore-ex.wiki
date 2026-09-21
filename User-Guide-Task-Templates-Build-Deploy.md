@@ -1,4 +1,4 @@
-# Build and deploy templates
+<a id="build-and-deploy-templates"></a>
 
 Besides plain **Task** templates, Semaphore has two template types that form a simple pipeline: **Build** creates a versioned artifact, **Deploy** ships a chosen version to servers. Both types are selected in the template form and change what the user sees when starting a task.
 

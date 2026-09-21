@@ -1,4 +1,4 @@
-# Runner Secure Mode
+<a id="runner-secure-mode"></a>
 
 Runner secure mode is an explicit, server-owned registration policy. It does
 not infer security from a collection of optional flags and it never falls back

@@ -1,6 +1,6 @@
-# Slice 001 — Community and Enhanced Builds Share an Executable Contract
+<a id="slice-001--module-compatibility-contract"></a>
 
-An enhanced test implementation can replace the Community `pro/` module while the Community binary retains its current disabled behavior.
+The product selects the repository-contained full-feature implementation. Contract checks preserve compatibility with upstream interfaces and the unwired disabled implementation.
 
 | Field | Value |
 |---|---|

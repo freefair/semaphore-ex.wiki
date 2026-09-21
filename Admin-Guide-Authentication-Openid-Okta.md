@@ -1,4 +1,4 @@
-# Okta config
+<a id="okta-config"></a>
 
 ```yaml title="config.json"
 {

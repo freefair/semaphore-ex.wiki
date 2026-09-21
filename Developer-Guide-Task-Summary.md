@@ -1,4 +1,4 @@
-# Persisted Ansible Task Summaries
+<a id="persisted-ansible-task-summaries"></a>
 
 The enhanced edition stores a normalized Ansible result summary while a task runs. The summary is a durable projection of versioned runner events; page refreshes and repair operations read those persisted events and never parse the raw task log.
 

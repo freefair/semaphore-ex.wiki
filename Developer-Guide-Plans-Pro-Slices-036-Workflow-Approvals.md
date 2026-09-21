@@ -1,4 +1,4 @@
-# Slice 036 — Workflow Approvals
+<a id="slice-036--workflow-approvals"></a>
 
 A workflow can pause at an approval node until an authorized user approves, rejects, or reaches a configured timeout.
 

@@ -1,8 +1,8 @@
-# ADR 0011: Merge Reference Navigation with Product Contracts
+<a id="adr-0011-merge-reference-navigation-with-product-contracts"></a>
 
 ## Status
 
-Website rendering, navigation components and locale builds are superseded by [ADR 0021](Developer-Guide-Adr-0021-Publish-Plain-Markdown-Documentation).
+Reference-generation workflow superseded by [ADR 0022](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source); other decisions remain applicable.
 
 Accepted
 

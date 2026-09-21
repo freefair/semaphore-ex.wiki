@@ -1,4 +1,4 @@
-# Slice 033 — Workflow Artifacts
+<a id="slice-033--workflow-artifacts"></a>
 
 A downstream workflow node can consume a bounded, typed output produced by a reachable upstream node.
 

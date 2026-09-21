@@ -1,4 +1,4 @@
-# Inventory
+<a id="inventory"></a>
 
 ![Inventory list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/inventory-list.webp)
 

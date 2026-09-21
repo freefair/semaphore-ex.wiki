@@ -1,4 +1,4 @@
-# Caddy config
+<a id="caddy-config"></a>
 
 Caddy supports websockets and will by default only enable secure TLS ciphers (TLS1.2 + TLS1.3), so minimal config is needed.
 

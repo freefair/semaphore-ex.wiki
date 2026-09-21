@@ -1,4 +1,4 @@
-# Slice 052 — Kubernetes Executor
+<a id="slice-052--kubernetes-executor"></a>
 
 An authorized project user can run one ordinary Semaphore task as a Kubernetes Job and follow its normal logs and result.
 

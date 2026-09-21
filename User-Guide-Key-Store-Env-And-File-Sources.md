@@ -1,4 +1,4 @@
-# Keys from environment variables and files
+<a id="keys-from-environment-variables-and-files"></a>
 
 Besides storing a secret in the database, a Key Store entry can read its value at task time from
 a **file** on the Semaphore server or from an **environment variable** of the Semaphore server process.

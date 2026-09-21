@@ -1,4 +1,4 @@
-# Slice 062 — Server-Generated SSH Keys
+<a id="slice-062--server-generated-ssh-keys"></a>
 
 An authorized user can ask Semaphore to generate an SSH credential and copy its public OpenSSH key without ever receiving the stored private key back.
 

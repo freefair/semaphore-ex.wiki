@@ -1,4 +1,4 @@
-# Workflow Approvals
+<a id="workflow-approvals"></a>
 
 An approval node pauses a workflow after all selected predecessors have completed and before it creates any downstream task.
 The request is a durable snapshot of the node configuration, so later edits to the workflow definition cannot change who may decide an already pending approval.

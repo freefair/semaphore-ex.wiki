@@ -1,4 +1,4 @@
-# Additional configuration schemas
+<a id="additional-configuration-schemas"></a>
 
 This reference complements the [complete startup parameter list](Reference-Configuration).
 It covers structured values declared in external types, the separate encryption file, process-only variables and container bootstrap inputs.

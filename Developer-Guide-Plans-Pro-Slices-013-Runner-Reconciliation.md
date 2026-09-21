@@ -1,4 +1,4 @@
-# Slice 013 — Lost Runner Assignments Reach a Deterministic Result
+<a id="slice-013--lost-runner-assignments-reach-a-deterministic-result"></a>
 
 When a runner disappears, an operator sees the assignment requeued or failed according to an explicit policy, and late reports cannot overwrite the terminal result.
 

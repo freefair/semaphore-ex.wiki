@@ -1,4 +1,4 @@
-# Docker Executor
+<a id="docker-executor"></a>
 
 An enhanced-edition runner can execute each assigned task in a dedicated Docker container while keeping checkout, task selection, and Docker-daemon authority on the trusted runner.
 

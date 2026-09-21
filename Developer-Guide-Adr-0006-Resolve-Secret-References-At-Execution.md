@@ -1,4 +1,4 @@
-# ADR 0006: Resolve Secret References at Execution Time
+<a id="adr-0006-resolve-secret-references-at-execution-time"></a>
 
 ## Status
 

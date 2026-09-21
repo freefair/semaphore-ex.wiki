@@ -1,4 +1,4 @@
-# Workflow File Artifacts
+<a id="workflow-file-artifacts"></a>
 
 Enhanced Edition can retain bounded files produced by workflow task attempts and make them available to authorized users through the existing Workflow Run view.
 File artifacts are separate from [typed JSON workflow artifacts](Developer-Guide-Workflow-Artifacts): they use their own persistence, API, authorization policy, and retention lifecycle.

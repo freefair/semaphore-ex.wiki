@@ -1,4 +1,4 @@
-# Workflow Artifacts
+<a id="workflow-artifacts"></a>
 
 The Enhanced edition lets a workflow task publish bounded, typed JSON values for graph-reachable downstream tasks.
 SQL stores the run-scoped value and provenance, while workflow definitions and user-visible payloads remain value-free.

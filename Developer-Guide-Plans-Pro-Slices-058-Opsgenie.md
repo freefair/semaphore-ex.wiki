@@ -1,4 +1,4 @@
-# Slice 058 — Opsgenie Delivery
+<a id="slice-058--opsgenie-delivery"></a>
 
 A routed failure creates or deduplicates one Opsgenie alert, and the asynchronous provider result remains visible until success or terminal failure.
 

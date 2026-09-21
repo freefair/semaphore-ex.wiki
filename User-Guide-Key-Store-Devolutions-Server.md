@@ -1,4 +1,4 @@
-# Devolutions Server secret storage
+<a id="devolutions-server-secret-storage"></a>
 
 Devolutions Server is not implemented in Semaphore EX. The product does not expose
 a connection form, runtime resolver, or secret-sync provider for it.

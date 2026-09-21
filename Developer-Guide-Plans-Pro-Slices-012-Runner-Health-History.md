@@ -1,4 +1,4 @@
-# Slice 012 — Operators See Runner Health and Task History
+<a id="slice-012--operators-see-runner-health-and-task-history"></a>
 
 An operator sees version, platform, start time, uptime, heartbeat state, current load, and completed assignments for each runner.
 

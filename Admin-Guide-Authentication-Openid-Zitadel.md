@@ -1,4 +1,4 @@
-# Zitadel config
+<a id="zitadel-config"></a>
 
 ```json title="config.json"
 {

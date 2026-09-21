@@ -1,4 +1,4 @@
-# Reverse proxy
+<a id="reverse-proxy"></a>
 
 A reverse proxy sits in front of Semaphore and terminates TLS, so browsers and
 runners talk to it over HTTPS while Semaphore itself listens on plain HTTP on the

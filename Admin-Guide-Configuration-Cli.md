@@ -1,4 +1,4 @@
-# Interactive setup
+<a id="interactive-setup"></a>
 
 Use this option for first time configuration.
 

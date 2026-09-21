@@ -1,4 +1,4 @@
-# Slice 027 — LDAP Capability Lifecycle
+<a id="slice-027--ldap-capability-lifecycle"></a>
 
 An administrator can validate and enable LDAP authentication while retaining a tested local-administrator recovery path.
 

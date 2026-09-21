@@ -1,4 +1,4 @@
-# Server-Generated SSH Keys
+<a id="server-generated-ssh-keys"></a>
 
 Semaphore exposes server-side SSH key generation as explicit project-key
 commands. Imported-key CRUD remains unchanged.

@@ -1,4 +1,4 @@
-# ADR 0004: Encrypt and Version Terraform HTTP State
+<a id="adr-0004-encrypt-and-version-terraform-http-state"></a>
 
 ## Status
 

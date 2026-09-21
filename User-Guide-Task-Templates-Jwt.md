@@ -1,4 +1,4 @@
-# Task JWTs
+<a id="task-jwts"></a>
 
 When [JWT issuance is enabled on the server](Admin-Guide-Security-Jwt),
 a template can mint a short-lived, signed token for every task it spawns.

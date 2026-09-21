@@ -1,4 +1,4 @@
-# Settings
+<a id="settings"></a>
 
 The **Settings** tab of the project dashboard is available to project **Owners**. It holds the general project options and the destructive actions.
 

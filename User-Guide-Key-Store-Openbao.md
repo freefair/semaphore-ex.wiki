@@ -1,4 +1,4 @@
-# OpenBao secret storage
+<a id="openbao-secret-storage"></a>
 
 Semaphore UI supports [OpenBao](https://openbao.org) as a storage for secrets.
 

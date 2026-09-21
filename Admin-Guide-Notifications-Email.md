@@ -1,4 +1,4 @@
-# Email
+<a id="email"></a>
 
 Example `config.json` for configuring AWS SMTP email notifications:
 

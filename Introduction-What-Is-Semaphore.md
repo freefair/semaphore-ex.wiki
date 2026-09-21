@@ -1,4 +1,4 @@
-# What is Semaphore
+<a id="what-is-semaphore"></a>
 
 Semaphore UI is a self-hosted web interface and REST API for running automation that
 you already have. You point it at a Git repository holding your Ansible playbooks,

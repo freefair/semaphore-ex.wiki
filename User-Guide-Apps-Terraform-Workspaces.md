@@ -1,4 +1,4 @@
-# Workspaces
+<a id="workspaces"></a>
 
 ![Workspaces tab of a template](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/template-workspaces.webp)
 

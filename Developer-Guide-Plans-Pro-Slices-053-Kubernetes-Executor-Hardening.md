@@ -1,4 +1,4 @@
-# Slice 053 — Kubernetes Executor Hardening
+<a id="slice-053--kubernetes-executor-hardening"></a>
 
 An administrator can enforce namespace, Pod Security, resource, network, and cleanup policy before any Kubernetes Job is admitted.
 

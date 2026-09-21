@@ -1,4 +1,4 @@
-# Notifications
+<a id="notifications"></a>
 
 Semaphore reports task results to chat and e-mail. A channel is configured once on
 the server, in `config.json` or through environment variables, and then applies to

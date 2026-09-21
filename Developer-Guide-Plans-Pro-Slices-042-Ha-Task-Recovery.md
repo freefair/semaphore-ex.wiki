@@ -1,4 +1,4 @@
-# Slice 042 — HA Task Recovery
+<a id="slice-042--ha-task-recovery"></a>
 
 When a server node dies, another node identifies its orphaned task control work and safely resumes reconciliation without duplicating execution.
 

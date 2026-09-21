@@ -1,4 +1,4 @@
-# Bitbucket Access Token
+<a id="bitbucket-access-token"></a>
 
 You can use a Bitbucket Access Token in Semaphore to access repositories from Bitbucket.
 

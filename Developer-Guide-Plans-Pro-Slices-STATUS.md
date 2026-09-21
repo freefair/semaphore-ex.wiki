@@ -1,8 +1,8 @@
-# Current Slice
+<a id="current-slice"></a>
 
 - [x] Maintenance — Effective feature-flag documentation
   - [x] Distinguish parsed configuration, persisted lifecycle, and authorization controls
-  - [x] Document boolean defaults and named application/provider flags in the generated reference
+  - [x] Document boolean defaults and named application/provider flags in the configuration reference
   - [x] Verify all twelve audit findings, rendered reference, and locale fallbacks
 
 - [x] Maintenance — Upstream generated SSH key compatibility
@@ -125,7 +125,7 @@
       - [x] Verify the root-cause fix through the complete HA resilience gate
   - [x] Push root `develop` with an exact force-with-lease and verify required GitHub pipelines
 
-# All Slices
+<a id="all-slices"></a>
 
 - [x] 001 — Core contract
 - [x] 002 — Dual-build verification

@@ -1,4 +1,4 @@
-# Project Runner Lifecycle
+<a id="project-runner-lifecycle"></a>
 
 Project administrators can edit, activate, deactivate, clear, re-register, and safely delete project runners through the enhanced module.
 The backend owns every state transition and rejects destructive changes while unfinished tasks are assigned to the runner.

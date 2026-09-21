@@ -1,8 +1,8 @@
-# ADR 0020: Document Effective Feature Controls
+<a id="adr-0020-document-effective-feature-controls"></a>
 
 ## Status
 
-Accepted
+Reference-generation workflow superseded by [ADR 0022](Developer-Guide-Adr-0022-Use-The-Product-Wiki-As-The-Documentation-Source); other decisions remain applicable.
 
 ## Context
 

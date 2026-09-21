@@ -1,4 +1,4 @@
-# Prerequisites
+<a id="prerequisites"></a>
 
 Semaphore has few hard requirements of its own. Most of what you need to prepare
 belongs to the automation it will run and to the environment around it. Work through

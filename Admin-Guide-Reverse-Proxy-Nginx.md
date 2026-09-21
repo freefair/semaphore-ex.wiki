@@ -1,4 +1,4 @@
-# Nginx config
+<a id="nginx-config"></a>
 
 Configuration example:
 

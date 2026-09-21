@@ -1,4 +1,4 @@
-# Projects
+<a id="projects"></a>
 
 The `semaphore projects` command exports and imports projects as backup files. A
 backup is a single JSON document that contains a project's templates,

@@ -1,4 +1,4 @@
-# Full-Product Upstream Maintenance
+<a id="full-product-upstream-maintenance"></a>
 
 This runbook defines how to merge upstream into the `freefair/semaphore-ex` full-product fork from `semaphoreui/semaphore` without silently dropping selected feature behavior or current upstream fixes.
 It is written for maintainers and coding agents that have the repository but no access to a separate commercial module.

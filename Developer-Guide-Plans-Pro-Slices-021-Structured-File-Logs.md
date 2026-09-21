@@ -1,4 +1,4 @@
-# Slice 021 — Structured File Logs
+<a id="slice-021--structured-file-logs"></a>
 
 An operator can enable bounded, redacted JSON Lines logs for application events, task events, and results without changing normal task execution.
 

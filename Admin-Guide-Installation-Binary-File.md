@@ -1,4 +1,4 @@
-# Binary file
+<a id="binary-file"></a>
 
 > **Tip**
 >

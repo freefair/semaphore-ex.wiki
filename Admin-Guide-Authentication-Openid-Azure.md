@@ -1,4 +1,4 @@
-# Azure config
+<a id="azure-config"></a>
 
 ```json title="config.json"
 {

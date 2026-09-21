@@ -1,4 +1,4 @@
-# Project Runner Health and History
+<a id="project-runner-health-and-history"></a>
 
 Project operators can inspect the latest runner process report and completed assignment history without receiving runner authentication material.
 The core owns the report protocol and persistence, while the replaceable enhanced module owns project-scoped authorization and presentation endpoints.

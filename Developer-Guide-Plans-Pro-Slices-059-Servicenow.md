@@ -1,4 +1,4 @@
-# Slice 059 — ServiceNow Delivery
+<a id="slice-059--servicenow-delivery"></a>
 
 A routed failure creates one ServiceNow incident, later updates target that exact record, and delivery history links the source lifecycle to the returned record identity.
 

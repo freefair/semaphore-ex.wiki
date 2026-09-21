@@ -1,4 +1,4 @@
-# Cloud deployment
+<a id="cloud-deployment"></a>
 
 You can run Semaphore in any cloud environment using the same supported installation methods:
 

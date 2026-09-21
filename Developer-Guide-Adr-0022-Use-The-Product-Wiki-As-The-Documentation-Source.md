@@ -1,4 +1,4 @@
-# ADR 0022: Use the product Wiki as the documentation source
+<a id="adr-0022-use-the-product-wiki-as-the-documentation-source"></a>
 
 ## Status
 
@@ -11,6 +11,8 @@ second independently maintained documentation repository or a site build.
 GitHub cannot render an ordinary repository directly as its Wiki; a Wiki has
 its own Git repository.
 
+This decision supersedes the reference-generation workflow in ADR 0011, ADR 0020 and ADR 0021.
+
 ## Decision
 
 Move the English manual into `freefair/semaphore-ex.wiki.git`.
@@ -19,7 +21,8 @@ Edit Wiki pages in GitHub or in that checkout; these are two ways to edit one
 source, not synchronized copies.
 Keep page filenames globally unique and use Wiki page links without `.md`.
 Store referenced images in the Wiki's `static` directory.
-Reference generators in the product write directly into the Wiki checkout.
+Maintain references directly as Markdown. Remove documentation generators and their pipeline dependencies.
+GitHub supplies page titles and native navigation; omit duplicate body titles and a custom sidebar.
 The product's Markdown checker validates the Wiki files without compiling them.
 
 A mirror of the previous docs repository is explicitly rejected.

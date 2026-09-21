@@ -1,4 +1,4 @@
-# Slice 050 — Docker Executor
+<a id="slice-050--docker-executor"></a>
 
 An authorized project user can run one ordinary Semaphore task in an isolated Docker container and follow its normal logs and result.
 

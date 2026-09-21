@@ -1,4 +1,4 @@
-# AWS Secrets Manager secret storage
+<a id="aws-secrets-manager-secret-storage"></a>
 
 AWS Secrets Manager is not implemented in Semaphore EX. The product does not expose
 an AWS credential form, runtime resolver, or secret-sync provider for it.

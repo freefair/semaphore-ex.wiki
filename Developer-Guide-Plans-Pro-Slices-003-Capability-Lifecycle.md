@@ -1,4 +1,4 @@
-# Slice 003 — Backend Capabilities Control Activation and Downgrade
+<a id="slice-003--backend-capabilities-control-activation-and-downgrade"></a>
 
 An administrator can activate or disable a test capability, and API, worker, and UI behavior change consistently without deleting data.
 

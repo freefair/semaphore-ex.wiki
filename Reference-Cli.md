@@ -1,4 +1,4 @@
-# CLI
+<a id="cli"></a>
 
 The `semaphore` binary is both the server and a full administration tool. Run it
 with no arguments (or `semaphore help`) to list every command:
@@ -7,7 +7,7 @@ with no arguments (or `semaphore help`) to list every command:
 semaphore help
 ```
 
-For the exhaustive, generated list of every command and flag, see the
+For the complete list of every command and flag, see the
 [Command reference](Reference-Cli-Commands). Most administrative tasks have a
 dedicated command group:
 

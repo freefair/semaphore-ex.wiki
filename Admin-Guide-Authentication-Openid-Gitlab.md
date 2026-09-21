@@ -1,4 +1,4 @@
-# GitLab config
+<a id="gitlab-config"></a>
 
 ```json title="config.json"
 {

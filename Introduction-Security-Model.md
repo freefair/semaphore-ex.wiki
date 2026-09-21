@@ -1,4 +1,4 @@
-# Security model
+<a id="security-model"></a>
 
 Semaphore holds the credentials to your infrastructure and runs code against it. Two
 properties follow from that, and both shape every other decision on this page:

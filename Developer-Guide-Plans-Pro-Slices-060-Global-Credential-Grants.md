@@ -1,4 +1,4 @@
-# Slice 060 — Global Credential Grants
+<a id="slice-060--global-credential-grants"></a>
 
 A global administrator can create a reusable credential reference and grant a project permission to use it without revealing or copying its value.
 

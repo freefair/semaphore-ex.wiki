@@ -1,4 +1,4 @@
-# Options for Faster Upstream Updates
+<a id="options-for-faster-upstream-updates"></a>
 
 The regular-merge option is adopted by the [maintenance procedure](Developer-Guide-Plans-Pro-Slices-Upstream-Maintenance).
 The ownership ledger, contract checks, assessment tooling, and measured documentation

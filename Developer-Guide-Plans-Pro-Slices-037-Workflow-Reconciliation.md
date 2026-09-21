@@ -1,4 +1,4 @@
-# Slice 037 — Workflow Reconciliation
+<a id="slice-037--workflow-reconciliation"></a>
 
 An operator can stop a workflow, and interrupted workflow progression resumes safely after a process restart without duplicating tasks or approvals.
 

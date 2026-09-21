@@ -1,4 +1,4 @@
-# Slice 011 — A Project Administrator Manages Runner Lifecycle
+<a id="slice-011--a-project-administrator-manages-runner-lifecycle"></a>
 
 A project administrator edits, activates, deactivates, clears, re-registers, and safely deletes a project runner.
 

@@ -1,4 +1,4 @@
-# Configuration file
+<a id="configuration-file"></a>
 
 - [Loading order](#loading-order)
 - [Server example](#server-example)

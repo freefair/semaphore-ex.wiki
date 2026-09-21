@@ -1,4 +1,4 @@
-# Capability Lifecycle
+<a id="capability-lifecycle"></a>
 
 Semaphore resolves enhanced capabilities in the backend and carries one immutable decision snapshot through each operation. The UI presents that decision; it is not an enforcement boundary.
 

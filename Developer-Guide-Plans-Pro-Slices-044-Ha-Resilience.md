@@ -1,4 +1,4 @@
-# Slice 044 — HA Resilience Verification
+<a id="slice-044--ha-resilience-verification"></a>
 
 An operator can perform a documented rolling upgrade and node-failure exercise while accepted work remains available and consistent.
 

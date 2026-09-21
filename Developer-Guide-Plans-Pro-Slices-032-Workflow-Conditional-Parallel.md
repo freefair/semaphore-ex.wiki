@@ -1,4 +1,4 @@
-# Slice 032 — Conditional Parallel Workflow
+<a id="slice-032--conditional-parallel-workflow"></a>
 
 A workflow can choose branches from completed node output, run independent nodes concurrently, and join them with explicit semantics.
 

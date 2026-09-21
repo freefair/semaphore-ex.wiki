@@ -1,4 +1,4 @@
-# Encryption Keys
+<a id="encryption-keys"></a>
 
 Semaphore encrypts the most sensitive data it stores — **Access Key secrets**
 (SSH private keys, login/password pairs, secret strings) and the **JWT signing

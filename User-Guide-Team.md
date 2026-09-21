@@ -1,4 +1,4 @@
-# Teams
+<a id="teams"></a>
 
 In Semaphore UI, every project is associated with a **Team**. Only team members and admins can access the project. Each member of the team is assigned one of four built-in roles, which govern their level of access and the actions they can perform.
 

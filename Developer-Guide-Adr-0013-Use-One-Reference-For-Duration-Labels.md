@@ -1,4 +1,4 @@
-# ADR 0013: Use One Reference for Duration Labels
+<a id="adr-0013-use-one-reference-for-duration-labels"></a>
 
 ## Status
 

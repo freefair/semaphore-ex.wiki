@@ -1,4 +1,4 @@
-# Vaults
+<a id="vaults"></a>
 
 The `semaphore vault` command manages the encryption of the secrets Semaphore
 stores in the database — **Access Key secrets** (SSH keys, login/password pairs,

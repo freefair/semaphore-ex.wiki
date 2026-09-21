@@ -1,4 +1,4 @@
-# Shell/Bash scripts
+<a id="shellbash-scripts"></a>
 
 Semaphore can run shell scripts using `/bin/bash`. To do this, create a **Bash Script** task template.
 

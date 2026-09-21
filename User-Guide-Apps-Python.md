@@ -1,4 +1,4 @@
-# Python
+<a id="python"></a>
 
 Semaphore can run Python scripts directly. To do this, create a **Python** task template.
 

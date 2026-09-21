@@ -1,4 +1,4 @@
-# Slice 004 — Enhanced Migrations Are Verified Across SQL Dialects
+<a id="slice-004--enhanced-migrations-are-verified-across-sql-dialects"></a>
 
 A maintainer can upgrade and roll back an enhanced schema fixture on every selected database without corrupting Community data.
 

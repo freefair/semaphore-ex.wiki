@@ -1,4 +1,4 @@
-# Audit Webhook Export
+<a id="audit-webhook-export"></a>
 
 Audit webhook export sends a versioned, allowlisted audit stream from an Enhanced Edition installation to an administrator-controlled HTTPS receiver.
 It uses a transactional outbox so a persisted audit event is never separated from its delivery record.
@@ -81,7 +81,7 @@ Delivery history exposes only bounded reason codes, never raw dependency errors 
 ## Administration API
 
 All endpoints require an authenticated administrator session or API token and use the normal `/api` prefix.
-Community Edition keeps the route shape but returns `404` because export is unavailable.
+The unwired upstream compatibility implementation returns `404` for export; Semaphore EX ships the full implementation.
 
 | Method and path | Purpose | Success response |
 |---|---|---|
@@ -119,7 +119,7 @@ The serialized payload, credential, encrypted material, plaintext signing secret
 
 Pagination defaults to 25 rows.
 `count` must be between 1 and 100, and `offset` must be non-negative.
-Invalid input returns `400`, an unconfigured pause, resume, or test operation returns `409`, unavailable Community behavior returns `404`, and internal failures return a stable `500` response.
+Invalid input returns `400`, an unconfigured pause, resume, or test operation returns `409`, the unavailable compatibility implementation returns `404`, and internal failures return a stable `500` response.
 
 ## Administration UI
 

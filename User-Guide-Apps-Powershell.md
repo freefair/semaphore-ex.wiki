@@ -1,4 +1,4 @@
-# PowerShell
+<a id="powershell"></a>
 
 Semaphore can run PowerShell scripts on Windows hosts (or from a Windows runner). To do this, create a **PowerShell** task template.
 

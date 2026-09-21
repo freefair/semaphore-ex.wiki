@@ -1,4 +1,4 @@
-# Project Runner Registration
+<a id="project-runner-registration"></a>
 
 Project runners use a project-bound, one-time registration flow. The enhanced controller creates the runner identity first, returns registration material once, and keeps the runner visible only inside its originating project.
 
@@ -36,7 +36,7 @@ sequenceDiagram
 
 Project membership and capability decisions are enforced independently in the backend. Route middleware resolves a runner through both `project_id` and `runner_id`; a runner from another project is indistinguishable from a missing runner.
 
-The existing subscription-service constructor parameter remains part of the cross-module compatibility signature, but this slice does not apply runner quotas. Commercial quota enforcement is not selected in this backlog; availability comes from the backend `project_runners` capability decision.
+The existing subscription-service constructor parameter remains part of the cross-module compatibility signature, but this slice does not apply runner quotas. Semaphore EX has no subscription quotas; availability comes from the backend `project_runners` capability decision.
 
 ## Registration Material
 

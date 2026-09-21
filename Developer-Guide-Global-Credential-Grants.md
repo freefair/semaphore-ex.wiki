@@ -1,4 +1,4 @@
-# Global Credential Grants
+<a id="global-credential-grants"></a>
 
 Enhanced Edition can keep one reusable credential at global scope and grant selected projects permission to reference it without copying or disclosing the value.
 Authorized workflow tasks resolve the current credential version only at dispatch time and retain value-free usage provenance.

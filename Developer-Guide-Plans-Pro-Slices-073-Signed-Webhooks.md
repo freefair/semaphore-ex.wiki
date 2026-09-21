@@ -1,4 +1,4 @@
-# Slice 073 — Signed Webhooks
+<a id="slice-073--signed-webhooks"></a>
 
 A webhook receiver can verify payload authenticity, freshness, and event identity, while Semaphore retries the same signed logical event and exposes its delivery history.
 

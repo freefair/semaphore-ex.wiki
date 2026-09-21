@@ -1,4 +1,4 @@
-# Applications
+<a id="applications"></a>
 
 An application is the tool a task template runs. Semaphore ships with seven built-in applications; administrators can switch them on and off and register their own.
 

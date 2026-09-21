@@ -1,4 +1,4 @@
-# Slice 024 — Vault and OpenBao Runtime Secrets
+<a id="slice-024--vault-and-openbao-runtime-secrets"></a>
 
 An authorized task can resolve a configured Vault or OpenBao secret at execution time without storing the plaintext value in Semaphore.
 

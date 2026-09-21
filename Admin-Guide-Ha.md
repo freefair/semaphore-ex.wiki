@@ -1,4 +1,4 @@
-# High Availability
+<a id="high-availability"></a>
 
 > **Info**
 >

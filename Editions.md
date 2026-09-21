@@ -1,4 +1,4 @@
-# Product capabilities
+<a id="product-capabilities"></a>
 
 Semaphore EX ships one full-featured product.
 Implemented features are included without a license key, subscription, quota, or upgrade.

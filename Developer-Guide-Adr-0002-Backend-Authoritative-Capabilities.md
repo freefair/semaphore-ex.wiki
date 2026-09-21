@@ -1,4 +1,4 @@
-# ADR 0002: Make Capabilities Backend-Authoritative
+<a id="adr-0002-make-capabilities-backend-authoritative"></a>
 
 ## Status
 

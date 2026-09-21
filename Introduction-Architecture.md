@@ -1,4 +1,4 @@
-# Architecture
+<a id="architecture"></a>
 
 A Semaphore deployment has three required parts: one **server process**, one
 **database**, and a **place where tasks execute**. Everything else — runners, Redis,

@@ -1,4 +1,4 @@
-# Enhanced Security and Observability Baseline
+<a id="enhanced-security-and-observability-baseline"></a>
 
 Every enhanced feature uses the same typed audit boundary, server-owned correlation IDs, bounded metrics labels, and tripwire fixtures. The boundary is deliberately constructive: callers provide only approved context fields, so request bodies and raw dependency errors never enter an observable sink and do not need best-effort cleanup afterward.
 

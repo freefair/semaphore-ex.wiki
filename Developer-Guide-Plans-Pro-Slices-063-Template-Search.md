@@ -1,4 +1,4 @@
-# Slice 063 — Template Search
+<a id="slice-063--template-search"></a>
 
 A project user can quickly filter the templates they are already allowed to see by name, description, playbook, or tag and operate the result with keyboard or pointer.
 

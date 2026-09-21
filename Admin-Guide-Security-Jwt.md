@@ -1,4 +1,4 @@
-# Task JWT issuance
+<a id="task-jwt-issuance"></a>
 
 Semaphore can mint a short-lived [JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519)
 for every task execution. The token is signed by Semaphore and exposed to the

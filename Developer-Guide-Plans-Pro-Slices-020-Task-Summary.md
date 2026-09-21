@@ -1,4 +1,4 @@
-# Slice 020 — Persisted Task Summary
+<a id="slice-020--persisted-task-summary"></a>
 
 After a task finishes, an authorized user sees the real affected hosts, failed hosts, and stage results instead of demonstration data.
 

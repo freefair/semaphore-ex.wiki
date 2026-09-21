@@ -1,4 +1,4 @@
-# Admin Guide
+<a id="admin-guide"></a>
 
 This section is for administrators who install and operate Semaphore for other
 people. Everything here needs access the server itself: the configuration file,

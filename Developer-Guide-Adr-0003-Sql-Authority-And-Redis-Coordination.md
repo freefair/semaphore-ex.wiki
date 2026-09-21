@@ -1,4 +1,4 @@
-# ADR 0003: Keep SQL Authoritative and Use Redis for HA Coordination
+<a id="adr-0003-keep-sql-authoritative-and-use-redis-for-ha-coordination"></a>
 
 ## Status
 

@@ -1,4 +1,4 @@
-# RocketChat
+<a id="rocketchat"></a>
 
 `config.json` example:
 

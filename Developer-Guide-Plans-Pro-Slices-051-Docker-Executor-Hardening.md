@@ -1,4 +1,4 @@
-# Slice 051 — Docker Executor Hardening
+<a id="slice-051--docker-executor-hardening"></a>
 
 An administrator can enforce a Docker execution policy, and tasks that exceed its image, privilege, resource, or network rules are rejected before container creation.
 

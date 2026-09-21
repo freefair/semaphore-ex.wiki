@@ -1,4 +1,4 @@
-# Slice 070 — Execution Preflight Preview
+<a id="slice-070--execution-preflight-preview"></a>
 
 Before starting a task or workflow, an authorized user sees the runner choice, resolved references, command shape, and policy findings that the real enqueue path would use, without revealing secret values.
 

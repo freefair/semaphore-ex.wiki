@@ -1,4 +1,4 @@
-# Active Directory config
+<a id="active-directory-config"></a>
 
 ```json title="config.json"
 {

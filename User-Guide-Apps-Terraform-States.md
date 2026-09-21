@@ -1,4 +1,4 @@
-# Terraform HTTP state backend
+<a id="terraform-http-state-backend"></a>
 
 Semaphore EX can store Terraform, OpenTofu and Terragrunt workspace state in its database.
 Each write creates an encrypted version. Locks are shared across server instances.

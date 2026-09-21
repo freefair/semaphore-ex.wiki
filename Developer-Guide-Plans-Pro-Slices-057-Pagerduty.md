@@ -1,4 +1,4 @@
-# Slice 057 — PagerDuty Delivery
+<a id="slice-057--pagerduty-delivery"></a>
 
 A routed failure opens or updates one PagerDuty alert, and a later recovery resolves that same alert with traceable delivery state.
 

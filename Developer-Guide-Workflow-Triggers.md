@@ -1,4 +1,4 @@
-# Workflow Triggers
+<a id="workflow-triggers"></a>
 
 The Enhanced edition can start one workflow through a manual action, a UTC schedule, an authenticated API request, or an authenticated webhook request.
 Every trigger uses the same workflow-start service as a direct run, so permissions, definition validation, immutable input snapshots, and run idempotency remain consistent.

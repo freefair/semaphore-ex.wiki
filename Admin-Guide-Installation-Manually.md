@@ -1,4 +1,4 @@
-# Manually installing Semaphore
+<a id="manually-installing-semaphore"></a>
 
 ----
 

@@ -1,4 +1,4 @@
-# TOTP Capability Lifecycle
+<a id="totp-capability-lifecycle"></a>
 
 The Enhanced edition implements TOTP as a capability-controlled lifecycle rather than an immediate database toggle.
 The design keeps opaque server-side sessions, requires a completed enrollment ceremony, and provides a host-local recovery path for administrator lockout.
@@ -73,8 +73,8 @@ The command deletes the enrollment and revokes every session in one transaction.
 It intentionally bypasses the web API's last-administrator guard because access to the Semaphore host and database is the explicit recovery authority.
 It never prints the enrollment secret or recovery hashes.
 
-Community builds expose the Enhanced TOTP capability as unavailable.
-If a Community build encounters an account with any persisted TOTP enrollment, session creation fails closed with `TOTP_UNAVAILABLE` instead of issuing a password-only session, regardless of the legacy rollout switch.
+The unwired upstream compatibility implementation exposes TOTP as unavailable; it is not a supported product build.
+If that compatibility implementation encounters an account with any persisted TOTP enrollment, session creation fails closed with `TOTP_UNAVAILABLE` instead of issuing a password-only session, regardless of the legacy rollout switch.
 The local reset command is the recovery path for that state.
 
 ## HTTP contract
