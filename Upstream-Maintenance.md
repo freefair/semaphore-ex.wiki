@@ -65,19 +65,18 @@ Calls imported as `github.com/semaphoreui/semaphore/pro/...` therefore need matc
 
 ### Upstream Schema and Module Extensions
 
-Shipped fork migration identifiers are immutable. Upstream reused `2.20.2` and
-`2.20.3` for delay nodes and template working directories; the fork already uses
-those identifiers for capability configuration and runner names. The new schema
-is appended as `2.20.66` and `2.20.67`. Preserve both shipped migrations and verify
-upgrade, rollback, and re-upgrade from an existing fork database.
+The development migration layout separates upstream and EX completely. This is a fresh-database development change, not an adoption procedure for released databases with the earlier mixed history.
 
-Upstream `2.20.4` (unique template names) and `2.20.5` (error-alert suppression)
-are appended as `2.20.68` and `2.20.69`. The unique-name pre-migration runs only
-for the mapped local ID and renames duplicates using the database collation.
-The unique index orders name before project ID so MySQL and MariaDB retain the
-separate project foreign-key index; otherwise they silently replace it and reject
-rollback. Rollback removes the unique index with dialect-appropriate syntax. Template-version
-snapshots preserve `suppress_error_alerts` and include it in the content fingerprint.
+| Scope | Registry | SQL source | Database history |
+|---|---|---|---|
+| Upstream | `db.GetMigrations` | `db/sql/migrations` | `migrations` |
+| EX | `db.GetEXMigrations` | `db/sql/migrations_ex` | `ex_migrations` |
+
+Upstream keeps its canonical identities. EX identities declare their upstream anchor, for example `2.20.2-ex2.2.1`. The execution plan runs `2.20.2`, its EX steps in numeric suffix order, then `2.20.3`. Missing anchors and duplicate identities are rejected before execution. Rollback reverses the same dependency order; asset preflight detects missing rollback scripts before undoing earlier steps. PostgreSQL and MySQL/MariaDB hold one database migration lock across the complete plan. HA schema identity includes both sequence heads.
+
+The format-2 ownership ledger records qualified paths and enforces the namespace boundary. New upstream migrations are never assigned an EX tail ID. Existing mixed-history database conversion is explicitly outside this development scope; no automatic history adoption or database reset is included. See [the architecture decision](ADR-Independent-Migration-Histories).
+
+The duplicate-template normalizer remains attached to canonical upstream `2.20.4`. Its MySQL/MariaDB rollback preserves a supporting project foreign-key index before dropping the unique index. EX retains the immutable workflow-run snapshot foreign key through an explicit delta after upstream `2.20.2`; it does not replace upstream's migration identity. The PostgreSQL credential Boolean correction is a separate EX migration.
 
 Delay rows reference the immutable workflow-run node through the pair
 `(workflow_run_id, workflow_node_id)`. Definition edits must not delete an active
@@ -227,9 +226,10 @@ that prescribe rebasing do not override this repository policy.
 7. Resolve each conflict against the relevant slice specs and current upstream
    behavior. Keep permissions, configured enablement, credentials, and durable
    lifecycle transitions authoritative.
-8. Preserve every shipped migration ID and SQL file. Append newly mapped upstream
-   migrations at the local tail and update the ownership ledger. Review corrected
-   upstream SQL as a new local corrective migration, never a historical rewrite.
+8. Preserve the separation of upstream and EX registries, SQL directories and
+   history tables. Keep upstream identities canonical, declare each EX upstream
+   anchor, and update the format-2 ownership ledger. Verify the interleaved plan
+   and reverse rollback order on every supported database.
 9. Inventory new/changed exported seams, implement required Enhanced behavior,
    and add behavioral regressions before updating the reviewed contract inventory.
 10. Run focused verification for conflict resolutions and the complete retained
