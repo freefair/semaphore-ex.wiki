@@ -63,7 +63,7 @@ Build and deploy templates and the `semaphore_vars` they pass to playbooks are d
 
 ## Template form
 
-Users with the **Manager** role or higher can create and edit templates with **New Template** and the pencil icon. The form is organized in the following groups. Fields marked with an application name appear only for that application.
+Users with the required template creation or edit permissions (including built-in **Manager** and **Owner** roles) can create and edit templates with **New Template** and the pencil icon. The form is organized in the following groups. Fields marked with an application name appear only for that application.
 
 <a id="common-fields"></a>
 
@@ -102,7 +102,7 @@ Users with the **Manager** role or higher can create and edit templates with **N
 |---|---|
 | **Allow parallel tasks** | Let several tasks of this template run at the same time, see [Parallel tasks](#parallel-tasks). |
 | **Alerts**, **Send on success**, **Send on error** | Whether notifications are sent for tasks of this template and on which results. Notifications also require **Allow alerts for this project** in [project settings](Project-Settings). |
-| **Runner tag** | Run tasks only on runners with this tag, see [Project runners](Project-Runners). |
+| **Runner tags** | Require matching runner placement tags, see [Project runners](Project-Runners) and [tag placement](Project-Runner-Placement). |
 | **Executor image** | Container image for Docker and Kubernetes runners, see [Executor image](#executor-image-docker-and-kubernetes-runners). |
 | **Issue JWT to task runner**, **JWT audience**, **JWT TTL** | Give the task a signed token, see [Task JWTs](Task-JWTs). |
 | **Auto-run task if new git commit have been found** | Poll the repository at the given interval and start a task when the branch moves. |
@@ -122,6 +122,25 @@ Prompts are checkboxes that let the user change built-in options in the New Task
 - **Terraform/OpenTofu/Terragrunt**: auto approve and backend override, see [Terraform/OpenTofu](Terraform-and-OpenTofu) and [HTTP backend](Terraform-State-Backend).
 
 ---
+
+## Cross-project template sharing
+
+Resource managers can publish an immutable template version and create a grant
+for a destination project through the API. The destination must accept the grant
+before a workflow can use it. Reference and execute are separate operations;
+revoking or deleting a grant prevents subsequent use through that grant.
+
+| Operation | Project-scoped endpoint |
+|---|---|
+| Publish or list versions | `POST` / `GET /api/project/{project_id}/templates/{template_id}/versions` |
+| Offer a grant | `POST /api/project/{project_id}/templates/{template_id}/cross-project-grants` |
+| List grants | `GET /api/project/{project_id}/cross-project-template-grants` |
+| Accept or revoke | `POST /api/project/{project_id}/cross-project-template-grants/{grant_id}/accept` or `/revoke` |
+| Inspect references | `GET /api/project/{project_id}/cross-project-template-grants/{grant_id}/references` |
+
+Use the workflow editor's granted-template selection to pin the approved source
+version. Source template edits do not silently update an existing pinned
+reference. See [Workflows](Workflows) and the [API reference](API-Guide).
 
 ## Find a template
 

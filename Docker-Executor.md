@@ -1,6 +1,6 @@
 <a id="docker-executor"></a>
 
-An enhanced-edition runner can execute each assigned task in a dedicated Docker container while keeping checkout, task selection, and Docker-daemon authority on the trusted runner.
+A Semaphore EX runner can execute each assigned task in a dedicated Docker container while keeping checkout, task selection, and Docker-daemon authority on the trusted runner.
 
 - [Prerequisites](#prerequisites)
 - [Runner configuration](#runner-configuration)
@@ -31,12 +31,15 @@ Set the runner executor and, where needed, override its Docker defaults through 
 ```bash
 export SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker"}'
 export SEMAPHORE_RUNNER_DOCKER_HOST=unix:///var/run/docker.sock
-export SEMAPHORE_RUNNER_DOCKER_IMAGE=semaphoreui/job:latest
-export SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE=semaphoreui/helper:latest
+export SEMAPHORE_RUNNER_DOCKER_IMAGE='registry.example.com/semaphore/job@sha256:<64-hex-digest>'
+export SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE='registry.example.com/semaphore/helper@sha256:<64-hex-digest>'
 export SEMAPHORE_RUNNER_DOCKER_PULL_POLICY=if-not-present
-export SEMAPHORE_RUNNER_DOCKER_NETWORK=bridge
+export SEMAPHORE_RUNNER_DOCKER_NETWORK=none
 semaphore runner start
 ```
+
+Replace the digest placeholders with your approved immutable images and allow both images in the central policy before running a task.
+The network and resource values delivered by that policy determine the effective container settings.
 
 For a remote daemon, enable verification and point `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` at a directory containing `ca.pem`, `cert.pem`, and `key.pem`. A certificate path without TLS verification is rejected.
 
@@ -217,7 +220,7 @@ go test ./services/tasks ./services/runners ./db ./db/sql ./api ./api/runners ./
 GOWORK="$PWD/test/edition-contract/go.work" go test github.com/semaphoreui/semaphore/pro/services/tasks/docker -count=1
 
 cd web
-npm run test:unit -- \
+yarn test:unit \
   tests/unit/00-environment.spec.js \
   tests/unit/runner-health-history.spec.js \
   tests/unit/runner-reconciliation.spec.js

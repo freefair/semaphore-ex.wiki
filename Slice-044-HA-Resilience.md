@@ -1,5 +1,7 @@
 <a id="slice-044--ha-resilience-verification"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An operator can perform a documented rolling upgrade and node-failure exercise while accepted work remains available and consistent.
 
 | Field | Value |

@@ -31,7 +31,7 @@ semaphore user add \
     --login newAdmin \
     --email new-admin@example.com \
     --name "New Admin" \
-    --password "New$Password"
+    --password 'New$Password'
 ```
 
 | Flag | Description |
@@ -55,7 +55,7 @@ You can find the user to change either by login or by email.
 # Find user by login
 semaphore user change-by-login \
     --login myAdmin \
-    --password "New$Password"
+    --password 'New$Password'
 
 # Find user by email
 semaphore user change-by-email \
@@ -143,12 +143,9 @@ semaphore user token create --login john --name "CI token" --ttl 24h
 | `--name` | Token name. |
 | `--ttl` | Token lifetime as a Go duration (e.g. `1h`, `30m`, `24h`). The token never expires if omitted. |
 
-The command prints the new token on its own line and nothing else, so it is safe
-to capture in a script:
-
-```bash
-TOKEN=$(semaphore user token create --login ci --name "CI token" --ttl 720h)
-```
+The token-creation handler prints the new token on its own line.
+Treat it as secret output and store it securely.
+Global startup options can add console output—for example, `--log-level` or `SEMAPHORE_LOG_LEVEL` prints a level announcement—so do not assume arbitrary CLI stdout is always a bare token.
 
 An invalid `--ttl` value or an unknown login is reported and the command exits
 with a non-zero status.

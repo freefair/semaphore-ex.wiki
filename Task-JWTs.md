@@ -171,14 +171,15 @@ On the Semaphore template that runs the deploy playbook:
     - name: Read secret from OpenBao KVv2 via JWT auth
       ansible.builtin.set_fact:
         openbao_secret_value: >-
-        {{ lookup(
+          {{ lookup(
           'community.hashi_vault.hashi_vault',
           secret='kv/data/semaphore/demo:value',
           auth_method='jwt',
           url='https://bao.example.com',
           role_id='semaphore-demo-role',
           jwt=lookup('ansible.builtin.env', 'SEMAPHORE_JWT')
-        ) }}
+          ) }}
+      no_log: true
 ```
 
 The task now authenticates against OpenBao without any pre-shared secret :tada:

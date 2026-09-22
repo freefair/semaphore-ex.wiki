@@ -1,5 +1,7 @@
 <a id="slice-074--artifact-retention-and-provenance"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized user can download a bounded workflow artifact, verify its checksum and producer, and see it expire under an explicit retention policy.
 
 | Field | Value |

@@ -273,7 +273,7 @@ Add additional settings under their `[PART]`
 ```ini
 [Unit]
 Description=Semaphore UI
-Documentation=https://github.com/freefair/semaphore-docs
+Documentation=https://github.com/freefair/semaphore-ex/wiki
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=/usr/bin/semaphore
@@ -409,7 +409,7 @@ SyslogIdentifier=semaphore
 ```ini
 [Unit]
 Description=Semaphore UI
-Documentation=https://github.com/freefair/semaphore-docs
+Documentation=https://github.com/freefair/semaphore-ex/wiki
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=/usr/bin/semaphore
@@ -440,7 +440,7 @@ WantedBy=multi-user.target
 ```ini
 [Unit]
 Description=Semaphore UI
-Documentation=https://github.com/freefair/semaphore-docs
+Documentation=https://github.com/freefair/semaphore-ex/wiki
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=/usr/bin/semaphore

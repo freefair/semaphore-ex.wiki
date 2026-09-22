@@ -1,5 +1,7 @@
 <a id="slice-015--a-template-selects-the-runner-executor-image"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A template author sets an allowed executor image and sees that exact image used by a compatible runner.
 
 | Field | Value |

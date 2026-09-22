@@ -3,7 +3,13 @@
 Audit webhook export sends a versioned, allowlisted audit stream from an Enhanced Edition installation to an administrator-controlled HTTPS receiver.
 It uses a transactional outbox so a persisted audit event is never separated from its delivery record.
 
-[[toc]]
+- [Delivery Architecture](#delivery-architecture)
+- [Wire Schema](#wire-schema)
+- [Receiver and Retry Contract](#receiver-and-retry-contract)
+- [Administration API](#administration-api)
+- [Administration UI](#administration-ui)
+- [Metrics](#metrics)
+- [Verification](#verification)
 
 ## Delivery Architecture
 

@@ -1,5 +1,7 @@
 <a id="slice-027--ldap-capability-lifecycle"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can validate and enable LDAP authentication while retaining a tested local-administrator recovery path.
 
 Implementation details and operational guidance are documented in [LDAP Capability Lifecycle](LDAP-Capability-Lifecycle).

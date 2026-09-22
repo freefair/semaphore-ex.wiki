@@ -1,5 +1,7 @@
 <a id="slice-045--custom-project-roles"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A project administrator can define a custom role, assign it to a user, and see one real project action allowed or denied by that role.
 
 | Field | Value |

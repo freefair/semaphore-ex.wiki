@@ -4,7 +4,7 @@ Execution preflight gives an authorized Enhanced user a short-lived view of the 
 
 ## Contract
 
-The shared contract lives in `pro_interfaces`. `ExecutionPreflightPlan` is an explicit response allowlist; persistence models are never serialized through the endpoint. `WorkflowExecutionPreflightPlanner` lets an Enhanced workflow implementation reuse the task planner without making Community depend on an Enhanced module.
+The shared contract lives in `pro_interfaces`. `ExecutionPreflightPlan` is an explicit response allowlist; persistence models are never serialized through the endpoint. `WorkflowExecutionPreflightPlanner` lets the selected workflow implementation reuse the task planner through the shared interface.
 
 The planner is read-only. It may inspect bounded database metadata, but it does not:
 

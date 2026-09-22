@@ -1,5 +1,7 @@
 <a id="slice-023--debug-log-filtering"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An operator can narrow enhanced debug output to named components and immediately verify the effective filter on each instance.
 
 | Field | Value |

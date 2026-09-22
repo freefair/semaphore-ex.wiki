@@ -11,8 +11,7 @@
 Policy guardrails are an Enhanced execution-admission layer for tasks and workflows.
 Administrators publish immutable global or project policy revisions, and the shared execution planner returns the matching allow, warn, or deny findings before enqueue.
 
-Community keeps its existing execution behavior.
-When the `policy_guardrails` capability is unavailable, the governance UI is absent and the shared task paths have no Enhanced runtime dependency.
+When the `policy_guardrails` capability is unavailable, the governance UI is absent. Capability availability and configured access are separate from the product edition; Semaphore EX ships the implemented policy service.
 
 ## Policy model
 
@@ -149,7 +148,7 @@ Writes use optimistic concurrency:
 Publish uses `expected_draft_revision`.
 Rollback uses `revision`, `expected_draft_revision`, and `reason`.
 Revision conflicts return HTTP `409` with `POLICY_GUARDRAIL_REVISION_CONFLICT`; malformed input returns HTTP `400`, oversized requests return HTTP `413`, hidden revisions return HTTP `404`, and unexpected storage or evaluator failures return HTTP `500` without raw error details.
-Community registers the same route shape and returns `404`, so protected Enhanced data is not disclosed.
+Requests still pass capability and permission checks; hidden resources are not disclosed.
 
 ## Security and bounds
 

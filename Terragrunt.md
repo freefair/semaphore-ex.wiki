@@ -27,7 +27,12 @@
 
 The New Task dialog offers the same options as for Terraform: **Plan**, **Destroy**, **Auto Approve**, **Upgrade**, and **Reconfigure**.
 
-Semaphore calls `terragrunt run -- <terraform arguments>` and passes the Terraform or OpenTofu binary with `--tf-path`, unless you already set `--tf-path` in the template's CLI args. Workspace selection is performed with `terragrunt run -- workspace select -or-create=true <name>`.
+Semaphore invokes Terragrunt for initialization, planning, and apply. It adds
+`--tf-path=terraform` when the generated command does not already contain
+`--tf-path`; it does not automatically select OpenTofu. Workspace selection uses
+`terragrunt run --tf-path=terraform -- workspace select -or-create=true <name>`.
+The published runner uses direct `init`, `plan`, and `apply` subcommands for the
+other phases, so validate the installed Terragrunt version against those commands.
 
 Variables from the selected **Variable Groups** are passed as environment variables, so use the `TF_VAR_` prefix for input variables. Extra variables and survey variables are passed as `-var name=value` arguments.
 
@@ -37,4 +42,4 @@ Variables from the selected **Variable Groups** are passed as environment variab
 
 - `terragrunt` runs `init` automatically before every command.
 - The HTTP state backend and the state list on the **Workspaces** tab work as for Terraform, see [HTTP backend](Terraform-State-Backend).
-- To use `run-all` across several modules, add the arguments in **CLI args** of the template.
+- Templates run one selected configuration directory. Adding `run-all` to CLI arguments does not replace the generated subcommand; use an explicit script template when you need a different Terragrunt command sequence.

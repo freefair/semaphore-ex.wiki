@@ -12,18 +12,20 @@ Choose the installation method that matches where Semaphore will run. Each metho
 
 ### Native package
 
+Use a published EX release and [verify its signed checksums](Binary-Installation#download-and-verify) before installing. These commands use `v2.20.0-ex.2.1`.
+
 For Debian or Ubuntu on `amd64`:
 
 ```bash
-wget https://github.com/semaphoreui/semaphore/releases/download/v2.19.12/semaphore_2.19.12_linux_amd64.deb
-sudo apt install ./semaphore_2.19.12_linux_amd64.deb
+wget https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
+sudo apt install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
 ```
 
 For RHEL, Fedora, Rocky Linux, or AlmaLinux on `amd64`:
 
 ```bash
-curl -LO https://github.com/semaphoreui/semaphore/releases/download/v2.19.12/semaphore_2.19.12_linux_amd64.rpm
-sudo dnf install ./semaphore_2.19.12_linux_amd64.rpm
+curl -LO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
+sudo dnf install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
 ```
 
 Configure the database and first administrator, then start Semaphore with the generated configuration:
@@ -42,29 +44,31 @@ Create `compose.yaml`:
 ```yaml
 services:
   semaphore:
-    image: ghcr.io/freefair/semaphore-ex:latest
+    image: ghcr.io/freefair/semaphore-ex:v2.20.0-ex.2.1
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - semaphore-data:/var/lib/semaphore
+      - semaphore-config:/etc/semaphore
     environment:
       SEMAPHORE_DB_DIALECT: sqlite
       SEMAPHORE_DB_PATH: /var/lib/semaphore
       SEMAPHORE_ADMIN: admin
       SEMAPHORE_ADMIN_NAME: Admin
       SEMAPHORE_ADMIN_EMAIL: admin@localhost
-      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD}
-      SEMAPHORE_ACCESS_KEY_ENCRYPTION: ${SEMAPHORE_ACCESS_KEY_ENCRYPTION}
+      SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD:?Set an administrator password}
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION: ${SEMAPHORE_ACCESS_KEY_ENCRYPTION:?Set an encryption key}
 
 volumes:
   semaphore-data:
+  semaphore-config:
 ```
 
 Generate an encryption key, then put it and a strong administrator password in a `.env` file beside `compose.yaml`:
 
 ```bash
-head -c32 /dev/urandom | base64
+openssl rand -base64 32
 ```
 
 ```dotenv
@@ -81,11 +85,12 @@ docker compose logs -f semaphore
 
 ### Binary archive
 
-Download the archive for your operating system and CPU architecture from [GitHub Releases](https://github.com/semaphoreui/semaphore/releases). Linux `amd64` example:
+Download the archive for your operating system and CPU architecture from [GitHub Releases](https://github.com/freefair/semaphore-ex/releases). Verify its [signed checksums](Binary-Installation#download-and-verify) before extracting or running the executable. Linux `amd64` example:
 
 ```bash
-curl -LO https://github.com/semaphoreui/semaphore/releases/download/v2.19.12/semaphore_2.19.12_linux_amd64.tar.gz
-tar -xzf semaphore_2.19.12_linux_amd64.tar.gz
+curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.tar.gz
+# Verify the archive against its signed checksum file before continuing.
+tar -xzf semaphore-ex_2.20.0-ex.2.1_linux_amd64.tar.gz
 ./semaphore setup --config ./config.json
 ./semaphore server --config ./config.json
 ```
@@ -96,21 +101,8 @@ Choose a `darwin` archive for macOS or a `.zip` for Windows. The Ansible walkthr
 
 ### Kubernetes with Helm
 
-Add the official chart and inspect its defaults before installing:
-
-```bash
-helm repo add semaphoreui https://semaphoreui.github.io/charts
-helm repo update
-helm show chart semaphoreui/semaphore
-helm show values semaphoreui/semaphore > values.yaml
-
-helm upgrade --install semaphore semaphoreui/semaphore \
-  --namespace semaphore \
-  --create-namespace \
-  --values values.yaml
-```
-
-The chart's `appVersion` identifies the Semaphore version. Configure persistent storage, the database, administrator credentials, the access-key encryption key, and ingress/TLS in `values.yaml` before production use.
+The upstream Helm chart defaults to the upstream image. Override its image repository and tag explicitly to run Semaphore EX; its `appVersion` does not select the EX version.
+Follow [Kubernetes installation](Kubernetes-Installation) to inspect chart values, configure persistence and secret references, and render the manifest before applying it.
 
 Use the [local configuration guide](Configuration-File) for configuration examples and startup commands.
 

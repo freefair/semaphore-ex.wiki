@@ -1,5 +1,7 @@
 <a id="slice-002--historical-build-compatibility"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 The original dual-build acceptance record below is historical. Semaphore EX now ships one full-featured build, as defined by [ADR 0010](ADR-0010-Single-Product) and the [build guide](Product-Builds). The disabled upstream implementation is compatibility scaffolding, not a release artifact.
 
 | Field | Value |

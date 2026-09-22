@@ -1,6 +1,6 @@
 <a id="kubernetes-executor"></a>
 
-The Enhanced Kubernetes executor runs one Semaphore task as one namespaced Kubernetes Job. It uses the existing runner placement, task lifecycle, log, and result APIs; projects do not receive Kubernetes credentials or raw workload controls.
+The Semaphore EX Kubernetes executor runs one Semaphore task as one namespaced Kubernetes Job. It uses the existing runner placement, task lifecycle, log, and result APIs; projects do not receive Kubernetes credentials or raw workload controls.
 
 ## Execution Contract
 

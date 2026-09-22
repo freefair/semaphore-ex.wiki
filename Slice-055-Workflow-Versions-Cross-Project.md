@@ -1,5 +1,7 @@
 <a id="slice-055--workflow-versions-and-cross-project-references"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized user can compare and restore immutable workflow versions, and a workflow can use another project's approved resource only through an explicit grant.
 
 | Field | Value |

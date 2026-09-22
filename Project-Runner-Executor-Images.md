@@ -77,20 +77,17 @@ Run the backend and independent contracts with:
 ```bash
 go test ./db ./db/sql ./services/capabilities ./services/tasks ./services/runners ./api/projects ./api/runners -count=1
 go test -race ./db/sql ./services/tasks ./services/runners ./api/projects ./api/runners -count=1
-go run /tmp/semaphore-executor-image-contract.go
 GOWORK="$PWD/test/edition-contract/go.work" go test github.com/semaphoreui/semaphore/pro/... -count=1
 ```
 
-Run the UI and docs checks with:
+Run the UI checks with:
 
 ```bash
 cd web
-npm run test:unit -- tests/unit/runner-placement.spec.js
+yarn test:unit tests/unit/runner-placement.spec.js
 node_modules/.bin/eslint src/components/TemplateForm.vue src/components/TaskDetails.vue tests/unit/runner-placement.spec.js
-npm run build
+yarn build
 
-cd ../docs
-npm run build
 ```
 
 Browser acceptance saves and clears a normalized image, opens a task whose immutable resolved image reached a Docker-compatible runner, and verifies the task and attempt values at desktop and mobile widths.

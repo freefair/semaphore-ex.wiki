@@ -13,10 +13,10 @@ hostname
 [windows:vars]
 ansible_port=5985
 ansible_connection=winrm
-ansible_winrm_server_cert_validation=ignore
-ansible_winrm_transport=ntlm
+ansible_winrm_server_cert_validation=validate
+ansible_winrm_transport=kerberos
 ansible_winrm_kinit_mode=managed
-ansible_winrm_scheme=http
+ansible_winrm_scheme=https
 ```
 
 Also make sure:
@@ -71,4 +71,8 @@ This must match your Active Directory domain.
 
 * You do not need to run kinit manually — Ansible handles ticket acquisition when `ansible_winrm_kinit_mode=managed` is set.
 
-* Works with the default NTLM transport (no SSL needed if using HTTP and `cert_validation=ignore`).
+* `ansible_winrm_transport=kerberos` is required for Kerberos. `ntlm` selects NTLM
+  and does not use the Kerberos ticket acquired by `kinit`.
+* Use HTTPS and validate the WinRM server certificate. Install the issuing CA on the
+  runner or Semaphore host; do not disable certificate validation in a production
+  inventory.

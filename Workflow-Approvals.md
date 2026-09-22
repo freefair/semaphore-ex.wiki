@@ -8,25 +8,32 @@ The request is a durable snapshot of the node configuration, so later edits to t
 Approval nodes do not reference a task template.
 The workflow editor exposes the following configuration, and the backend validates the same fields before a definition is stored.
 
-| Field | Meaning | Default |
-|---|---|---|
-| Approval message | Prompt shown to eligible project members. | `Approval required.` |
-| Eligible project permission | Permission required at decision time. | Can run project tasks |
-| Approval timeout | Optional positive number of seconds before expiry. | No expiry |
-| Timeout outcome | Whether expiry blocks or permits downstream execution. | Reject |
-| Separation of duties | Prevents the user who started the run from deciding the request. | Disabled |
+| Field | Meaning |
+|---|---|
+| Approval message | Prompt shown to eligible members. |
+| Eligible roles | Built-in or custom project roles allowed to contribute. |
+| Role mode | `any_of` accepts contributions from selected roles; `all_of` additionally requires coverage of every selected role. |
+| Minimum distinct approvers | Positive number of different users required. For `all_of`, at least the number of selected roles. |
+| Approval timeout | Optional positive number of seconds before expiry. |
+| Timeout outcome | Reject (default) or approve when the deadline expires. |
+| Separation of duties | Prevents the run initiator from contributing. |
 
-The supported eligible permissions are run project tasks, update project, manage project resources, and manage project users.
-The request stores the selected permission rather than re-reading the mutable node definition.
+The API stores role settings in `approval_role_policy` (`revision`, `mode`,
+`role_ids`, `minimum_distinct_approvers`, `initiator_separation`). The service
+freezes that policy for the request, while checking current role eligibility on
+each contribution. Editing a role assignment can remove future eligibility;
+the snapshot itself does not grant permission. Existing legacy permission-based
+nodes are normalized to the current role policy when needed.
+
+Changing the role policy requires `workflow.administer`.
 
 ## Request Lifecycle
 
 Each approval node opens exactly one immutable request per workflow run node attempt.
 The request begins in `pending` and has one terminal outcome: `approved`, `rejected`, `expired`, or `canceled`.
-Only the pending-to-terminal transition is writable, and it uses a conditional database update.
-Concurrent decisions therefore produce exactly one durable outcome.
+Each eligible user contributes at most once. An approval contribution can leave the request pending until the distinct-user count and role coverage are satisfied; a rejection resolves it immediately. Contributions and the final conditional transition are persisted atomically, so concurrent requests cannot produce conflicting terminal outcomes.
 
-The durable request records the prompt, deadline, eligible permission, separation-of-duties setting, run actor, timeout outcome, correlation ID, decision source, optional comment, decision time, and deciding user when a user made the decision.
+The durable request records the prompt, deadline, frozen role policy, separation-of-duties setting, run actor, timeout outcome, correlation ID, and final decision. Individual contributions retain the deciding user, role provenance, optional comment, and decision time.
 Resolved requests cannot be edited.
 
 | Outcome | Source | Run-node result | Downstream work |
@@ -41,7 +48,7 @@ The worker reconciles every active workflow run, so a process restart catches a 
 
 ## Authorization and APIs
 
-The approval inbox is capability-gated and returns only pending requests that the current user may decide according to the stored permission and separation-of-duties setting.
+The approval inbox is capability-gated and returns only pending requests that the current user may decide according to the frozen role policy, current role eligibility, previous contributions, and separation-of-duties setting.
 The service repeats the authorization check when an approval is resolved; the inbox is a convenience, not an authorization boundary.
 
 | Method | Route | Purpose |
@@ -66,8 +73,8 @@ An ineligible user, the requester when separation of duties applies, a malformed
 ## UI and Compatibility Boundary
 
 The workflow list adds one approval-inbox action that opens a focused dialog and links to the existing run view.
-The run view displays pending and resolved request snapshots and provides approve/reject controls to users who have the normal project task-run permission.
+The run view displays pending and resolved request snapshots and provides approve/reject controls to eligible contributors, with the current contribution count and required distinct-approver count.
 The workflow editor adds configuration controls only within the existing approval-node properties panel.
 
-No Community routes, navigation structure, or shared host components change.
+The inbox and run controls are integrated into the existing workflow views.
 The backend remains authoritative for every capability, permission, and conditional state transition.

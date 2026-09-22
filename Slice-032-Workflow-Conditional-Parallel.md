@@ -1,5 +1,7 @@
 <a id="slice-032--conditional-parallel-workflow"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow can choose branches from completed node output, run independent nodes concurrently, and join them with explicit semantics.
 
 | Field | Value |

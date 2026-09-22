@@ -1,5 +1,7 @@
 <a id="slice-047--ldap-group-mapping"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can preview and apply LDAP group-to-role mappings, and a directory login receives exactly the managed assignments shown in the preview.
 
 | Field | Value |

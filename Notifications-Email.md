@@ -1,22 +1,34 @@
 <a id="email"></a>
 
-Example `config.json` for configuring AWS SMTP email notifications:
+SMTP alerts are sent to project members whose personal email-alert preference is enabled.
+The channel, project/task alert selection and template status filters must also allow the message; see [Notifications](Notifications).
 
-```json
-{
-  "email_alert":          true,
-  "email_sender":         "noreply@example.com",
-  "email_host":           "email-smtp.us-east-1.amazonaws.com",
-  "email_port":           "587",
-  "email_secure":         true,
-  "email_username":       "<aws-key>",
-  "email_password":       "<aws-secret>",
-  "email_tls":            true,
-  "email_tls_min_version": "1.2"
-}
+## Configure SMTP
+
+For authenticated SMTP on a submission port with STARTTLS support:
+
+```yaml
+email_alert: true
+email_sender: semaphore@example.com
+email_host: smtp.example.com
+email_port: '587'
+email_secure: true
+email_tls: false
 ```
 
-Explanation of key setting:
-* `email_secure` &mdash; enables **StartTLS** to upgrade the connection to a secure, encrypted channel.
-* `email_tls` &mdash; force TLS usage for SMTP connections.
-* `email_tls_min_version` &mdash; minimal allowed TLS version (e.g. `1.2`).
+Supply `SEMAPHORE_EMAIL_USERNAME` and `SEMAPHORE_EMAIL_PASSWORD` through the service environment or secret store, then restart Semaphore.
+Use **Test alerts** in project settings and confirm receipt by a project member who enabled email alerts.
+
+## Transport modes
+
+| Settings | Behavior |
+|---|---|
+| `email_secure: false` | Anonymous SMTP; the current branch does not use `email_tls` or attempt STARTTLS. |
+| `email_secure: true`, `email_tls: false` | Authenticated SMTP using the standard SMTP client, which upgrades with STARTTLS when the server advertises it. `email_secure` is not a separate require-STARTTLS switch. |
+| `email_secure: true`, `email_tls: true` | TLS from connection establishment, usually on port 465. Server-certificate verification is enabled. |
+
+`email_tls_min_version` defaults to `1.2` and controls only the direct-TLS branch.
+For that mode, configure the provider's direct-TLS port and set both `email_secure` and `email_tls` to true.
+Do not combine a STARTTLS-only endpoint with `email_tls: true`.
+
+If a test does not arrive, check the recipient's alert preference, SMTP endpoint/port and selected transport mode, then inspect the task/server log for the delivery result.

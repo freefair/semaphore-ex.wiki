@@ -26,13 +26,11 @@ Semaphore supports SSL/TLS starting from v2.12.
 **config.json**:
 ```json
 {
-    ...
-    "tls": {
-        "enabled": true,
-        "cert_file": "/path/to/cert/example.com.cert",
-        "key_file": "/path/to/key/example.com.key"
-    }
-    ...
+  "tls": {
+    "enabled": true,
+    "cert_file": "/path/to/cert/example.com.cert",
+    "key_file": "/path/to/key/example.com.key"
+  }
 }
 ```
 
@@ -66,6 +64,11 @@ Alternatively, you can use a reverse proxy in front of Semaphore to handle secur
 * [NGINX](Reverse-Proxy-Nginx)
 * [Apache](Reverse-Proxy-Apache)
 * [Caddy](Reverse-Proxy-Caddy)
+
+The proxy must preserve `Host`, `Origin`, and the `X-Forwarded-*` headers. WebSocket
+connections use `/api/ws`; configure a read timeout longer than 120 seconds (one hour
+is a practical value). Semaphore sends a WebSocket ping every 108 seconds and closes
+connections that do not answer within 120 seconds.
 
 <a id="self-signed-ssl-certificate"></a>
 

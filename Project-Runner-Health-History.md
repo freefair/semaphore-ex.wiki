@@ -116,8 +116,6 @@ Task details render the retained runner ID and display name together, including 
 Run the contract, backend, clean-room enhanced, and frontend checks with:
 
 ```bash
-GOWORK="$PWD/test/edition-contract/go.work" \
-  go run /tmp/semaphore-runner-health-history-contract.go
 go test ./db ./db/sql ./services/runners ./services/server ./services/tasks ./api/runners ./api ./pro_interfaces -count=1
 (cd test/edition-contract/enhanced && go test ./... -count=1)
 (cd web && yarn eslint \

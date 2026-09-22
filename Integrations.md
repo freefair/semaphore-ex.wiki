@@ -10,11 +10,13 @@ The project webhook URL is shown above the list. Every integration has a name an
 
 Using integration, you can trigger a specific template by calling a special endpoint (alias), for which you can configure one of the following authentication methods:
 * GitHub Webhooks
+* Bitbucket Webhooks
 * Token
 * HMAC
+* Basic authentication
 * No authentication
 
-The alias represents a URL in the following format: `/api/integrations/<random_string>`. Supports `GET` and `POST` requests.
+The alias represents a URL in the following format: `/api/integrations/<random_string>`. It accepts `GET`, `POST`, and `OPTIONS` requests.
 
 <a id="matchers"></a>
 

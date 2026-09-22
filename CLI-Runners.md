@@ -49,8 +49,7 @@ On completion it prints the commands to launch the runner, for example:
 # Run in the foreground:
 ./semaphore runner start --config /path/to/config.runner.json
 
-# Run as a daemon:
-nohup ./semaphore runner start --config /path/to/config.runner.json &
+# For persistent operation, run the same command through your service manager.
 ```
 
 You can edit the generated configuration file by hand afterward instead of
@@ -83,9 +82,9 @@ See [Runners](Runners) for setup details and
 
 ## Registering a runner (`runner register`)
 
-Registers the runner on the server and stores the issued runner token in the
-configuration file (overwriting any existing token). The server must have a
-`runner_registration_token` configured; you pass that same token here.
+Registers the runner on the server and stores the issued authentication token in the configured `token_file`, or in the configuration file when no token file is selected.
+Use a one-time token issued by the runner UI/API for the project-bound registration flow.
+The legacy shared-token flow instead uses the server's `runners.registration_token` (or deprecated `runner_registration_token`).
 
 ```bash
 # Token read from a file:
@@ -105,8 +104,8 @@ SEMAPHORE_RUNNER_REGISTRATION_TOKEN="$REGISTRATION_TOKEN" semaphore runner regis
 | `--name <name>` | Runner name to register with. |
 | `--tags <tags>` | Runner tags, comma-separated or by repeating the flag (e.g. `--tags a,b` or `--tags a --tags b`). |
 | `--webhook <url>` | Runner webhook URL. |
-| `--enabled` | Enable or disable the runner on the server. Defaults to `true`; pass `--enabled=false` to register a disabled runner. |
-| `--project-id <id>` | Register as a project-level runner for the given project. If omitted (or `0`), the runner is registered as a global runner. |
+| `--enabled` | Override the configured initial enabled state. Passing --enabled sets true; --enabled=false sets false. Omitting the flag preserves runner.enabled (false when unset). One-time registration follows the server-owned registration lifecycle. |
+| `--project-id <id>` | A positive value overrides runner.project_id. Omitted or 0 preserves the configured value; no configured project ID means global scope for shared-token registration. One-time tokens retain their server-owned project binding. |
 
 Only the flags you actually pass are applied; `--name`, `--webhook`, `--tags`,
 and `--enabled` overwrite the corresponding values from the configuration file

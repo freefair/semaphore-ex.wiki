@@ -1,5 +1,7 @@
 <a id="slice-036--workflow-approvals"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow can pause at an approval node until an authorized user approves, rejects, or reaches a configured timeout.
 
 | Field | Value |

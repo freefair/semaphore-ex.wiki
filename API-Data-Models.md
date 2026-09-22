@@ -7,6 +7,7 @@ A `#/definitions/Name` reference identifies the model named `Name` in this file.
 
 ## Contents
 
+- [RuntimeSecretsCapabilityConfiguration](#runtime-secrets-configuration)
 - [APIToken](#model-1)
 - [AcceptInviteRequest](#model-2)
 - [AccessKey](#model-3)
@@ -4906,4 +4907,31 @@ properties:
 required:
     - revision
 type: object
+```
+
+<a id="runtime-secrets-configuration"></a>
+
+## RuntimeSecretsCapabilityConfiguration
+
+```yaml
+type: object
+required:
+  - id
+  - state
+  - expires_at
+properties:
+  id:
+    type: string
+    enum:
+      - runtime_secrets
+  state:
+    type: string
+    enum:
+      - active
+      - disabled
+      - read_only
+  expires_at:
+    type: string
+    format: date-time
+    x-nullable: true
 ```

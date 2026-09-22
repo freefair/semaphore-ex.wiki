@@ -1,5 +1,7 @@
 <a id="snap-configuration"></a>
 
+> **Upstream-only legacy instructions:** Semaphore EX does not publish a Snap package. `snap install semaphore` installs the upstream product, not this fork. Use [EX packages](Package-Installation), [binaries](Binary-Installation), or [containers](Docker-Installation). The commands below apply only to an existing upstream Snap installation.
+
 Snap configurations should be used for when Semaphore was installed via Snap.
 
 To see a list of available options, use the following command:

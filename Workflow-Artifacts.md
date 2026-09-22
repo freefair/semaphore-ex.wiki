@@ -1,6 +1,6 @@
 <a id="workflow-artifacts"></a>
 
-The Enhanced edition lets a workflow task publish bounded, typed JSON values for graph-reachable downstream tasks.
+Semaphore EX lets a workflow task publish bounded, typed JSON values for graph-reachable downstream tasks.
 SQL stores the run-scoped value and provenance, while workflow definitions and user-visible payloads remain value-free.
 
 ## Table of Contents
@@ -147,7 +147,7 @@ Workflow run details also expose value-free `artifact_inputs` snapshots on consu
 The existing run view shows output and input names, type/schema, availability, provenance, required or optional state, and an explicit redacted marker for sensitive entries.
 
 The existing workflow editor properties panel provides compact declaration and reference rows.
-It filters input sources to reachable predecessors and leaves the graph, project navigation, and Community host views unchanged.
+It filters input sources to reachable predecessors in the existing workflow editor.
 
 ## Persistence and Retry Semantics
 

@@ -1,5 +1,7 @@
 <a id="slice-024--vault-and-openbao-runtime-secrets"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized task can resolve a configured Vault or OpenBao secret at execution time without storing the plaintext value in Semaphore.
 
 | Field | Value |

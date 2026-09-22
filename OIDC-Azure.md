@@ -8,7 +8,7 @@
       "color": "blue",
       "display_name": "Sign in with EntraID",
       "client_id": "REDACTED",
-      "client_secret": "REDACTED",
+      "client_secret_file": "/run/secrets/semaphore-oidc-azure-client-secret",
       "redirect_url": "https://YOUR_SEMAPHORE_HOST_AND_PORT/api/auth/oidc/azure/redirect",
       "endpoint": {
         "issuer": "https://login.microsoftonline.com/TENANT_ID/v2.0",

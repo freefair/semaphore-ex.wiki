@@ -1,5 +1,7 @@
 <a id="slice-037--workflow-reconciliation"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An operator can stop a workflow, and interrupted workflow progression resumes safely after a process restart without duplicating tasks or approvals.
 
 | Field | Value |

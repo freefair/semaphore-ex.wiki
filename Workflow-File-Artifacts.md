@@ -1,9 +1,7 @@
 <a id="workflow-file-artifacts"></a>
 
-Enhanced Edition can retain bounded files produced by workflow task attempts and make them available to authorized users through the existing Workflow Run view.
+Semaphore EX can retain bounded files produced by workflow task attempts and make them available to authorized users through the existing Workflow Run view.
 File artifacts are separate from [typed JSON workflow artifacts](Workflow-Artifacts): they use their own persistence, API, authorization policy, and retention lifecycle.
-
-[[toc]]
 
 ## Artifact Model
 
@@ -11,7 +9,7 @@ A file artifact belongs to one project, workflow template, workflow run, workflo
 Its immutable metadata records the logical name, sanitized download filename, media type, declared size, SHA-256 checksum, workflow definition revision, producer user, producer template and version, optional runner, value-free credential references, access-policy revision, and retention-policy snapshot.
 
 Artifact content is stored as bounded SQL chunks behind the Enhanced artifact repository interface.
-The Community repository factory remains unchanged and does not start an artifact retention worker.
+The product starts the retention worker for its configured artifact service.
 
 The artifact lifecycle is:
 
@@ -54,10 +52,10 @@ Run reservations and exact-offset compare-and-swap updates serialize concurrent 
 ## Authorization
 
 Every list, metadata, upload, and download request first requires current workflow-run visibility in the artifact's project.
-An artifact access policy may additionally allow-list current custom role IDs.
+An artifact access policy may additionally allow-list current project role references.
 That policy can narrow workflow-run access but can never grant access to a user who cannot view the run.
 
-Authorization uses the caller's current project and global role assignments.
+Artifact access checks use the caller's current project role identity and workflow visibility. Global retention governance uses the separate global permission checks.
 Changing or removing a role therefore affects future artifact access immediately; immutable provenance records which access-policy revision was captured when the artifact was created.
 
 Denied metadata or content access does not reveal artifact bytes.
@@ -101,7 +99,7 @@ Expired artifacts stay in the run metadata list so operators can see provenance 
 
 Administrators edit global retention in the existing System Information dialog.
 Project resource administrators edit the project override in existing Project Settings.
-Neither integration adds a route or navigation item to the shared Community UI.
+Both controls are integrated into existing administration views.
 
 ## API Reference
 
@@ -119,10 +117,10 @@ Neither integration adds a route or navigation item to the shared Community UI.
 | `GET /api/project/{project_id}/workflow-artifact-retention` | Read global, project, and effective project retention. |
 | `PUT /api/project/{project_id}/workflow-artifact-retention` | Publish a narrowing project revision. |
 
-The complete request, response, validation, and error schemas are published in `api-docs.yml`.
+The request, response, validation, and error schemas are defined in `api-docs-ex.yml` and included in the bundled [API reference](API-Guide).
 
 ## Verification
 
 Repository tests cover SQLite, PostgreSQL, and MySQL storage, policy precedence, bootstrap serialization, interrupted uploads, leases, expiry, and reconciliation.
 Service and API tests cover checksums, hard and policy limits, exact offsets, safe headers, rejected range requests, current-role authorization, and terminal metadata visibility.
-The browser contract verifies the existing run and administration surfaces at desktop and mobile widths without changing shared Community navigation.
+The browser contract verifies the existing run and administration surfaces at desktop and mobile widths through existing navigation.

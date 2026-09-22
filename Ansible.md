@@ -63,7 +63,10 @@ This type of template should be used to create [artifacts](https://en.wikipedia.
 
 ![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/template_new_build_ipad1.png)
 
-Semaphore doesn't support artifacts out-of-box, it only provides task versioning. You should implement the artifact creation yourself. Read the article [CI/CD](CI-CD-Integration) to know how to do this.
+A build template provides versioning; your playbook creates and uploads the
+build output. Within workflows, Semaphore EX also supports [typed output
+handoffs](Workflow-Artifacts) and [retained downloadable files](Workflow-File-Artifacts).
+See [CI/CD](CI-CD-Integration) for a build/deploy example.
 
 <a id="deploy"></a>
 

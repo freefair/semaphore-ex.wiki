@@ -1,5 +1,7 @@
 <a id="slice-004--enhanced-migrations-are-verified-across-sql-dialects"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A maintainer can upgrade and roll back an enhanced schema fixture on every selected database without corrupting Community data.
 
 | Field | Value |

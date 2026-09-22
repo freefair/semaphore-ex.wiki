@@ -1,5 +1,7 @@
 <a id="slice-053--kubernetes-executor-hardening"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can enforce namespace, Pod Security, resource, network, and cleanup policy before any Kubernetes Job is admitted.
 
 | Field | Value |

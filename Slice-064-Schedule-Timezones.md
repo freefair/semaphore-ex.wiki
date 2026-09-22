@@ -1,5 +1,7 @@
 <a id="slice-064--per-schedule-timezones"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A user can choose an IANA timezone for a schedule and see the backend-authoritative next run remain correct across daylight-saving changes.
 
 | Field | Value |

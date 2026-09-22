@@ -1,63 +1,48 @@
 <a id="package-manager"></a>
 
-> **Tip**
->
->   Look into the [manual installation](Manual-Installation) on how to set-up your Python/Ansible/Systemd environment!
+Download packages from the [Semaphore EX releases](https://github.com/freefair/semaphore-ex/releases).
+The package is named `semaphore-ex` and installs `/usr/bin/semaphore`.
+It conflicts with the upstream `semaphore` package because both install that executable.
+Plan a backed-up migration before replacing an existing installation.
 
-Download package file from [Releases page](https://github.com/semaphoreui/semaphore/releases).
+## Verify the package
 
-&#x20;`*.deb` for Debian and Ubuntu, `*.rpm` for CentOS and RedHat.&#x20;
-
-Here are several installation commands, depending on the package manager:
+Choose a release and architecture, download its matching checksum file and signature, and follow [signature verification](Binary-Installation#download-and-verify) before installing.
+These examples use the published EX release `v2.20.0-ex.2.1`.
+Replace `amd64` with `arm64` for an ARM64 host.
 
 ### Debian / Ubuntu (x64)
 
 ```bash
-wget https://github.com/semaphoreui/semaphore/releases/\
-download/v2.17.15/semaphore_2.17.15_linux_amd64.deb
-
-sudo dpkg -i semaphore_2.17.15_linux_amd64.deb
+curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
+# Verify the downloaded package against the signed checksum file first.
+sudo apt install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
 ```
 
-### Debian / Ubuntu (ARM64)
+### RHEL / Rocky Linux / AlmaLinux / Fedora (x64)
 
 ```bash
-wget https://github.com/semaphoreui/semaphore/releases/\
-download/v2.17.15/semaphore_2.17.15_linux_arm64.deb
-
-sudo dpkg -i semaphore_2.17.15_linux_arm64.deb
+curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
+# Verify the downloaded package against the signed checksum file first.
+sudo dnf install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
 ```
 
-### CentOS (x64)
+<a id="debian--ubuntu-arm64"></a>
+<a id="centos-x64"></a>
+<a id="centos-arm64"></a>
+
+## Configure and run
+
+Install task dependencies and prepare a dedicated service user using [Manual installation](Manual-Installation).
+The package includes Semaphore, not a complete Ansible/Terraform execution environment or a preconfigured database.
+Run setup under the account that will own the configuration and data:
 
 ```bash
-wget https://github.com/semaphoreui/semaphore/releases/\
-download/v2.17.15/semaphore_2.17.15_linux_amd64.rpm
-
-sudo yum install semaphore_2.17.15_linux_amd64.rpm
-```
-
-### CentOS (ARM64)
-
-```bash
-wget https://github.com/semaphoreui/semaphore/releases/\
-download/v2.17.15/semaphore_2.17.15_linux_arm64.rpm
-
-sudo yum install semaphore_2.17.15_linux_arm64.rpm
-```
-
-Setup Semaphore by using the following command:
-
-```
+semaphore version
 semaphore setup
+semaphore server --config ./config.json
 ```
 
-Now you can run Semaphore:
-
-```
-semaphore server --config=./config.json
-```
-
-Semaphore will be available via this URL [https://localhost:3000](https://localhost:3000).
-
-----
+Use the actual configuration path printed by setup.
+The default listener is [http://localhost:3000](http://localhost:3000); add [TLS](Reverse-Proxy) for remote access.
+For a persistent service, follow [Run as a service](Binary-Installation#run-as-a-service).

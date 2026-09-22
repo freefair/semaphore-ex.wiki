@@ -1,5 +1,7 @@
 <a id="slice-054--workflow-rbac-and-role-approvals"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow author can restrict start, edit, view, and approve actions to explicit roles, including approval steps that require a different authorized role.
 
 | Field | Value |

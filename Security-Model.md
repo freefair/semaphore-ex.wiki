@@ -29,8 +29,8 @@ what happens to them.
 
 Users authenticate in one of three ways, and all three end in the same session:
 
-- **Local accounts.** Passwords are hashed with Argon2id (bcrypt before 2.20, upgraded
-  on first login). TOTP two-factor authentication can be required.
+- **Local accounts.** Passwords are hashed with bcrypt at cost 11. TOTP two-factor
+  authentication can be required.
 - **[LDAP or Active Directory](LDAP).** The directory verifies the password;
   Semaphore keeps only the account.
 - **[OpenID Connect](OpenID-Connect).** The provider authenticates and Semaphore

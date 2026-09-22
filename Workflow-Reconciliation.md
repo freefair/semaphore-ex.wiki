@@ -81,7 +81,7 @@ If a later worker or the SQL drain update fails, previously drained workers resu
 
 ## Operator API
 
-The existing project workflow-run authorization (`Can run project tasks`) protects both routes.
+Stopping requires workflow visibility and `workflow.stop`. Retrying reconciliation requires `workflow.administer`. The server checks current authorization rather than treating project task-run permission as a grant for either operation.
 
 | Method | Route | Purpose |
 |---|---|---|
@@ -102,11 +102,11 @@ The retry operation does not rerun a terminal workflow and does not recreate a t
 
 The existing workflow run view displays a warning state while stopping or recovering.
 
-For a quarantined run it shows the bounded diagnostic and offers the retry action to users with the existing run permission.
+For a quarantined run it shows the bounded diagnostic and offers the retry action to users with workflow administration permission.
 
 The view continues polling while the durable status is `stopping`.
 
-No Community routes, navigation, or shared host components change.
+Recovery controls are integrated into the existing workflow run view.
 
 ## Storage
 

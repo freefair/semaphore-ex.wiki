@@ -75,8 +75,8 @@ For `<id>` entries, set the member in the configuration file or in the parent JS
 | `oidc_providers.<id>.group_claim_case_insensitive` | Member of `SEMAPHORE_OIDC_PROVIDERS` | `false` | [OIDC group mapping](OIDC-Group-Mapping): normalize group claims to lowercase before matching. |
 | `oidc_providers.<id>.return_via_state` | Member of `SEMAPHORE_OIDC_PROVIDERS` | `true` | [OpenID Connect](OpenID-Connect): carry the return path in OAuth state. Default loading treats `false` as unset, so an explicit `false` is replaced by `true`. |
 | `oidc_providers.<id>.require_verified_email` | Member of `SEMAPHORE_OIDC_PROVIDERS` | `false` | [OpenID Connect](OpenID-Connect): require `email_verified=true` for email matching. With `false`, an absent claim is accepted but an explicitly false claim is rejected. |
-| `email_secure` | `SEMAPHORE_EMAIL_SECURE` | `false` | [Email notifications](Notifications-Email): use STARTTLS. |
-| `email_tls` | `SEMAPHORE_EMAIL_TLS` | `false` | [Email notifications](Notifications-Email): use a TLS connection to SMTP. |
+| `email_secure` | `SEMAPHORE_EMAIL_SECURE` | `false` | [Email notifications](Notifications-Email): select authenticated SMTP; email_tls chooses direct TLS versus the SMTP/STARTTLS path. |
+| `email_tls` | `SEMAPHORE_EMAIL_TLS` | `false` | [Email notifications](Notifications-Email): use direct TLS when email_secure is also true. |
 | `ha.redis.tls` | `SEMAPHORE_HA_REDIS_TLS` | `false` | [High availability](High-Availability): TLS for Redis. |
 | `ha.redis.tls_skip_verify` | `SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | `false` | [High availability](High-Availability): skip Redis certificate verification when `true`. |
 
@@ -154,7 +154,7 @@ Some features use configured objects or modes instead of boolean startup flags:
 | Control | Feature |
 |---|---|
 | `runner.executor.type`: `local`, `docker`, `k8s` | [Runner execution](Runners): choose the executor; configure its infrastructure and policy separately. |
-| `runners.default_global_runners_mode`: empty, `disable`, `prefer`, `require` | [Runner selection](Runners): choose global-runner defaults. |
+| `runners.default_global_runners_mode`: empty, `disable`, `prefer`, `require` | [Runner selection](Runners): control default remote execution. prefer and require both enable it; eligible project runners still precede global runners. |
 | `oidc_providers` | [OpenID Connect](OpenID-Connect): configure providers; there is no global OIDC enable boolean. |
 | Audit export endpoint, signing credential and `paused` state | [Audit webhook export](Audit-Webhook-Export): configured and paused/resumed through the administrator UI/API. |
 | Per-template JWT enablement | [Task JWTs](Task-JWTs): required in addition to `jwt.enabled`. |

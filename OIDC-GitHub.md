@@ -7,7 +7,7 @@
             "icon": "github",
             "display_name": "Sign in with GitHub",
             "client_id": "***",
-            "client_secret": "***",
+            "client_secret_file": "/run/secrets/semaphore-oidc-github-client-secret",
             "redirect_url": "https://your-domain.com/api/auth/oidc/github/redirect",
             "endpoint": {
                 "auth": "https://github.com/login/oauth/authorize",

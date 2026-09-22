@@ -37,13 +37,17 @@ Ensure your Netbox is configured and accessible for API interaction. Obtain an A
 
    ```yaml
    plugin: netbox.netbox.nb_inventory
-   api_endpoint: http://your_netbox_url_here
-   token: YOUR_NETBOX_API_TOKEN
-   validate_certs: False
+   api_endpoint: https://netbox.example.com
+   token: "{{ lookup('ansible.builtin.env', 'NETBOX_TOKEN') }}"
+   validate_certs: true
    config_context: False
    ```
 
-   Replace `http://your_netbox_url_here` and `YOUR_NETBOX_API_TOKEN` with the actual data from your Netbox.
+   Replace the endpoint with your NetBox URL. Do not commit an API token in the
+   inventory configuration. Store `NETBOX_TOKEN` as a Semaphore environment secret
+   and attach that environment to the task template. Use an HTTPS endpoint and keep
+   certificate validation enabled; install the NetBox CA on the runner when using a
+   private CA.
 
 <a id="-usage"></a>
 

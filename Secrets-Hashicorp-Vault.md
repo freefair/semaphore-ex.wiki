@@ -1,82 +1,70 @@
 <a id="hashicorp-vault-secret-storage"></a>
 
-Semaphore UI supports HashiCorp Vault as a storage for secrets.
-
-![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/vault1.webp)
-
-You can provide the following options:
-- **HashiCorp Vault URL** — address of your Vault server.
-- **Mount** — the secrets engine mount path.
-- **Token** — authentication token. The token can be:
-    - Stored in the database.
-    - Provided via an environment variable.
-    - Provided via a file (useful for Vault Agent).
-> **Warning**
->
-> When the token comes from a **file**, that file must be **inside** the secrets directory Semaphore uses. Configure that directory using `dirs.secrets` or the `SEMAPHORE_SECRETS_PATH` environment variable. The legacy top-level `secrets_path` option is still accepted for older configs. If none are set, the default is `/tmp/semaphore`. See [Secrets directory](Configuration-File#secrets-directory) for precedence details.
->
-> Example `config.json` fragment:
->
-> ```json
-> {
-> "dirs": {
-> "secrets": "/root/path/for/secrets"
-> }
-> }
-> ```
-
-The storage can work in read-only mode.
+Semaphore EX uses HashiCorp Vault as a **runtime secret provider** for KV v2.
+Semaphore stores a reference to one named field and reads its value when preparing a task that needs it.
+It does not import a remote folder into the Key Store or retain resolved KV values as local secret copies.
+An optional, separate [outbound synchronization](Secret-Synchronization) writes explicitly selected local Semaphore keys to HashiCorp Vault.
 
 <a id="how-to-use"></a>
 
-## How to use
+## Configure the provider
 
-1. Configure the HashiCorp Vault connection in the Semaphore settings (URL, mount path, and token).
-2. When creating or editing a key in the Key Store, select **HashiCorp Vault** as the storage type.
-3. Provide the secret path in Vault where the credential should be stored.
+1. Open **Key Store → Storages** in the project and create a storage of type **HashiCorp Vault**.
+2. Set the server URL, KV v2 mount and optional namespace. Use HTTPS outside local loopback testing; configure a private CA when needed.
+3. Select token, AppRole or Kubernetes authentication, then choose its credential source:
+   **Store in DB** stores the entered value through access-key encryption; **From ENV** stores an environment-variable name; **From File** stores an
+   absolute file path inside Semaphore's configured secrets directory. Storage reads
+   never return the resolved value.
+4. Keep **Read-only runtime resolution (recommended)** selected unless you explicitly need outbound writes.
+5. Save and use **Test connection**. A successful token self-lookup confirms authentication; a task still needs read permission on its actual secret path.
 
-![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/vault2.webp)
+The default mount is `secret`. AppRole additionally needs a role ID and secret ID; Kubernetes authentication needs a role and service-account JWT.
+See [authentication and provider settings](Runtime-Secrets#authentication) for API fields and token renewal behavior.
 
-<a id="hashicorp-vault-agent"></a>
+## Reference a secret
 
-## HashiCorp Vault Agent
+Create or edit a key, choose the configured provider, and enter:
 
-Instead of storing the Vault token directly, you can use [HashiCorp Vault Agent](https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent) to automatically handle token retrieval and renewal.
+| Field | Meaning |
+|---|---|
+| Storage | The provider configured in this project |
+| Mount | KV v2 engine mount, for example `secret` |
+| Path | Relative secret path, for example `applications/deploy` |
+| Field | One string-valued field, for example `token` |
+| Version | Optional KV v2 version; zero or omitted uses the latest |
 
-Vault Agent runs as a sidecar process alongside Semaphore and writes a valid token to a file on disk. Semaphore then reads the token from that file.
-
-To set this up:
-
-1. Configure and run Vault Agent with an appropriate [auto-auth method](https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth) (e.g., AppRole, Kubernetes, AWS IAM).
-2. Set Vault Agent to write the token to a file using a `sink` block, for example:
-
-    ```hcl
-    auto_auth {
-    method {
-        type = "approle"
-        config = {
-        role_id_file_path   = "/etc/vault/role-id"
-        secret_id_file_path = "/etc/vault/secret-id"
-        }
-    }
-
-    sink {
-        type = "file"
-        config = {
-        path = "/etc/vault/token"
-        }
-    }
-    }
-    ```
-
-3. In Semaphore, when configuring the HashiCorp Vault connection, select **File** as the token source and provide the path to the token file (e.g., `/etc/vault/token`).
-
-This approach avoids long-lived static tokens and lets Vault Agent handle authentication and token renewal automatically.
+Do not enter the secret value alongside a provider reference.
+For a plain secret use a string-valued field; SSH and login/password credentials use the corresponding JSON credential representation inside that field, as described in [Environment and file secrets](Environment-and-File-Secrets).
+The reference is stored; the task resolves the value through the normal credential preparation path.
+A missing field, permission failure or provider outage prevents tasks that need that reference from proceeding.
+There is no fallback to a synchronized local copy.
 
 <a id="variable-groups"></a>
 
 ## Variable Groups
 
-HashiCorp Vault can also be used as a storage for [Variable Groups](Variable-Groups). When editing a variable group, select **HashiCorp Vault** as the storage type and specify the path of the folder where secrets will be stored.
+A [Variable Group](Variable-Groups#runtime-secret-references) can contain individual provider-backed secret references configured through the environment API with the same mount/path/field/version coordinates.
+The published Variable Group UI does not expose these per-secret provider controls. Configure each reference explicitly through the API; selecting a remote folder does not import its contents.
 
-![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/vault3.webp)
+<a id="syncing-secrets"></a>
+
+## Optional outbound synchronization
+
+Choose **Outbound managed synchronization** only to write local Semaphore keys into selected remote fields.
+Runtime references continue to resolve from HashiCorp Vault; enabling this mode does not cache their values.
+Follow [Secret synchronization](Secret-Synchronization) for mappings, conflicts and history.
+
+## API and implementation details
+
+Use storage type `vault` with `POST /api/project/{project_id}/secret_storages`.
+See [Runtime secrets](Runtime-Secrets) for complete configuration, reference payloads, lifecycle controls and error categories.
+
+<a id="hashicorp-vault-agent"></a>
+
+## HashiCorp Vault Agent
+
+Vault Agent can authenticate and renew a token, then write it to a sink file.
+Select **From File** for the storage credential and enter the sink's absolute path.
+The file must be inside Semaphore's configured secrets directory (`dirs.secrets` or
+`SEMAPHORE_SECRETS_PATH`; the default is `/tmp/semaphore`). The agent's
+authentication settings and file permissions are managed outside Semaphore.

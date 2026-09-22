@@ -1,5 +1,7 @@
 <a id="slice-042--ha-task-recovery"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 When a server node dies, another node identifies its orphaned task control work and safely resumes reconciliation without duplicating execution.
 
 | Field | Value |

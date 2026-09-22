@@ -1,5 +1,10 @@
 <a id="current-slice"></a>
 
+## Delivery history
+
+This checklist records earlier delivery and verification work. It is not the current operator runbook: references below to rebases, documentation sites or former pipelines describe historical work.
+Use [Product capabilities](Product-Capabilities), [Product builds](Product-Builds), [Wiki maintenance](Editing-the-Wiki) and [Upstream maintenance](Upstream-Maintenance) for current behavior.
+
 - [x] Maintenance — Effective feature-flag documentation
   - [x] Distinguish parsed configuration, persisted lifecycle, and authorization controls
   - [x] Document boolean defaults and named application/provider flags in the configuration reference

@@ -7,7 +7,7 @@
       "display_name": "Sign in with keycloak",
       "provider_url": "https://keycloak.example.com/realms/master",
       "client_id": "***",
-      "client_secret": "***",
+      "client_secret_file": "/run/secrets/semaphore-oidc-keycloak-client-secret",
       "redirect_url": "https://semaphore.example.com/api/auth/oidc/keycloak/redirect"
     }
   }

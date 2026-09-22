@@ -1,5 +1,7 @@
 <a id="slice-012--operators-see-runner-health-and-task-history"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An operator sees version, platform, start time, uptime, heartbeat state, current load, and completed assignments for each runner.
 
 | Field | Value |

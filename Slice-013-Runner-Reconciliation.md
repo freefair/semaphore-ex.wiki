@@ -1,5 +1,7 @@
 <a id="slice-013--lost-runner-assignments-reach-a-deterministic-result"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 When a runner disappears, an operator sees the assignment requeued or failed according to an explicit policy, and late reports cannot overwrite the terminal result.
 
 | Field | Value |

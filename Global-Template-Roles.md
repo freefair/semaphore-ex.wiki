@@ -3,7 +3,13 @@
 Enhanced Edition separates instance-wide delegation from project membership and supports explicit per-template allow and deny overrides.
 The unwired upstream compatibility implementation retains shared models and routes. It is not a supported product edition.
 
-[[toc]]
+- [Typed Permission Scopes](#typed-permission-scopes)
+- [Evaluation Contract](#evaluation-contract)
+- [Persistence and Concurrency](#persistence-and-concurrency)
+- [Last Administrator and Break-glass Recovery](#last-administrator-and-break-glass-recovery)
+- [HTTP Contract](#http-contract)
+- [Audit and User Interface](#audit-and-user-interface)
+- [Verification](#verification)
 
 ## Typed Permission Scopes
 

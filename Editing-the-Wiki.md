@@ -32,3 +32,18 @@ Check links and preview the affected pages before saving.
 For bulk edits, use a temporary checkout of `git@github.com:freefair/semaphore-ex.wiki.git` on `master`.
 Fetch the current remote state before editing and publish with a normal fast-forward push.
 Documentation publication is independent of the product repository.
+
+## Keep feature descriptions consistent
+
+Use the published product `develop` branch as the implementation baseline and record the exact reviewed commit in an audit or edit description.
+Exclude uncommitted working-tree changes from current-feature claims.
+Release-specific examples must identify their EX tag; a tagged release can predate a feature already present on `develop`.
+
+For a changed feature, update its user guide, developer contract and any claims in [Product capabilities](Product-Capabilities), [Feature flags](Feature-Flags), [API reference](API-Endpoints) and [Contents](Contents).
+Read the selected implementation through the root `go.work`; `pro/` compatibility stubs are not the shipped product.
+Distinguish implemented runtime behavior from accepted compatibility fields, historical plans and upstream-only distribution instructions.
+
+Validate internal page links and section anchors, JSON/YAML examples, and referenced API/configuration names before saving.
+Use ordinary Markdown contents links rather than site-specific table-of-contents macros.
+Keep historical slice criteria recognizable as engineering records, and preserve existing inbound anchors when renaming a section.
+The sidebar is user-maintained; include new pages in Contents and relevant guides without reorganizing it unless explicitly requested.

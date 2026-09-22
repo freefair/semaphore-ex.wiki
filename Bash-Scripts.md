@@ -1,6 +1,6 @@
 <a id="shellbash-scripts"></a>
 
-Semaphore can run shell scripts using `/bin/bash`. To do this, create a **Bash Script** task template.
+Semaphore can run shell scripts using `bash` from the execution environment's `PATH`, or the binary path configured in [Applications](Applications). To do this, create a **Bash Script** task template.
 
 <a id="creating-a-bash-template"></a>
 
@@ -37,7 +37,7 @@ echo "Deploying to $TARGET_HOST"
 
 ## Notes
 
-- Make your script executable (`chmod +x`) or ensure it starts with a valid shebang (`#!/bin/bash`).
+- Semaphore passes the script filename to Bash. The file must be readable; a shebang and executable bit are useful when running it directly outside Semaphore but are not required for this invocation.
 - Scripts run non-interactively. Avoid prompts that wait for user input.
 - Exit code `0` means success; any non-zero exit code marks the task as failed.
 - If a very short script produces no log output, see [Bash script output is missing or incomplete](Troubleshooting#bash-script-output-is-missing-or-incomplete) in the troubleshooting guide.

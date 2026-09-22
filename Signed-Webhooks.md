@@ -2,7 +2,15 @@
 
 Enhanced Edition uses one protocol for outbound audit delivery and inbound workflow webhooks. The protocol authenticates the exact HTTP method, raw request target, event identity, signing time, key identity, and payload bytes.
 
-[[toc]]
+- [Protocol](#protocol)
+- [Canonical Bytes](#canonical-bytes)
+- [Receiver Verification](#receiver-verification)
+- [Key Rotation](#key-rotation)
+- [Outbound Audit Delivery](#outbound-audit-delivery)
+- [Inbound Workflow Webhooks](#inbound-workflow-webhooks)
+- [Administration APIs](#administration-apis)
+- [Operational Failure Policy](#operational-failure-policy)
+- [Verification](#verification)
 
 ## Protocol
 

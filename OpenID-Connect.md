@@ -27,7 +27,7 @@ Example of SSO provider configuration:
       "icon": "login",
       "provider_url": "https://mysso-provider.com",
       "client_id": "***",
-      "client_secret": "***",
+      "client_secret_file": "/run/secrets/semaphore-oidc-mysso-client-secret",
       "redirect_url": "https://your-domain.com/api/auth/oidc/mysso/redirect"
     }
   }
@@ -44,7 +44,7 @@ When running in containers it may be convenient to configure providers using a s
 SEMAPHORE_OIDC_PROVIDERS='{
   "github": {
     "client_id": "***",
-    "client_secret": "***"
+    "client_secret_file": "/run/secrets/semaphore-oidc-github-client-secret"
   }
 }'
 ```
@@ -59,9 +59,9 @@ All SSO provider options:
 | `icon`                | [MDI-icon](https://pictogrammers.com/library/mdi/) which displayed before of provider name on Login screen. |
 | `color`               | Provider name which displayed on Login screen.                                                              |
 | `client_id`           | Provider client ID.                                                                                         |
-| `client_id_file`      | The path to the file where the provider's client ID is stored. Has less priorty then `client_id`.           |
-| `client_secret`       | Provider client Secret.                                                                                     |
-| `client_secret_file`  | The path to the file where the provider's client secret is stored. Has less priorty then `client_secret`.   |
+| `client_id_file`      | Path to the file containing the provider client ID. When set, it overrides `client_id`.                      |
+| `client_secret`       | Provider client secret. Prefer `client_secret_file` so it is not stored in configuration.                   |
+| `client_secret_file`  | Path to the file containing the provider client secret. When set, it overrides `client_secret`.             |
 | `redirect_url`        |                                                                                                             |
 | `provider_url`        |                                                                                                             |
 | `scopes`              |                                                                                                             |
@@ -80,6 +80,10 @@ All SSO provider options:
 | `endpoint.userinfo`   |                                                                                                             |
 | `endpoint.jwks`       |                                                                                                             |
 | `endpoint.algorithms` |                                                                                                             |
+
+`client_id_file` and `client_secret_file` are read directly by the Semaphore
+process. They are not restricted to `dirs.secrets`; mount or create each file with
+permissions that allow the Semaphore service account to read it and deny other users.
 
 <a id="claim-expression"></a>
 
@@ -105,7 +109,7 @@ Enhanced administrators can map values from one configured OIDC group claim to e
     "mysso": {
       "provider_url": "https://mysso-provider.com",
       "client_id": "***",
-      "client_secret": "***",
+      "client_secret_file": "/run/secrets/semaphore-oidc-mysso-client-secret",
       "group_claim_path": "realm.groups",
       "group_claim_case_insensitive": false,
       "group_claim_missing_policy": "preserve"

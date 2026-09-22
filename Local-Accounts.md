@@ -12,14 +12,9 @@ way back in when the identity provider is unreachable.
 
 ## How passwords are stored
 
-Passwords are hashed with **Argon2id** using the OWASP minimum-strength parameters,
-and the parameters are recorded alongside each hash in
-[PHC string format](https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md).
-Releases before 2.20 used bcrypt; those hashes still work, and each one is replaced
-with an Argon2id hash on the owner's next successful sign-in. Accounts that never sign
-in again keep their bcrypt hash, so reset those passwords to upgrade them.
-
-The full parameter table is in [Security](Security#password-hashing).
+Passwords are hashed with **bcrypt** at cost 11. Semaphore stores only the bcrypt
+hash and never the plaintext password; every local-password sign-in verifies that
+hash.
 
 Semaphore does not enforce a password policy — no minimum length, no complexity, no
 expiry. If you need one, use a directory or an identity provider, which is where such

@@ -1,5 +1,7 @@
 <a id="slice-051--docker-executor-hardening"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can enforce a Docker execution policy, and tasks that exceed its image, privilege, resource, or network rules are rejected before container creation.
 
 | Field | Value |

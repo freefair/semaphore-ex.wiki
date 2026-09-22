@@ -2,9 +2,9 @@
 
 ![Variable groups list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/variable-groups-list.webp)
 
-The Variable Groups section of Semaphore is a place to store additional variables for an inventory and must be stored in JSON format.
+Variable Groups store reusable extra variables, environment variables, and secrets for task templates. The editor supports a table, JSON, and YAML for extra variables; the API stores the non-secret variable documents as JSON strings.
 
-All task templates require a variable group to be defined even if it is empty.
+Variable groups are optional in the built-in template forms. A template can select multiple groups; later groups override earlier values with the same name.
 
 <a id="create-a-variable-group"></a>
 
@@ -12,7 +12,7 @@ All task templates require a variable group to be defined even if it is empty.
 
 1. Click on the Variable Group tab.
 2. Click on the New Variable Group button.
-3. Name the Variable Group and type or paste in valid JSON variables. If you just need an empty Variable Group type in ```{}```.
+3. Name the Variable Group and enter variables through the table, JSON, or YAML editor. Use the **Secrets** tab for secret values. An empty JSON object `{}` represents an empty variable document.
 
 <a id="updating-a-variable-group"></a>
 
@@ -37,7 +37,7 @@ If you are not sure which resources are being used in a variable group, follow s
 
 ## Using Variable Groups - Terraform/OpenTofu
 
-When you want utilize a stored variable group variable or secret in your terraform template you must prefix the name with `TF_VAR_` for the terraform script to use it.
+For **environment variables** and environment secrets, prefix names with `TF_VAR_` so Terraform reads them as input variables. Extra variables use their ordinary variable names and are supplied as `-var` arguments.
 
 **Example**
 Passing Hetzner Cloud API key to OpenTofu/Terraform playbook.
@@ -45,12 +45,12 @@ Passing Hetzner Cloud API key to OpenTofu/Terraform playbook.
 1. Click on Variable Group
 2. Click `New Group`
 3. Click on `Secrets` tab
-4. Add `TF_VAR_hcloud_token` and add you `secret` in the hidden field
+4. Under **Environment Variables** on that tab, add `TF_VAR_hcloud_token` and its secret value
 5. Click Save
 
 We will call our secret `TF_VAR_hcloud_token` as `var.hcloud_token` in
 hetzner.tf
-```
+```hcl
 terraform {
   required_providers {
     hcloud = {
@@ -64,14 +64,14 @@ terraform {
 variable "hcloud_token" {
   type        = string
   description = "Hetzner Cloud API token"
-  sensitive   = true  # This prevents the token from being displayed in logs
+  sensitive   = true  # Redacts normal Terraform UI output; state may still contain the value
 }
 
 provider "hcloud" {
   token = var.hcloud_token
 }
 
-# Create a new server running debian
+# Create a new server running Ubuntu
 resource "hcloud_server" "webserver" {
   name        = "webserver"
   image       = "ubuntu-24.04"
@@ -84,3 +84,41 @@ resource "hcloud_server" "webserver" {
   }
 }
 ```
+
+## Runtime secret references
+
+For a secret backed by Vault/OpenBao, configure a provider in **Key Store → Storages** first.
+Configure per-secret provider references through the project environment API.
+The published Variable Group editor exposes secret names and values, but does not have provider-reference controls for each secret.
+The **Key Store** key editor does expose those controls for shared keys.
+
+For example, create a Variable Group with `POST /api/project/42/environment` using this shape. Replace both occurrences of the project ID and use your project's configured `storage_id`:
+
+```json
+{
+  "project_id": 42,
+  "name": "Deployment secrets",
+  "json": "{}",
+  "env": "{}",
+  "secrets": [
+    {
+      "operation": "create",
+      "type": "env",
+      "name": "TF_VAR_hcloud_token",
+      "storage_id": 7,
+      "mount": "secret",
+      "path": "applications/deploy",
+      "field": "token",
+      "version": 0
+    }
+  ]
+}
+```
+
+The Variable Group stores the reference; the task reads the field while preparing execution.
+Omit plaintext `secret` when supplying a provider reference.
+Use the `secrets` collection for sensitive values rather than ordinary `json` or `env` values.
+
+For an environment secret used by Terraform, keep the name such as `TF_VAR_hcloud_token`; the provider reference changes the value source, not Terraform's variable naming.
+No remote folder is imported into a Variable Group.
+See [Runtime secrets](Runtime-Secrets#value-free-references) for the API contract and [Vault setup](Secrets-Hashicorp-Vault) or [OpenBao setup](Secrets-OpenBao).

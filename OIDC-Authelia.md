@@ -37,13 +37,15 @@ identity_providers:
 ## Semaphore UI configuration
 
 ```json title="config.json"
-"oidc_providers":  {
+{
+  "oidc_providers": {
     "authelia": {
         "display_name": "Authelia",
         "provider_url": "https://your-authelia-domain.com",
         "client_id": "semaphore",
-        "client_secret": "your_secret",
+        "client_secret_file": "/run/secrets/semaphore-oidc-authelia-client-secret",
         "redirect_url": "https://your-semaphore-domain.com/api/auth/oidc/authelia/redirect"
     }
-},
+  }
+}
 ```

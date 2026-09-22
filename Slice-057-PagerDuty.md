@@ -1,5 +1,7 @@
 <a id="slice-057--pagerduty-delivery"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A routed failure opens or updates one PagerDuty alert, and a later recovery resolves that same alert with traceable delivery state.
 
 | Field | Value |

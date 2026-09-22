@@ -5,6 +5,6 @@
 ```json
 {
     "dingtalk_alert": true,
-    "dingtalk_url":   "...",
+    "dingtalk_url":   "..."
 }
 ```

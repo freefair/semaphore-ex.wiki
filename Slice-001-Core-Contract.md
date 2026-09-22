@@ -1,5 +1,7 @@
 <a id="slice-001--module-compatibility-contract"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 The product selects the repository-contained full-feature implementation. Contract checks preserve compatibility with upstream interfaces and the unwired disabled implementation.
 
 | Field | Value |

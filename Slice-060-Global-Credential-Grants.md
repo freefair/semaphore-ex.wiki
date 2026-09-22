@@ -1,5 +1,7 @@
 <a id="slice-060--global-credential-grants"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A global administrator can create a reusable credential reference and grant a project permission to use it without revealing or copying its value.
 
 | Field | Value |

@@ -1,5 +1,7 @@
 <a id="slice-040--ha-cluster-dashboard"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can run multiple enhanced server instances and see which nodes are alive, compatible, and able to accept work.
 
 | Field | Value |

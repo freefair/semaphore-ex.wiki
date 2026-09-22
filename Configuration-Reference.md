@@ -97,7 +97,7 @@ Directories used for repositories, task workspaces, secret files and SSH sockets
 | `secrets_path` | `SEMAPHORE_SECRETS_PATH` | string | `""` | Legacy top-level setting for backwards compatibility. Users should prefer configuring dirs.secrets instead. |
 | `home_dir_mode` | `SEMAPHORE_HOME_DIR_MODE` | string | `template_dir` | Task HOME handling: `project_home` uses the project temp directory; `template_dir` and `user_home` preserve the process HOME. Only `template_dir` additionally sets ANSIBLE_HOME to the per-template `_home/.ansible` directory, separate from the repository checkout. Default: `template_dir`. One of `user_home`, `project_home`, `template_dir`. |
 | `dirs.secrets` | `SEMAPHORE_SECRETS_PATH` | string | `/tmp/semaphore` | Path to directory where secrets are stored (for example Vault token files). Default: `/tmp/semaphore`. Legacy top-level `secrets_path` is still accepted when `dirs.secrets` is unset or left at the default. |
-| `dirs.repos` | `SEMAPHORE_REPOS_DIR` | string | `""` | Path to directory where repositories are stored. |
+| `dirs.repos` | `SEMAPHORE_REPOS_DIR` | string | `""` | Parsed compatibility field without a repository-path consumer in the published implementation. Repository checkout paths still use tmp_path through GetProjectTmpDir; setting this field does not relocate them. |
 | `dirs.ssh_agent_sockets` | `SEMAPHORE_SSH_AGENT_SOCKETS_DIR` | string | `/tmp/semaphore` | Path to directory where SSH agent sockets are stored. Default: /tmp/semaphore |
 
 ## Encryption
@@ -288,19 +288,19 @@ Server-side switches first, then the keys a runner reads from its own configurat
 | `runner.executor.docker.tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | boolean | `false` | Enables TLS certificate verification for tcp:// connections. |
 | `runner.executor.docker.cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | string | `""` | Directory holding ca.pem, cert.pem and key.pem for mutual TLS against a remote daemon. |
 | `runner.executor.docker.image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | string | `semaphoreui/job:latest` | Default image used for the build container of each task. |
-| `runner.executor.docker.helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | string | `semaphoreui/helper:latest` | Image used for the transient git-clone container. |
+| `runner.executor.docker.helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | string | `semaphoreui/helper:latest` | Image used by the transient helper to populate the task bundle volume. Repository checkout stays on the trusted runner. |
 | `runner.executor.docker.network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | string | `bridge` | Retained for backward-compatible parsing. The centrally delivered Docker execution policy owns the effective network and defaults to "none". |
 | `runner.executor.docker.pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | string | `if-not-present` | Controls image pulling: always, if-not-present or never. |
 | `runner.executor.docker.cpu_limit` | `SEMAPHORE_RUNNER_DOCKER_CPU_LIMIT` | number | `0` | Retained for backward-compatible parsing. The centrally delivered Docker execution policy owns effective CPU, memory, and PID limits. |
-| `runner.executor.docker.memory_limit` | `SEMAPHORE_RUNNER_DOCKER_MEMORY_LIMIT` | string | `""` | MemoryLimit, when non-empty, caps the build container memory (e.g. "2g"). |
+| `runner.executor.docker.memory_limit` | `SEMAPHORE_RUNNER_DOCKER_MEMORY_LIMIT` | string | `""` | Parsed and validated for compatibility; the central Docker execution policy supplies the effective container memory limit. |
 | `runner.executor.docker.poll_interval_seconds` | `SEMAPHORE_RUNNER_DOCKER_POLL_INTERVAL_SECONDS` | integer | `2` | Controls how often container status is polled. Defaults to 2s. |
 | `runner.executor.docker.cleanup_grace_seconds` | `SEMAPHORE_RUNNER_DOCKER_CLEANUP_GRACE_SECONDS` | integer | `30` | Timeout passed to docker stop. Defaults to 30s. |
 | `runner.executor.docker.privileged` | `SEMAPHORE_RUNNER_DOCKER_PRIVILEGED` | boolean | `false` | Retained for configuration compatibility. The selected Docker executor rejects privileged execution; false is the only supported value. |
-| `runners.offline_timeout_sec` | `SEMAPHORE_RUNNERS_OFFLINE_TIMEOUT_SEC` | integer | `120` | Heartbeat staleness after which a runner is considered offline: it receives no new tasks and its "starting" tasks are reassigned to another runner. Must be comfortably larger than the runner poll interval (a few multiples) so a healthy-but-slow runner is never marked offline. |
-| `runners.task_fail_timeout_sec` | `SEMAPHORE_RUNNERS_TASK_FAIL_TIMEOUT_SEC` | integer | `420` | Heartbeat staleness after which a runner's "running" tasks are failed. Between OfflineTimeoutSec and this value a running task is deliberately left alone: an offline runner may still be executing its jobs and resumes reporting if it reconnects in time. Values below OfflineTimeoutSec are clamped to it. |
+| `runners.offline_timeout_sec` | `SEMAPHORE_RUNNERS_OFFLINE_TIMEOUT_SEC` | integer | `120` | Heartbeat staleness used for runner eligibility and ordinary unacknowledged-assignment recovery. Keep it comfortably above the poll interval. HA ownership recovery and executor cancellation require additional evidence; see Project Runner Reconciliation. |
+| `runners.task_fail_timeout_sec` | `SEMAPHORE_RUNNERS_TASK_FAIL_TIMEOUT_SEC` | integer | `420` | Grace period used by ordinary running-task and webhook-startup reconciliation. Values below offline_timeout_sec are clamped to it. HA recovery and container cancellation may retain a nonterminal quarantine until execution evidence is sufficient. |
 | `runners.reconcile_interval_sec` | `SEMAPHORE_RUNNERS_RECONCILE_INTERVAL_SEC` | integer | `30` | How often the server scans dispatched tasks against runner liveness. |
-| `runners.registration_token` | `SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | string | `""` | RunnerRegistrationToken is deprecated, use Runners field instead of it. |
-| `runners.default_global_runners_mode` | `SEMAPHORE_DEFAULT_GLOBAL_RUNNERS_MODE` | string | `""` | What projects do with global runners by default: empty leaves the choice to each project, `disable` excludes them, `prefer` uses them ahead of project runners, `require` allows only them. |
+| `runners.registration_token` | `SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | string | `""` | Shared registration token for the legacy runner registration flow; overrides the deprecated top-level runner_registration_token. Project one-time registration tokens are issued through the runner API instead. |
+| `runners.default_global_runners_mode` | `SEMAPHORE_DEFAULT_GLOBAL_RUNNERS_MODE` | string | `""` | Controls default remote execution: disable returns false; prefer and require both return true; empty falls back to use_remote_runner. These values do not reorder or exclude project runners: remote placement still considers project and global runners and prefers eligible project runners. Explicit template/inventory tags or executor images can require remote execution independently. |
 
 ## Task JWT
 
@@ -325,9 +325,9 @@ Delivery channels for alerts. See [Notifications](Notifications).
 | `email_port` | `SEMAPHORE_EMAIL_PORT` | string | `""` | SMTP server port. |
 | `email_username` | `SEMAPHORE_EMAIL_USERNAME` | string | `""` | Username for SMTP server authentication. |
 | `email_password` | `SEMAPHORE_EMAIL_PASSWORD` | string | `""` | Password used to authenticate against the SMTP server. Secret: keep it out of shell history and version control. |
-| `email_secure` | `SEMAPHORE_EMAIL_SECURE` | boolean | `false` | Enable StartTLS to upgrade an unencrypted SMTP connection to a secure, encrypted one. |
-| `email_tls` | `SEMAPHORE_EMAIL_TLS` | boolean | `false` | Use SSL or TLS connection for communication with the SMTP server. |
-| `email_tls_min_version` | `SEMAPHORE_EMAIL_TLS_MIN_VERSION` | string | `1.2` | Minimum TLS version to use for the connection. |
+| `email_secure` | `SEMAPHORE_EMAIL_SECURE` | boolean | `false` | Select authenticated SMTP. With email_tls=false, the SMTP client upgrades with STARTTLS when advertised; with email_tls=true, it connects using TLS immediately. |
+| `email_tls` | `SEMAPHORE_EMAIL_TLS` | boolean | `false` | Use direct TLS from connection establishment when email_secure is true. Ignored by the anonymous SMTP branch. |
+| `email_tls_min_version` | `SEMAPHORE_EMAIL_TLS_MIN_VERSION` | string | `1.2` | Minimum TLS version for the direct-TLS SMTP branch (email_secure=true and email_tls=true). It does not configure the SMTP/STARTTLS branch. |
 | `telegram_alert` | `SEMAPHORE_TELEGRAM_ALERT` | boolean | `false` | Enables the Telegram notification channel. It also requires token/chat configuration and a task or template alert selection. |
 | `telegram_chat` | `SEMAPHORE_TELEGRAM_CHAT` | string | `""` | Set to the Chat ID for the chat to send alerts to. Read more in [Telegram Notifications Setup](Notifications-Telegram#chat-id) |
 | `telegram_token` | `SEMAPHORE_TELEGRAM_TOKEN` | string | `""` | Bot token issued by BotFather. Secret: keep it out of shell history and version control. |
@@ -355,7 +355,7 @@ Where server, event, and task logs go, and the Prometheus endpoint. See [Logs](L
 | `syslog.tag` | `SEMAPHORE_SYSLOG_TAG` | string | `""` | The tag used to mark Semaphore UI records on the Syslog server. |
 | `syslog.format` | `SEMAPHORE_SYSLOG_FORMAT` | string | `""` | Format of the Syslog messages. Can be `rfc5424` or empty for default. |
 | `metrics.enabled` | `SEMAPHORE_METRICS_ENABLED` | boolean | `false` | Serve the Prometheus metrics endpoint. See [Metrics](Metrics). |
-| `metrics.username` | `SEMAPHORE_METRICS_USERNAME` | string | `""` | Username for HTTP basic auth on the metrics endpoint. Leave empty to serve it unauthenticated. |
+| `metrics.username` | `SEMAPHORE_METRICS_USERNAME` | string | `""` | Required username for HTTP Basic Auth. An empty username or password makes the endpoint return 401; unauthenticated scraping is not supported. |
 | `metrics.password` | `SEMAPHORE_METRICS_PASSWORD` | string | `""` | Password for HTTP basic auth on the metrics endpoint. Secret: keep it out of shell history and version control. |
 | `log.queue_size` | `SEMAPHORE_LOG_QUEUE_SIZE` | integer | `1024` | In-memory structured-log buffer capacity. Values at or below zero use the default of 1024. |
 | `log.flush_interval` | `SEMAPHORE_LOG_FLUSH_INTERVAL` | string | `1s` | Controls periodic destination flush and sync operations. Invalid or non-positive values use the default of one second. |

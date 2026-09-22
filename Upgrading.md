@@ -1,80 +1,52 @@
 <a id="upgrading"></a>
 
+Upgrade with [Semaphore EX release artifacts](https://github.com/freefair/semaphore-ex/releases), not upstream Semaphore packages.
+The Wiki describes published `develop`; a tagged release may predate individual features.
+Check the target release notes and [changelog](https://github.com/freefair/semaphore-ex/blob/develop/CHANGELOG.md) before selecting a version.
+
+## Before upgrading
+
+1. Record the server and runner versions and the selected database engine.
+2. Back up the database, configuration and encryption keys together. Include secret files, task-produced files outside SQL and any local Terraform state required by your tasks.
+3. Verify that the backup can be restored and retain the previous executable/image version.
+4. Prevent new tasks and allow active work to finish before replacing a single-node server or runner. For clusters use the [HA operator runbooks](High-Availability#operator-runbooks).
+5. Verify the new package/archive against its signed release checksums as described in [Binary installation](Binary-Installation#download-and-verify).
+
+Server startup applies pending migrations. Treat the upgraded database as part of the new version: replacing only the executable with an older binary is not a database rollback.
+Restore a matching backup when an older application cannot use the migrated schema.
+See [Migration policy](Migration-Policy) and [Encryption keys](Security-Encryption).
+
 <a id="package-manager"></a>
 
 ### Package manager
 
-Download a package file from [Releases page](https://github.com/semaphoreui/semaphore/releases).
-
-&#x20;`*.deb` for Debian and Ubuntu, `*.rpm` for CentOS and RedHat.&#x20;
-
-Install it using the package manager.
-
-### Debian / Ubuntu (x64)
-
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_amd64.deb
-
-  sudo dpkg -i semaphore_2.17.15_linux_amd64.deb
-  ```
-
-### Debian / Ubuntu (ARM64)
-
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_arm64.deb
-
-  sudo dpkg -i semaphore_2.17.15_linux_arm64.deb
-  ```
-
-### CentOS (x64)
-
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_amd64.rpm
-
-  sudo yum install semaphore_2.17.15_linux_amd64.rpm
-  ```
-
-### CentOS (ARM64)
-
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_arm64.rpm
-
-  sudo yum install semaphore_2.17.15_linux_arm64.rpm
-  ```
+Stop the service, install the new `semaphore-ex` package using [Package installation](Package-Installation), then restart the service with the existing configuration.
+Do not rerun initial setup against an existing installation.
 
 <a id="binary"></a>
 
 ### Binary
 
-### Linux (x64)
+Stop the service, replace the executable with the verified archive's binary, preserve its ownership and permissions, and start it with the existing configuration.
+Keep configuration and data outside the extracted release directory.
 
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_amd64.tar.gz
+## Containers
 
-  tar xf semaphore_2.17.15_linux_amd64.tar.gz
-  ```
+Pin the server and runner images to the selected EX release tag, such as `v2.20.0-ex.2.1`.
+For an existing Compose deployment:
 
-### Linux (ARM64)
+```bash
+docker compose pull
+docker compose up -d
+docker compose logs semaphore
+```
 
-  ```bash
-  wget https://github.com/semaphoreui/semaphore/releases/\
-  download/v2.17.15/semaphore_2.17.15_linux_arm64.tar.gz
+Retain the existing database/configuration volumes and encryption key.
+Do not use `down --volumes` as part of an upgrade.
+A rolling HA upgrade additionally requires the documented drain/readiness procedure.
 
-  tar xf semaphore_2.17.15_linux_arm64.tar.gz
-  ```
+## Verify the result
 
-### Windows (x64)
-
-  ```powershell
-  Invoke-WebRequest `
-  -Uri ("https://github.com/semaphoreui/semaphore/releases/" +
-        "download/v2.17.15/semaphore_2.17.15_windows_amd64.zip") `
-  -OutFile semaphore.zip
-
-  Expand-Archive -Path semaphore.zip  -DestinationPath ./
-  ```
+Check startup logs for successful migrations, sign in, and inspect authenticated `GET /api/info` for version and source identity.
+Confirm runners reconnect, expected features and roles are available, and an appropriate non-destructive task completes in your environment.
+Check external integrations used by that task, including secret providers and notifications.

@@ -124,8 +124,8 @@ Initial administrator, import and migration values do not reconfigure an already
 | `SEMAPHORE_LDAP_MAPPING_USERNAME` | `uid`; first setup | Username attribute. Runtime binding: `SEMAPHORE_LDAP_MAPPING_UID`. |
 | `SEMAPHORE_LDAP_MAPPING_FULLNAME` | `cn`; first setup | Display-name attribute. Runtime binding: `SEMAPHORE_LDAP_MAPPING_CN`. |
 | `SEMAPHORE_LDAP_MAPPING_EMAIL` | `mail`; first setup | Email attribute. Runtime binding: `SEMAPHORE_LDAP_MAPPING_MAIL`. |
-| `SEMAPHORE_MIGRATE_FROM_BOLTDB` | empty; first setup, SQLite | BoltDB source path. `true` or `yes` (case-insensitive) selects `database.boltdb` under `SEMAPHORE_DB_PATH`. Review migration instructions before use. |
-| `SEMAPHORE_MIGRATE_SKIP_TASK_OUTPUT` | empty; migration | Any non-empty value adds `--skip-task-output`, including the string `false`. |
+| `SEMAPHORE_MIGRATE_FROM_BOLTDB` | empty; first setup, SQLite | Legacy wrapper input only. The current binary no longer accepts the --from-boltdb flag that this path invokes; do not use it with current images. Complete the historical 2.17/2.18 migration before upgrading (see CLI-Migrations). |
+| `SEMAPHORE_MIGRATE_SKIP_TASK_OUTPUT` | empty; migration | Legacy wrapper input: any non-empty value adds --skip-task-output, including false. It does not restore the removed BoltDB migration command in current images. |
 | `SEMAPHORE_IMPORT_PROJECT_FILE` | empty; first setup | Project export file to import. |
 | `SEMAPHORE_IMPORT_PROJECT_NAME` | empty; first setup | Optional imported project name override. |
 | `SEMAPHORE_DATA_PATH` | `/var/lib/semaphore`; runner | Runner state directory. During registration, the wrapper defaults `SEMAPHORE_RUNNER_TOKEN_FILE` to `runner_token.txt` here if neither token nor token-file variable is provided. |

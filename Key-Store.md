@@ -159,7 +159,7 @@ Secrets are stored in the database in encrypted form by default. The encryption 
 A key can read its value from an environment variable of the Semaphore server or from a file on the server
 (for example an SSH key mounted into the container). The **Env** and **File** tabs of the key form select this mode.
 
-Files must be inside the configured secrets directory (`dirs.secrets` / `SEMAPHORE_SECRETS_PATH`, default `/tmp/semaphore`),
+File paths must be absolute and inside the configured secrets directory (`dirs.secrets` / `SEMAPHORE_SECRETS_PATH`, default `/tmp/semaphore`),
 and SSH and Login With Password keys must be wrapped in a small JSON document.
 
 [Read more...](Environment-and-File-Secrets)
@@ -168,7 +168,9 @@ and SSH and Login With Password keys must be wrapped in a small JSON document.
 
 ### HashiCorp Vault
 
-Secrets can be stored in an external HashiCorp Vault instance instead of the database.
+Keys can hold a value-free reference to one field in an external HashiCorp Vault KV v2
+secret. Semaphore resolves that field only while preparing a task; it does not import
+the value into the Key Store.
 
 [Read more...](Secrets-Hashicorp-Vault)
 
@@ -176,7 +178,9 @@ Secrets can be stored in an external HashiCorp Vault instance instead of the dat
 
 ### OpenBao
 
-Secrets can be stored in an external [OpenBao](https://openbao.org) instance (an open-source, API-compatible fork of HashiCorp Vault).
+Keys can hold a value-free reference to one field in external [OpenBao](https://openbao.org)
+KV v2 storage. Semaphore resolves that field only while preparing a task; it does not
+import the value into the Key Store.
 
 [Read more...](Secrets-OpenBao)
 
@@ -196,12 +200,13 @@ OpenBao for an external secret store.
 
 <a id="syncing-secrets-from-remote-storages"></a>
 
-## Syncing secrets from remote storages
+## Runtime providers and outbound synchronization
 
-Semaphore can automatically import secrets from HashiCorp Vault or OpenBao and keep
-them in sync. Sync paths let you choose which secrets to import and how to name them.
+Vault and OpenBao keys can reference one remote KV v2 field, resolved when a task needs it.
+No secret value is imported or cached in the local Key Store by that runtime path.
+An optional outbound operation writes selected local Semaphore keys **to** Vault/OpenBao.
 
-[Read more...](Secret-Synchronization)
+See [Vault](Secrets-Hashicorp-Vault), [OpenBao](Secrets-OpenBao), and [outbound synchronization](Secret-Synchronization).
 
 ## Granted global credentials
 

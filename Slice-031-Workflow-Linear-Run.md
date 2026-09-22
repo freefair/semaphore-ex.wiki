@@ -1,5 +1,7 @@
 <a id="slice-031--linear-workflow-run"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized user can start a valid two-node workflow and observe each task progress in dependency order to one terminal workflow result.
 
 | Field | Value |

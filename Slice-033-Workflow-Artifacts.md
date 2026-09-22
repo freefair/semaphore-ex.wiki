@@ -1,5 +1,7 @@
 <a id="slice-033--workflow-artifacts"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A downstream workflow node can consume a bounded, typed output produced by a reachable upstream node.
 
 | Field | Value |

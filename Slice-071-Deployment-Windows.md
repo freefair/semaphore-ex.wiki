@@ -1,5 +1,7 @@
 <a id="slice-071--deployment-windows"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A scheduled or manual deployment starts only inside an approved project window unless an authorized user records an explicit emergency override.
 
 | Field | Value |

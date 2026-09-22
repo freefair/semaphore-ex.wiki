@@ -1,5 +1,7 @@
 <a id="slice-073--signed-webhooks"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A webhook receiver can verify payload authenticity, freshness, and event identity, while Semaphore retries the same signed logical event and exposes its delivery history.
 
 | Field | Value |

@@ -1,5 +1,7 @@
 <a id="slice-003--backend-capabilities-control-activation-and-downgrade"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can activate or disable a test capability, and API, worker, and UI behavior change consistently without deleting data.
 
 | Field | Value |

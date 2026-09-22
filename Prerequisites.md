@@ -2,8 +2,7 @@
 
 Semaphore has few hard requirements of its own. Most of what you need to prepare
 belongs to the automation it will run and to the environment around it. Work through
-this page before [Installation](Installation) and the install itself
-takes minutes.
+this page before [Installation](Installation) before selecting the deployment method.
 
 <a id="a-host"></a>
 
@@ -19,9 +18,9 @@ on the same machine. Size the host for the work, not for Semaphore, and cap
 concurrency with the project setting **Max number of parallel tasks** — or move
 execution onto [runners](Runners) and size those instead.
 
-Plan for persistent storage in two places: the database, and the directory in
-`tmp_path` where repositories are cloned. In Docker that means a volume; a container
-without one loses its data on recreation.
+Plan persistent storage for the database and configuration/encryption material. Retain task state and artifact storage where your automation requires it.
+Repository caches can be recreated, but local Terraform state and task-produced files must not be treated as disposable.
+In Docker, keep database and generated configuration on persistent volumes. See [Architecture](Architecture#file-cache).
 
 <a id="a-database"></a>
 
@@ -31,7 +30,7 @@ Pick one before you install, because moving later means migrating data.
 
 | Engine | Use it when |
 |---|---|
-| **SQLite** | One server, one team. Bundled, nothing to set up, the default. |
+| **SQLite** | One server, one team. Bundled; select it explicitly for container setup. |
 | **PostgreSQL** or **MySQL/MariaDB** | The service matters to more than a few people, you want backups and monitoring from your existing database platform, or you plan to run more than one node. |
 
 [High availability](High-Availability) requires PostgreSQL or MySQL plus Redis, and

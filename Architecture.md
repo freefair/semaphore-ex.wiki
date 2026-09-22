@@ -48,19 +48,22 @@ Inside that process run several things at once:
 
 SQLite, MySQL, or PostgreSQL, chosen with the `dialect` option. It holds projects,
 templates, inventories, schedules, users, roles, task history, and the encrypted
-contents of the Key Store. It is the only thing that must be backed up: everything
-else can be rebuilt.
+contents of locally stored keys. Back up the database together with configuration and encryption keys; encrypted rows are not recoverable from a database backup alone.
+Also preserve externally stored secrets and task-produced files or state that are not held in the database or a remote backend.
+The built-in workflow file-artifact service persists metadata and bounded chunks in SQL; it is covered by the database backup.
 
-SQLite is the default and is suited to a single server. Use PostgreSQL or MySQL when
+SQLite is suitable for a single server; select it explicitly for container setup, whose wrapper otherwise defaults to MySQL. Use PostgreSQL or MySQL when
 several people rely on the service, and always when you run more than one node.
 
 <a id="file-cache"></a>
 
 ### File cache
 
-The directory in `tmp_path` (`/tmp/semaphore` by default) holds cloned repositories
-and the working directory of each run. It is a cache, not storage: deleting it costs
-one extra clone per project. **Clear cache** in the project settings does exactly that.
+Execution directories hold cloned repositories and task working files. `tmp_path` (`SEMAPHORE_TMP_PATH`, default `/tmp/semaphore`) controls the project working directories used for managed checkouts. A local-path repository is used at its configured location.
+Secret files and SSH-agent sockets have separate `dirs.secrets` and `dirs.ssh_agent_sockets` settings; see the [configuration reference](Configuration-Reference).
+Do not assume everything beneath a working directory is disposable: local Terraform state and task-produced files can be the only copies.
+Use an explicit remote state backend and configured artifact storage when that data must survive cache cleanup or runner replacement.
+Only clear execution caches after active tasks have finished and required data is preserved.
 
 Whichever machine executes a task keeps this cache — the server when tasks run
 locally, each runner when they do not.
@@ -79,11 +82,11 @@ inbound port: it polls the server over HTTPS with a bearer token, receives a job
 clones the repository, runs the tool, and streams the output back. Runners let you
 
 - place execution inside a network the server cannot reach,
-- keep credentials for production on a machine that does not serve a web interface,
+- execute automation inside a separate trust boundary; the server still prepares and dispatches credentials needed by that task,
 - spread load across several machines, and
 - route a task to a specific runner with [tags](Runners#runner-tags-pro).
 
-Each runner picks how it launches a job with its `executor.type`:
+Each runner picks how it launches a job with its `runner.executor.type`:
 
 | Executor | The job runs |
 |---|---|
@@ -117,7 +120,8 @@ Two axes scale independently.
 tasks are distributed across the runners that are connected.
 
 **More availability** means more servers. Several nodes run against one PostgreSQL
-or MySQL database with Redis for distributed locks, shared queue state, and pub/sub,
+or MySQL database. SQL stores durable admission, ownership, leases and workflow progress; Redis supports cross-node coordination and pub/sub.
+Runtime process handles and the selected task-state store remain local to each process. The nodes sit
 behind a load balancer that supports WebSocket. This is
 [high availability](High-Availability).  SQLite cannot be used
 for it.

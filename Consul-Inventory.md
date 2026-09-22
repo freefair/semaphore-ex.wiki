@@ -137,15 +137,18 @@ Push this repository to your git provider.
 
 ### Add a Variable Group
 
-The inventory script reads the Consul address and token from environment variables. Create a Variable Group in Semaphore to pass these values.
+The inventory script reads the Consul address and token from environment values. Create
+a Variable Group in Semaphore and keep the ACL token in an environment **Secret**, not
+in the plain environment-variable JSON.
 
 1. Go to your project and click **Variable Group**
 2. Click **New Variable Group**
 3. Name it (e.g. `consul-inventory`)
-4. Under **Environment Variables**, add:
-   - `CONSUL_HTTP_ADDR` = `https://consul.example.com`
-   - `CONSUL_HTTP_TOKEN` = `your-consul-acl-token` *(only required if [ACLs](https://developer.hashicorp.com/consul/docs/security/acl) are enabled on your Consul cluster)*
-5. Click **Create**
+4. Under **Environment Variables**, add `CONSUL_HTTP_ADDR` = `https://consul.example.com`.
+5. Under **Secrets**, add `CONSUL_HTTP_TOKEN` with the Consul ACL token *(only
+   required if [ACLs](https://developer.hashicorp.com/consul/docs/security/acl) are
+   enabled on your Consul cluster)*.
+6. Click **Create**
 
 > **Tip**
 >

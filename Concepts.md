@@ -30,9 +30,11 @@ flowchart TD
 
 A [project](Projects) is the unit of isolation. Repositories, keys,
 inventories, variable groups, templates, and task history belong to exactly one
-project, and so does team membership. Two projects share nothing except the server
-and its users, which is what makes a project the right boundary between teams,
-environments, or customers.
+project, and so does team membership. Projects isolate their resources by default. Explicit grants can share
+[global credentials](Global-Credential-Grants) and
+[versioned workflow template references](Task-Templates#cross-project-template-sharing);
+global runners can serve more than one project. These controlled exceptions do
+not give project members unrestricted access to another project.
 
 <a id="resources-describe-the-inputs"></a>
 

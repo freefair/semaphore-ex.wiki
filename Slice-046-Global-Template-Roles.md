@@ -1,5 +1,7 @@
 <a id="slice-046--global-and-template-roles"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A global administrator can delegate bounded system permissions and a project administrator can restrict template actions independently of broad project access.
 
 | Field | Value |

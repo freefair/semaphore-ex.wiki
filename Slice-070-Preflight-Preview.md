@@ -1,5 +1,7 @@
 <a id="slice-070--execution-preflight-preview"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 Before starting a task or workflow, an authorized user sees the runner choice, resolved references, command shape, and policy findings that the real enqueue path would use, without revealing secret values.
 
 | Field | Value |

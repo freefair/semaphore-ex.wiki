@@ -4,7 +4,14 @@ Enhanced Edition can resolve one field from a Vault or OpenBao KV v2 secret when
 An administrator can also opt into outbound synchronization for explicitly selected Semaphore keys.
 Semaphore does not browse remote values, and its persisted references, fingerprints, operation history, API responses, audit events, and logs remain value-free.
 
-[[toc]]
+- [Execution Boundary](#execution-boundary)
+- [Provider Configuration](#provider-configuration)
+- [Authentication](#authentication)
+- [Value-Free References](#value-free-references)
+- [Managed Outbound Synchronization](#managed-outbound-synchronization)
+- [Connection Health and Errors](#connection-health-and-errors)
+- [Capability Lifecycle](#capability-lifecycle)
+- [Verification](#verification)
 
 ## Execution Boundary
 
@@ -64,8 +71,11 @@ The `auth_method` parameter accepts:
 | `approle` | `role_id`, optional `auth_mount` (default `approle`) | AppRole secret ID |
 | `kubernetes` | `role`, optional `auth_mount` (default `kubernetes`) | Service-account JWT |
 
-Database-backed bootstrap credentials use Semaphore's access-key encryption path.
-The existing environment-variable and file credential sources remain available when operators do not want the bootstrap credential in Semaphore's database.
+Provider setup supports three bootstrap credential sources. The default database source
+uses the write-only `secret` field and Semaphore's access-key encryption path. The
+environment source stores only an environment-variable name. The file source stores
+only an absolute path inside the configured secrets directory; the file's final newline
+is ignored when it is read. Storage reads never return the resolved credential.
 
 AppRole and Kubernetes exchanges produce short-lived provider tokens.
 Semaphore may retain those tokens until renewal or expiry and renew renewable tokens through `auth/token/renew-self`.

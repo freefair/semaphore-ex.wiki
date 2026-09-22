@@ -116,7 +116,7 @@ Additional arguments (2.17 and 2.18 only):
 If you use the Semaphore UI Docker container, you can set the
 `SEMAPHORE_MIGRATE_FROM_BOLTDB` environment variable to automatically import the
 existing BoltDB database. The import runs only once, on the initial start of the
-container. Example:
+container. The following historical example requires a verified upstream 2.18 image tag; replace the placeholder before use. The current Semaphore EX image cannot perform this BoltDB import:
 
 ```bash
 docker run --name semaphore \
@@ -128,7 +128,7 @@ docker run --name semaphore \
   -e SEMAPHORE_MIGRATE_FROM_BOLTDB=/var/lib/semaphore/database.boltdb \
   -e SEMAPHORE_ADMIN_EMAIL=admin@localhost \
   -v semaphore_data:/var/lib/semaphore \
-  -d ghcr.io/freefair/semaphore-ex:latest
+  -d 'semaphoreui/semaphore:<verified-2.18-image-tag>'
 ```
 
 <a id="troubleshooting"></a>

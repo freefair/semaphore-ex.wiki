@@ -6,7 +6,7 @@ A task is a single execution of a [task template](Task-Templates): one run of an
 
 ## Starting a task
 
-You need the **Task Runner** role or higher in the project (see [Teams](Teams)). Start a task in one of two places:
+You need permission to run the selected template. The built-in **Task Runner**, **Manager**, and **Owner** roles provide normal task-run access; custom roles and template rules can refine it (see [Teams](Teams) and [Roles and permissions](Roles-and-Permissions)). Start a task in one of two places:
 
 - In **Task Templates**, click the **play** button in the row of the template.
 - On the template page, click the button in the top right corner. Its label depends on the template type: **Run**, **Build**, or **Deploy**.
@@ -26,7 +26,7 @@ Both open the **New Task** dialog. Its content depends on the application and on
 
 ![New Task dialog for a Terraform template](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/task-new-terraform.webp)
 
-Click **Run** (or **Build** / **Deploy**) to put the task into the queue.
+Click **Run** (or **Build** / **Deploy**) to open the [execution review](Execution-Review), then choose **Confirm run** to enqueue the reviewed task. The review appears when execution preflight is enabled and may block execution or require a fresh confirmation if dependencies changed.
 
 <a id="queue-and-parallel-execution"></a>
 
@@ -64,7 +64,7 @@ Clicking a task anywhere in the UI opens the task window. The header shows the t
 
 ### Ansible task summary
 
-The enhanced edition shows a persisted result summary for Ansible tasks. It includes healthy and failed host totals, per-host recap counters, aggregated stage results, and redacted failure details. Large inventories are displayed in bounded pages.
+Semaphore EX shows a persisted result summary for Ansible tasks. It includes healthy and failed host totals, per-host recap counters, aggregated stage results, and redacted failure details. Large inventories are displayed in bounded pages.
 
 The summary can be in one of these states:
 
@@ -84,7 +84,7 @@ Refreshing the task page loads the same persisted summary rather than reparsing 
 |---|---|
 | `waiting` | The task is in the queue: another task of the same template is running, the project limit is reached, or no runner is available yet. |
 | `starting` | A runner picked the task and is preparing the repository and the environment. |
-| `waiting_confirmation` | The tool asked a question and waits for a user, for example `terraform apply` without **Auto Approve** or a script that reads input. Use **Confirm** or **Reject** in the task window. |
+| `waiting_confirmation` | The tool asked a question and waits for a user, for example the Terraform plan/apply confirmation when **Auto Approve** is disabled. Use **Confirm** or **Reject** in the task window. |
 | `confirmed` | A user confirmed the question; the task continues. |
 | `rejected` | A user rejected the question; the task ends. |
 | `running` | The playbook or script is executing. |

@@ -13,7 +13,7 @@ Security is a top priority in Semaphore UI. Whether you're automating critical i
 Semaphore supports secure authentication and flexible authorization mechanisms:
 
 - **Login methods:**
-  - **Username/password**<br />Default method using credentials stored in the Semaphore database. Passwords are never stored in plain text; they are hashed with Argon2id (see [Password hashing](#password-hashing)).
+  - **Username/password**<br />Default method using credentials stored in the Semaphore database. Passwords are never stored in plain text; they are hashed with bcrypt at cost 11 (see [Password hashing](#password-hashing)).
 
   - **LDAP**<br />Allows integration with enterprise directory services. Supports user/group filtering and secure connections via LDAPS.
 
@@ -33,31 +33,10 @@ Semaphore supports secure authentication and flexible authorization mechanisms:
 
 ### Password hashing
 
-> **Since v2.20**
->
-> Argon2id password hashing is available since **Semaphore 2.20**. Earlier versions use bcrypt.
-
-Local user passwords are hashed with **Argon2id**, the algorithm recommended by [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) for password storage. Semaphore uses the OWASP minimum-strength parameters:
-
-| Parameter | Value |
-|-----------|-------|
-| Memory | 19 MiB (`m=19456`) |
-| Iterations | 2 (`t=2`) |
-| Parallelism | 1 (`p=1`) |
-| Salt | 16 random bytes per password |
-| Hash length | 32 bytes |
-
-Hashes are stored in the standard [PHC string format](https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md), for example `$argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>`, so the parameters used for each hash are recorded alongside it.
-
-This applies to every way a password can be set: the web UI, the API, and the CLI commands `semaphore user add`, `semaphore user change-by-login`, and `semaphore setup`.
-
-**Upgrading from versions before 2.20.** Releases before 2.20 hashed passwords with bcrypt. No migration step is required:
-
-- Existing bcrypt hashes are still accepted at login, so all users keep working after the upgrade.
-- On the first successful login, the password is transparently re-hashed with Argon2id and the bcrypt hash is replaced.
-- If Semaphore's Argon2id parameters are strengthened in a future release, hashes created with the older parameters are upgraded the same way on the next login.
-
-Because the re-hash happens only at login, users who never log in again keep their bcrypt hash. To force an upgrade for such accounts, reset their password with `semaphore user change-by-login --password ...` or via the admin UI.
+Local user passwords are hashed with **bcrypt** at cost 11. This applies to the web
+UI, API, and the `semaphore user add`, `semaphore user change-by-login`, and
+`semaphore setup` commands. Semaphore stores only the bcrypt hash, never the
+plaintext password.
 
 > **Note**
 >
@@ -71,10 +50,10 @@ Managing secrets securely is a core feature:
 
 - **Encrypted key store**<br />Credentials and secret variables are encrypted at rest using AES encryption.
 
-- **Environment isolation**<br />Secrets are only passed to jobs at runtime and are not exposed to the container environment directly.
+- **Environment isolation**<br />Secrets are resolved only while preparing a task. Environment secrets are then injected as task environment variables for the task to use, so playbooks and scripts must not print them.
 
 - **SSH keys and tokens**<br />Users are responsible for uploading valid SSH keys and tokens. These are encrypted and only used when running tasks.
-- **HashiCorp Vault integration**<br />Secrets can be stored in an external Vault instance. Choose storage per-secret when creating or editing a secret.
+- **HashiCorp Vault and OpenBao integration**<br />A key can hold a value-free reference to one external KV v2 field. Semaphore resolves that field only while preparing a task and can optionally synchronize selected local keys outbound.
 
 <a id="data-encryption"></a>
 

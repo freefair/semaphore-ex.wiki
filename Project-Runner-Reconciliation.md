@@ -34,6 +34,9 @@ Runners predating this protocol may finish a first-generation assignment with an
 
 ## Recovery Policy
 
+The table describes the ordinary runner-liveness decision. HA recovery additionally verifies SQL ownership and complete runner evidence, and Docker cancellation remains quarantined when a stopped execution cannot be proved.
+See [HA task recovery](High-Availability#task-ownership-recovery), [Docker lifecycle](Docker-Executor#lifecycle-and-cancellation) and [Kubernetes lifecycle](Kubernetes-Executor#lifecycle-and-logs) before interpreting a timeout as a terminal outcome.
+
 The policy distinguishes work that has not begun from work whose effects may already exist.
 Timeout comparisons use controlled timestamps and trigger only after the configured boundary, not exactly at it.
 
@@ -118,16 +121,15 @@ Run the focused backend and database contracts with:
 ```bash
 go test ./db/sql ./services/tasks ./services/runners ./api/runners ./api/projects -count=1
 go test -race ./services/tasks ./services/runners ./api/runners ./db/sql -count=1
-go run /tmp/semaphore-runner-reconciliation-contract.go
 ```
 
 Run the focused UI checks with the repository's supported Node.js version:
 
 ```bash
 cd web
-npm run test:unit -- tests/unit/runner-reconciliation.spec.js tests/unit/runner-health-history.spec.js
+yarn test:unit tests/unit/runner-reconciliation.spec.js tests/unit/runner-health-history.spec.js
 node_modules/.bin/eslint src/components/TaskDetails.vue tests/unit/runner-reconciliation.spec.js
-npm run build
+yarn build
 ```
 
 Browser acceptance opens a recovered task on desktop and mobile widths and verifies the recovery alert, every attempt outcome, the terminal task state, and the absence of layout overflow.

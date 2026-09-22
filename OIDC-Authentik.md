@@ -7,7 +7,7 @@
       "display_name": "Sign in with Authentik",
       "provider_url": "https://authentik.example.com/application/o/<slug>/",
       "client_id": "<client-id>",
-      "client_secret": "<client-secret>",
+      "client_secret_file": "/run/secrets/semaphore-oidc-authentik-client-secret",
       "redirect_url": "https://semaphore.example.com/api/auth/oidc/authentik/redirect/",
       "scopes": ["openid", "profile", "email"],
       "username_claim": "preferred_username",

@@ -7,7 +7,7 @@
       "icon": "key",
       "display_name": "Sign in with PingFederate",
       "client_id": "YOUR_CLIENT_ID",
-      "client_secret": "YOUR_CLIENT_SECRET",
+      "client_secret_file": "/run/secrets/semaphore-oidc-pingfederate-client-secret",
       "redirect_url": "https://YOUR_SEMAPHORE_HOST_AND_PORT/api/auth/oidc/pingfederate/redirect",
       "endpoint": {
         "issuer": "https://auth.pingone.eu/YOUR_ENVIRONMENT_ID/as",
@@ -25,6 +25,6 @@
 Replace the placeholders with values from your PingFederate configuration:
 
 * `YOUR_CLIENT_ID` — the OIDC application client ID.
-* `YOUR_CLIENT_SECRET` — the OIDC application client secret.
+* `/run/secrets/semaphore-oidc-pingfederate-client-secret` — a file containing the OIDC application client secret.
 * `YOUR_SEMAPHORE_HOST_AND_PORT` — the external Semaphore UI host and port.
 * `YOUR_ENVIRONMENT_ID` — the environment identifier from your issuer URL.

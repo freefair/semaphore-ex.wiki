@@ -1,5 +1,7 @@
 <a id="slice-010--a-project-administrator-registers-an-isolated-runner"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A project administrator creates a runner, copies a one-time registration token, registers the runner, and sees it only in that project.
 
 | Field | Value |

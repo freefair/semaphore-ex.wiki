@@ -8,8 +8,8 @@ An application is the tool a task template runs. Semaphore ships with seven buil
 | Terraform Code | `terraform` | `terraform` in the selected subdirectory and workspace | [Terraform/OpenTofu](Terraform-and-OpenTofu) |
 | OpenTofu Code | `tofu` | `tofu`, same options as Terraform | [Terraform/OpenTofu](Terraform-and-OpenTofu) |
 | Terragrunt Code | `terragrunt` | `terragrunt` wrapping Terraform or OpenTofu | [Terragrunt](Terragrunt) |
-| Bash Script | `bash` | a shell script with `/bin/bash` | [Shell](Bash-Scripts) |
-| PowerShell Script | `powershell` | a `.ps1` script with `pwsh` | [PowerShell](PowerShell) |
+| Bash Script | `bash` | a shell script with `bash` from `PATH` (or the configured path) | [Shell](Bash-Scripts) |
+| PowerShell Script | `powershell` | a `.ps1` script with `powershell -File` by default; set the application path to `pwsh` for PowerShell Core | [PowerShell](PowerShell) |
 | Python Script | `python` | a `.py` script with `python3` | [Python](Python) |
 
 The tool itself must be installed on the machine that executes tasks: the Semaphore server or the [runner](Runners). The official Docker image contains Ansible, Terraform, OpenTofu, Bash, and Python.

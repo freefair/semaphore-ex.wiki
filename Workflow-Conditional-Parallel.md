@@ -1,6 +1,6 @@
 <a id="conditional-parallel-workflows"></a>
 
-The Enhanced edition evaluates bounded conditions over immutable node results, schedules independent workflow nodes concurrently, and applies explicit join semantics.
+Semaphore EX evaluates bounded conditions over immutable node results, schedules independent workflow nodes concurrently, and applies explicit join semantics.
 SQL remains authoritative for every node claim and terminal transition.
 
 ## Table of Contents

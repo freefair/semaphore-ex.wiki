@@ -1,6 +1,6 @@
 <a id="activity"></a>
 
-The Activity page provides a comprehensive audit trail of all actions and events that occur within your project. This feature tracks user activities, system events giving you complete visibility into what's happening in your project.
+The Activity page shows recorded project events from the project's event feed. Use it to inspect resource changes and task activity; it is not a complete record of every request or external action.
 
 ![Project activity](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/project-activity.webp)
 
@@ -10,7 +10,7 @@ Each row shows the time, the user who performed the action, and a description, f
 
 ## Overview
 
-The Activity page displays a chronological feed of all project activities, including:
+The Activity page displays a chronological feed of recorded project activities, including:
 
 - User actions (creating, editing, deleting resources)
 - System events and notifications

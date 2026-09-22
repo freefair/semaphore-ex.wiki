@@ -1,6 +1,6 @@
 <a id="workflow-editor-and-definition-validation"></a>
 
-The Enhanced edition provides a project-scoped workflow authoring contract before workflow execution is enabled. Authorized project users can create, connect, move, validate, save, reopen, and edit a graph. SQL remains the durable authority, and the backend validates every definition before persistence.
+Semaphore EX provides a project-scoped workflow authoring and execution contract. Authorized project users can create, connect, move, validate, save, reopen, and edit a graph. SQL remains the durable authority, and the backend validates every definition before persistence.
 
 ## Definition contract
 
@@ -8,7 +8,7 @@ A workflow definition has `definition_version: 1` and a monotonically increasing
 
 - Node and edge `id` values are stable after the first save. The editor uses negative temporary IDs for unsaved elements; the server returns positive persisted IDs.
 - Workflow metadata includes `max_parallel_tasks`, with a default of 4 and an accepted range of 1 through 32.
-- Nodes store their kind, optional display name, project-owned task template reference, join and approval settings, task parameters, note text, and canvas coordinates.
+- Nodes store their kind, optional display name, task template reference (local or an approved cross-project version), join and approval settings, task parameters, note text, and canvas coordinates.
 - Edges store source and destination node IDs, execution condition, an optional typed condition expression, and an optional display label.
 - Note nodes are annotations. They do not participate in the executable graph and cannot have edges.
 
@@ -36,7 +36,7 @@ The backend normalizes safe defaults and then validates:
 - typed condition expressions over the allow-listed immutable result fields;
 - existing edge endpoints, self-edges, cycles, exactly one executable root, and disconnected executable nodes;
 - note-node edge restrictions and approval-node field rules; and
-- task template ownership in the workflow's project.
+- local task template ownership and explicitly granted, versioned cross-project references.
 
 Validation issues are stable API data with `code`, human-readable `message`, and a `path`. Issues tied to a graph element also include `node_id` or `edge_id`. Examples include `WORKFLOW_CYCLE`, `WORKFLOW_DISCONNECTED`, `WORKFLOW_EDGE_SOURCE_MISSING`, and `WORKFLOW_TEMPLATE_NOT_IN_PROJECT`.
 
@@ -44,7 +44,7 @@ Client validation mirrors the structural rules for immediate feedback, but it is
 
 ## HTTP contract
 
-All paths are scoped below `/api/project/{project_id}` and require the existing project-resource management permission.
+All paths are scoped below `/api/project/{project_id}`. Reads require `workflow.view`; create, validate, and ordinary updates require `workflow.edit`; delete and changes to access or approval-role policies require `workflow.administer`. Workflow-specific view and start policies further narrow the matching base permissions.
 
 | Method and path | Purpose | Success |
 |---|---|---|
@@ -65,4 +65,18 @@ The editor keeps the last loaded or saved definition as its baseline. **Discard*
 
 The execution semantics for conditions, joins, branch skips, and parallel scheduling are documented in [Conditional Parallel Workflows](Workflow-Conditional-Parallel).
 Typed downstream values and their value-free provenance contract are documented in [Workflow Artifacts](Workflow-Artifacts).
-Triggers, approvals, and cross-project references remain separate later slices.
+[Triggers](Workflow-Triggers), [approvals](Workflow-Approvals), and
+[granted cross-project references](Task-Templates#cross-project-template-sharing)
+are implemented. Saved definitions also have immutable version history:
+
+| Method and path | Purpose |
+|---|---|
+| `GET /workflows/{workflow_id}/versions` | List saved versions. |
+| `GET /workflows/{workflow_id}/versions/{version_number}` | Read one saved definition. |
+| `GET /workflows/{workflow_id}/versions/diff?from=N&to=N` | Compare two versions. |
+| `POST /workflows/{workflow_id}/versions/{version_number}/restore` | Create a new revision from a saved definition. |
+
+History reads require workflow visibility. Restore requires edit permission and
+also administer permission when the restored access or approval policy changes.
+A version message is optional and limited to 512 bytes. A restore revalidates
+current references and permissions; it does not rewrite existing runs.

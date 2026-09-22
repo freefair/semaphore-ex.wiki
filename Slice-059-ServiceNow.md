@@ -1,5 +1,7 @@
 <a id="slice-059--servicenow-delivery"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A routed failure creates one ServiceNow incident, later updates target that exact record, and delivery history links the source lifecycle to the returned record identity.
 
 | Field | Value |

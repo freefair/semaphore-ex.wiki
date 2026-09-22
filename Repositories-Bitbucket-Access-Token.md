@@ -1,17 +1,28 @@
 <a id="bitbucket-access-token"></a>
 
-You can use a Bitbucket Access Token in Semaphore to access repositories from Bitbucket.
+Use a **Bitbucket Cloud repository access token** to clone one repository over HTTPS.
+This guide concerns repository tokens; Atlassian user API tokens and Bitbucket Data Center credentials have different setup requirements.
 
-First, you need to create an Access Token for your Bitbucket repository with read access permissions.
+## Create the repository token
 
-![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/bitbucket_access_token_1.webp)
+A repository administrator creates the token in Bitbucket Cloud:
 
-After creation, you will see the access token. Copy it to your clipboard as it will be required for creating an **Access Key** in Semaphore.
+1. Open the repository, choose **… → Settings** beside its name, then **Security → Access tokens**.
+2. Choose **Create access token**, enter a purpose-specific name, and select an expiry permitted by the workspace policy.
+3. Grant **Repositories: Read** for Semaphore's repository checkout, then create the token and copy the value shown once.
 
-![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/bitbucket_access_token_2.webp)
+Atlassian documents the current [creation steps](https://support.atlassian.com/bitbucket-cloud/docs/create-a-repository-access-token/) and [repository-token permission scopes](https://support.atlassian.com/bitbucket-cloud/docs/repository-access-token-permissions/).
+The read scope grants access to source code; grant additional permissions only when a separate task needs them.
 
-1. Go to to the **Key Store** section in Semaphore and click the **New Key** button.
-2. Choose `Login with password` as the type of key.
-3. Enter `x-token-auth` as **Login** and paste the previously copied key into the **Password** field. Save the key.<br/><br/>![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/bitbucket_access_token_3.png)
-4. Go to the **Repositories** section and click the **New Repository** button.
-5. Enter HTTPS URL of the repository (`https://bitbucket.org/path/to/repo`), enter correct branch and select previously created **Access Key**.<br/><br/>![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/bitbucket_access_token_4.webp)
+## Configure Semaphore
+
+1. Open the project's **Key Store** and choose **New Key**.
+2. Select **Login with password**.
+3. Set **Login** to `x-token-auth` and **Password** to the repository access token, then save.
+4. Open **Repositories → New Repository**.
+5. Enter `https://bitbucket.org/<workspace>/<repository>.git`, the repository's actual branch, and the key created above.
+6. Save the repository and run a template that uses it to verify checkout.
+
+`x-token-auth` is the username in Atlassian's documented [Git authentication contract for repository tokens](https://support.atlassian.com/bitbucket-cloud/docs/using-access-tokens/).
+Keep the token in the Key Store password field; the repository URL contains no token.
+When replacing an expired or revoked token, update the existing key's password before the next checkout.

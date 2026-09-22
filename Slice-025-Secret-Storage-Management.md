@@ -1,5 +1,7 @@
 <a id="slice-025--managed-secret-storage"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can manage an approved Vault or OpenBao storage and deliberately synchronize selected Semaphore keys with visible, auditable results.
 
 | Field | Value |

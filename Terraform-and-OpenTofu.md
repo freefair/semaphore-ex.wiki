@@ -37,7 +37,11 @@ or configure another supported backend in your Terraform or OpenTofu code.
 
 ## Destroy flag and state migration
 
-The task run dialog includes toggles for `-destroy` and `-migrate-state`. Use them when tearing down infrastructure or migrating Terraform state.
+The task run dialog offers **Plan**, **Destroy**, **Auto Approve**, **Upgrade**,
+and **Reconfigure**. There is no separate **Migrate state** toggle. In this
+published implementation, initialization adds `-migrate-state` unless
+**Reconfigure** is selected; that option uses `-reconfigure` instead. Review the
+backend and existing state before changing these settings.
 
 <a id="notes"></a>
 

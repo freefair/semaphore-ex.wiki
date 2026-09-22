@@ -2,7 +2,7 @@
 
 Configuration example:
 
-```yaml
+```nginx
 server {
   listen 443 ssl;
   server_name  example.com;
@@ -14,11 +14,8 @@ server {
   ssl_certificate /etc/nginx/cert/cert.pem;
   ssl_certificate_key /etc/nginx/cert/privkey.pem;
 
-  # Recommendations from
-  # https://raymii.org/s/tutorials/Strong_SSL_Security_On_nginx.html
-  ssl_protocols TLSv1.1 TLSv1.2;
-  ssl_ciphers 'EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH';
-  ssl_prefer_server_ciphers on;
+  # TLS 1.2 and 1.3 are the supported protocol versions.
+  ssl_protocols TLSv1.2 TLSv1.3;
   ssl_session_cache shared:SSL:10m;
 
   # required to avoid HTTP 411: see Issue #1486
@@ -35,6 +32,10 @@ server {
 
     proxy_buffering off;
     proxy_request_buffering off;
+
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 60s;
+    proxy_read_timeout 60s;
   }
 
   location /api/ws {
@@ -42,7 +43,16 @@ server {
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
-    proxy_set_header Origin "";
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    # Semaphore sends WebSocket pings every 108 seconds and expects a pong
+    # within 120 seconds. Keep the proxy read timeout comfortably above that.
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 1h;
+    proxy_read_timeout 1h;
   }
 }
 ```

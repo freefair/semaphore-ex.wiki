@@ -1,5 +1,7 @@
 <a id="slice-016--runner-registration-enforces-an-explicit-secure-mode"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator selects a registration policy and the server rejects runners whose transport, identity, or executor capabilities do not satisfy it.
 
 | Field | Value |

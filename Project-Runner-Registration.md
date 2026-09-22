@@ -2,7 +2,7 @@
 
 Project runners use a project-bound, one-time registration flow. The enhanced controller creates the runner identity first, returns registration material once, and keeps the runner visible only inside its originating project.
 
-The implementation in `test/edition-contract/enhanced` is the executable clean-room reference for the replaceable enhanced module contract. The Community implementation remains disabled and does not acquire enhanced behavior.
+The shipped build selects the implementation in `test/edition-contract/enhanced`. The `pro` compatibility module is not a separately selectable product edition.
 
 ## Request Flow
 
@@ -29,7 +29,7 @@ sequenceDiagram
 
 | Operation | Authentication and authorization | Result |
 |---|---|---|
-| `POST /api/project/{project_id}/runners` | Authenticated project administrator; active `project_runners` write capability | `201` with the created runner and `registration_token` |
+| `POST /api/project/{project_id}/runners` | Authenticated user with CanManageProjectResources; active `project_runners` write capability | `201` with the created runner and `registration_token` |
 | `GET /api/project/{project_id}/runners` | Authenticated project member with runner read permission; active read capability | `200` with runners from that project only |
 | `GET /api/project/{project_id}/runners/{runner_id}` | Same project and read permission; active read capability | `200`, or non-disclosing `404` for another project |
 | `POST /api/internal/runners` | One-time registration token | `200` with the runner authentication token; replay and expired tokens return `400` |
@@ -75,5 +75,5 @@ Run the focused component contract with:
 ```bash
 cd web
 NODE_OPTIONS=--localstorage-file=/tmp/semaphore-web-test-localstorage \
-  npm run test:unit -- tests/unit/runner-registration.spec.js
+  yarn test:unit tests/unit/runner-registration.spec.js
 ```

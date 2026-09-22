@@ -1,5 +1,7 @@
 <a id="slice-020--persisted-task-summary"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 After a task finishes, an authorized user sees the real affected hosts, failed hosts, and stage results instead of demonstration data.
 
 | Field | Value |

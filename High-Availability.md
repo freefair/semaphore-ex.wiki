@@ -4,7 +4,7 @@
 >
 > High Availability is included in Semaphore EX and must be configured before use.
 
-Semaphore UI supports active-active high availability (HA) deployments where multiple instances run simultaneously behind a load balancer. Every instance is fully capable of handling UI requests, API calls, scheduled jobs, and task execution. If one instance fails, the remaining nodes continue operating without interruption.
+Semaphore UI supports active-active high availability (HA) deployments where multiple instances run simultaneously behind a load balancer. Ready instances serve UI/API traffic and coordinate scheduled work. Surviving nodes recover ownership through fenced SQL leases; remote executions are retained or reconciled using runner evidence. A failed local process does not move its running subprocess to another server, and ambiguous remote execution can remain quarantined.
 
 <a id="architecture"></a>
 
@@ -22,11 +22,9 @@ A typical active-active deployment consists of the following components:
 >
 > SQLite and BoltDB are not supported for HA deployments. Use PostgreSQL or MySQL.
 
-**Redis** — Redis provides the coordination layer that allows multiple nodes to behave as a single system. It serves three functions:
+**SQL coordination** — Schedule occurrences, workflow ownership and remote-task control use durable SQL records and fenced leases. Task history remains in SQL. Each server uses a process-local runtime task-state store; Redis is not the durable task queue.
 
-* **Distributed Locks** ensure that only one instance executes a given job at a time, preventing duplicate task execution.
-* **Shared Task Queue State** maintains the task queue so that jobs are picked up by exactly one worker. All nodes see the same queue and coordinate execution.
-* **Pub/Sub Messaging** allows nodes to broadcast events such as task updates, cluster notifications, cache invalidation, and UI state changes. This keeps all nodes synchronized in real time.
+**Redis** — A configured Redis endpoint supplies expiring membership heartbeats and bounded Pub/Sub notifications for live UI updates. Durable correctness does not rely on receiving every Pub/Sub event. Redis degradation can suspend coordinated-work acceptance while SQL-backed HTTP reads remain ready.
 
 <a id="prerequisites"></a>
 
@@ -36,7 +34,7 @@ Before setting up HA you need:
 
 * High Availability enabled in the server configuration.
 * A shared **PostgreSQL** or **MySQL** database accessible from all nodes.
-* A **Redis** instance (or Redis cluster) accessible from all nodes.
+* A **Redis endpoint** accessible from all nodes. The shipped client is a single-endpoint client; these settings do not configure Redis Cluster or Sentinel discovery.
 * A **load balancer** that supports HTTP and WebSocket traffic.
 * Two or more servers to run Semaphore instances.
 
@@ -390,16 +388,12 @@ See [Reverse Proxy](Reverse-Proxy-Nginx) for more NGINX configuration details.
 
 ## How job execution works
 
-> **Note:** The coordination behavior in this section is the intended completed HA architecture.
-> Cluster membership, schedule coordination, live-event delivery, and remote-runner task recovery are implemented as separate correctness boundaries.
-
-In a multi-node deployment, task execution follows a coordinated flow:
-
-1. **User triggers a task.** A user starts a job through the UI or API. The request can land on any Semaphore node.
-2. **Task metadata is stored.** The receiving node writes task metadata to the database and signals work through Redis.
-3. **A node picks the task.** One of the available nodes retrieves the task from Redis, acquires a distributed lock, and marks it as running in the database.
-4. **The task executes.** The node runs the task locally or delegates it to a [remote runner](Runners). Progress and logs are written back to the database.
-5. **Results are broadcast.** Task updates propagate through Redis Pub/Sub so all nodes and connected UI clients remain synchronized.
+1. **Accept the request.** Any authorized node can validate a task start and persist task metadata in SQL.
+2. **Reserve work.** A node uses its runtime queue and the SQL assignment predicates to select a runner and reserve capacity. Scheduled starts additionally use the unique SQL occurrence contract.
+3. **Establish ownership.** Remote assignments carry an assignment generation and a renewable, fenced SQL task-control lease.
+4. **Execute and report.** The runner performs the task and reports progress for that exact assignment. SQL remains authoritative for accepted status changes and history.
+5. **Publish live updates.** Redis Pub/Sub forwards bounded updates across WebSocket nodes. Clients recover durable state through API refresh when an update is lost.
+6. **Recover safely.** A surviving node can take an expired ownership lease, then checks fresh runner evidence. It does not start a duplicate merely because the former owner disappeared.
 
 <a id="scaling-with-runners"></a>
 
@@ -438,19 +432,19 @@ Active-active HA means multiple application instances run simultaneously, and al
 
 ### Why does Semaphore use Redis in HA mode?
 
-Redis acts as a coordination layer between instances. It provides distributed locks, shared task queue state, and Pub/Sub messaging to ensure nodes do not execute the same job simultaneously.
+Redis provides membership heartbeats and cross-node live notifications. Durable schedule/task/workflow coordination uses SQL identities, uniqueness constraints and fenced leases; runtime task queues are process-local.
 
 <a id="what-database-should-i-use-for-ha-deployments"></a>
 
 ### What database should I use for HA deployments?
 
-Semaphore supports PostgreSQL and MySQL as the shared database. SQLite and BoltDB cannot be used in HA mode because they do not support concurrent access from multiple processes.
+Semaphore supports PostgreSQL and MySQL as the shared database. SQLite is not a supported shared HA database, and BoltDB is no longer supported by this product.
 
 <a id="what-happens-if-one-semaphore-node-fails"></a>
 
 ### What happens if one Semaphore node fails?
 
-The load balancer routes traffic to the remaining nodes. Running jobs continue on other instances, and new jobs are picked up by any available node.
+The load balancer routes traffic to surviving Ready nodes. Remote jobs can continue on their original runner while SQL ownership transfers. A takeover requires fresh execution evidence; ambiguous work stays quarantined. Local subprocesses are not migrated between servers.
 
 <a id="can-i-scale-horizontally"></a>
 

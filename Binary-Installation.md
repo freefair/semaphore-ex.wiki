@@ -1,103 +1,79 @@
 <a id="binary-file"></a>
 
-> **Tip**
->
-> Look into the [manual installation](Manual-Installation) on how to set-up your Python/Ansible/Systemd environment!
+Install **Semaphore EX** from the [fork releases](https://github.com/freefair/semaphore-ex/releases).
+Upstream `semaphoreui/semaphore` downloads are a different product build.
+Release assets use the prefix `semaphore-ex_`; the executable inside is still named `semaphore`.
 
-Download the `*.tar.gz` for your platform from [Releases page](https://github.com/semaphoreui/semaphore/releases). Unpack it and setup Semaphore using the following commands:
+## Download and verify
+
+The commands below use the published release `v2.20.0-ex.2.1` as a pinned example.
+Choose an EX release from the release list and keep the archive, checksum file and signature on that same version.
+Native installations also need Git and the automation tools used by their tasks; see [Manual installation](Manual-Installation).
 
 ### Linux (x64)
 
 ```bash
-wget https://github.com/semaphoreui/semaphore/releases/download/v2.17.15/semaphore_2.17.15_linux_amd64.tar.gz
-
-tar xf semaphore_2.17.15_linux_amd64.tar.gz
-
+version=2.20.0-ex.2.1
+base="https://github.com/freefair/semaphore-ex/releases/download/v${version}"
+curl -fLO "${base}/semaphore-ex_${version}_linux_amd64.tar.gz"
+curl -fLO "${base}/semaphore-ex_${version}_checksums.txt"
+curl -fLO "${base}/semaphore-ex_${version}_checksums.txt.sig"
+curl -fLo semaphore-ex-release.asc https://raw.githubusercontent.com/freefair/semaphore-ex/develop/deployment/packaging/semaphore-ex-release.asc
+gpg --import semaphore-ex-release.asc
+gpg --verify "semaphore-ex_${version}_checksums.txt.sig" "semaphore-ex_${version}_checksums.txt"
+sha256sum --check --ignore-missing "semaphore-ex_${version}_checksums.txt"
+tar -xzf "semaphore-ex_${version}_linux_amd64.tar.gz"
+./semaphore version
 ./semaphore setup
 ```
+
+Confirm the release-signing key through a trusted copy of the product repository before trusting it.
+Proceed only when signature and checksum verification succeed.
 
 ### Linux (ARM64)
 
-```
-wget https://github.com/semaphoreui/semaphore/releases/download/v2.17.15/semaphore_2.17.15_linux_arm64.tar.gz
-
-tar xf semaphore_2.17.15_linux_arm64.tar.gz
-
-./semaphore setup
-```
+Use the same procedure with `linux_arm64.tar.gz` in place of `linux_amd64.tar.gz`.
+The release page also lists other supported architectures.
 
 ### Windows (x64)
 
+Download `semaphore-ex_2.20.0-ex.2.1_windows_amd64.zip` and the matching signed checksum files from the same release.
+Verify the signature with GnuPG and compare the archive's `Get-FileHash -Algorithm SHA256` value with the signed checksum entry before extracting.
+
 ```powershell
-Invoke-WebRequest `
--Uri ("https://github.com/semaphoreui/semaphore/releases/" +
-      "download/v2.17.15/semaphore_2.17.15_windows_amd64.zip") `
-
--OutFile semaphore.zip
-
-Expand-Archive -Path semaphore.zip  -DestinationPath ./
-
-./semaphore setup
+Expand-Archive -Path .\semaphore-ex_2.20.0-ex.2.1_windows_amd64.zip -DestinationPath .\semaphore-ex
+Set-Location .\semaphore-ex
+.\semaphore.exe setup
+.\semaphore.exe server --config .\config.json
 ```
 
-Now you can run Semaphore:
+Ansible execution requires a suitable Linux/macOS execution environment or a remote Linux runner.
+The server's operating system does not install the task applications for you.
+
+## Start the server
+
+Use the configuration path printed by setup:
 
 ```bash
-./semaphore server --config=./config.json
+./semaphore server --config ./config.json
 ```
 
-Semaphore will be available via the following URL [https://localhost:3000](https://localhost:3000).
-
-----
+The default listener uses [HTTP on port 3000](http://localhost:3000).
+Configure [TLS or a reverse proxy](Reverse-Proxy) before exposing it to other machines.
+Sign in and inspect `/api/info`; the full-product compatibility field is `edition: enhanced`.
 
 <a id="run-as-a-service"></a>
 
 ### Run as a service
 
-For more detailed information &mdash; look into the [extended Systemd service documentation](Manual-Installation#extended-systemd-service).
-
-If you installed Semaphore via a package manager, or by downloading a binary file, you should create the Semaphore service manually.
-
-Create the systemd service file:
-
-  Replace <code>/path/to/semaphore</code> and <code>/path/to/config.json</code> to your semaphore and config file path.
-
-```bash
-sudo cat > /etc/systemd/system/semaphore.service <<EOF
-[Unit]
-Description=Semaphore Ansible
-Documentation=https://github.com/semaphoreui/semaphore
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=simple
-ExecReload=/bin/kill -HUP $MAINPID
-ExecStart=/path/to/semaphore server --config=/path/to/config.json
-SyslogIdentifier=semaphore
-Restart=always
-RestartSec=10s
-
-[Install]
-WantedBy=multi-user.target
-EOF
-```
-
-Start the Semaphore service:
+Create a dedicated service user and use the [manual service setup](Manual-Installation#extended-systemd-service).
+The repository supplies [systemd examples](https://github.com/freefair/semaphore-ex/tree/develop/deployment/systemd).
+A package installs `/usr/bin/semaphore`; an extracted binary can be installed at a path you manage.
+Give the service user access to its configuration, data and task directories and to the required automation executables.
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl start semaphore
-```
-
-Check the Semaphore service status:
-
-```bash
-sudo systemctl status semaphore
-```
-
-To make the Semaphore service auto start:
-
-```bash
-sudo systemctl enable semaphore
+sudo systemctl enable --now semaphore.service
+sudo systemctl status semaphore.service
+journalctl -u semaphore.service
 ```

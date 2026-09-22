@@ -1,6 +1,6 @@
 <a id="logs"></a>
 
-Semaphore writes server logs to **stdout** and stores **Task** and **Activity** logs in a **database**.
+Semaphore writes server diagnostics to the process console (stdout/stderr) and stores **Task** and **Activity** logs in a **database**.
 Optional structured file exports create additional persistent log files; include their retention and collection in your operations plan.
 
 ---
@@ -9,7 +9,7 @@ Optional structured file exports create additional persistent log files; include
 
 ## Server log
 
-The normal server log is written to **stdout**; structured file export is configured separately below.
+The normal server diagnostics use the process console; collect both stdout and stderr. structured file export is configured separately below.
 If Semaphore is running as a systemd service, you can view the logs with the following command:
 
 ```bash
@@ -161,7 +161,7 @@ The Tasks logging options allow you to configure how Semaphore records task exec
 
 Each line is independently valid JSON and uses one of three schemas:
 
-```json
+```jsonl
 {"version":1,"schema":"semaphore.application.v1","timestamp":"2026-08-27T12:00:00Z","instance":"node-a","correlation_id":"request-a","project":42,"event_type":"project.created","payload":{"action":"project.created"}}
 {"version":1,"schema":"semaphore.task.v1","timestamp":"2026-08-27T12:00:01Z","instance":"node-a","correlation_id":"task-17","project":42,"event_type":"success","payload":{"task":17,"project":42,"status":"success"}}
 {"version":1,"schema":"semaphore.result.v1","timestamp":"2026-08-27T12:00:02Z","instance":"node-a","correlation_id":"host-web-1","project":42,"event_type":"host_summary","payload":{"version":1,"event":"host_summary","event_id":"host-web-1","host":"web-1","status":"success"}}
@@ -212,11 +212,13 @@ Semaphore can forward activity and task log entries to an external syslog collec
 Configure syslog support in `config.json`:
 
 ```json
-"syslog": {
-  "enabled": true,
-  "network": "udp",
-  "address": "logs.example.com:514",
-  "tag": "semaphore"
+{
+  "syslog": {
+    "enabled": true,
+    "network": "udp",
+    "address": "logs.example.com:514",
+    "tag": "semaphore"
+  }
 }
 ```
 
@@ -239,8 +241,10 @@ SEMAPHORE_SYSLOG_TAG=semaphore
 | `network`              | `SEMAPHORE_SYSLOG_NETWORK`  | Protocol used to reach the collector, such as `udp` or `tcp`. |
 | `address`              | `SEMAPHORE_SYSLOG_ADDRESS`  | Collector address in `host:port` format. |
 | `tag`              | `SEMAPHORE_SYSLOG_TAG`  | Optional identifier prepended to every message. |
+| `format` | `SEMAPHORE_SYSLOG_FORMAT` | Use `rfc5424` for RFC 5424 records; empty uses the default syslog hook. |
 
 Restart the Semaphore service after changing these values so that the new syslog destination is applied.
+Native syslog forwarding is unavailable in Windows builds; use the platform log collector there.
 
 ---
 
@@ -294,7 +298,7 @@ Failed deliveries remain in history instead of disappearing after three attempts
 
 ## Summary
 
-- **Server log:** Written to stdout; viewable via `journalctl` if running under systemd.
+- **Server log:** Written to the process console; viewable via `journalctl` if running under systemd.
 - **Activity and tasks log:** Tracks all user actions. Optionally, Semaphore EX can write these to a file.
 - **Task history:** Stores real-time and historical task execution logs. Retention is configurable per template.
 

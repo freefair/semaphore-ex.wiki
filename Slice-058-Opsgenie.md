@@ -1,5 +1,7 @@
 <a id="slice-058--opsgenie-delivery"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A routed failure creates or deduplicates one Opsgenie alert, and the asynchronous provider result remains visible until success or terminal failure.
 
 | Field | Value |

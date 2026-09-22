@@ -69,7 +69,7 @@ A Repository cannot be deleted if it is used in any Task Templates:
 
 ## Requirements
 
-Upon project initialization Semaphore searches for and installs Ansible roles and collections from requirements.yml in the following locations and order.
+During Ansible task preparation, Semaphore searches for role and collection requirements in the following locations. [Galaxy install options](Ansible#galaxy-requirements) control skipping, checksum reuse, and forced installation.
 
 <a id="roles"></a>
 

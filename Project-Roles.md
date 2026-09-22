@@ -3,7 +3,13 @@
 Enhanced Edition lets a project administrator define a project-scoped role, assign it to a project member, and enforce that role at the backend API boundary.
 The unwired upstream compatibility implementation retains shared interfaces and built-in roles. It is not a supported product edition.
 
-[[toc]]
+- [Permission Contract](#permission-contract)
+- [Built-in Compatibility](#built-in-compatibility)
+- [Persistence and Concurrency](#persistence-and-concurrency)
+- [HTTP Contract](#http-contract)
+- [Enforcement and Audit](#enforcement-and-audit)
+- [User Interface](#user-interface)
+- [Verification](#verification)
 
 ## Permission Contract
 

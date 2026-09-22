@@ -1,5 +1,7 @@
 <a id="slice-048--oidc-group-mapping"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can preview OIDC group-claim mappings and a successful existing OIDC login receives the corresponding managed roles.
 
 | Field | Value |

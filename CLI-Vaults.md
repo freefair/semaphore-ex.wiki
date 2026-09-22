@@ -1,8 +1,8 @@
 <a id="vaults"></a>
 
 The `semaphore vault` command manages the encryption of the secrets Semaphore
-stores in the database — **Access Key secrets** (SSH keys, login/password pairs,
-secret strings) and the **JWT signing key**.
+stores in the database: local project **Access Key secrets**, the **JWT signing key**, and **Terraform state ciphertexts**.
+This command is not a complete inventory of every encrypted field added by other features.
 
 ```bash
 semaphore vault --help
@@ -24,9 +24,7 @@ For how encryption keys are configured and rotated, see
 
 ## Re-encrypting secrets (`vault rekey`)
 
-Re-encrypts all locally stored secrets — Access Key secrets and the JWT signing
-key — under the **active** encryption key, stamping that key's id into each
-value. Secrets backed by an external secret storage are skipped (they are not
+Re-encrypts local project Access Key secrets, the JWT signing key, and Terraform state ciphertexts under the applicable active keyring, stamping key IDs into ciphertexts. Secrets backed by an external secret storage are skipped (they are not
 encrypted with the Semaphore keyring).
 
 ```bash
@@ -46,8 +44,7 @@ re-encrypt in the background, then drop the old key.
    The change is applied within `keys_poll_interval` (default `15s`), or
    immediately with `kill -HUP <pid>` — no restart required.
 2. Run `semaphore vault rekey` to re-encrypt existing data to the new key.
-3. Run [`semaphore vault check`](#checking-key-usage-vault-check); once the old
-   key shows `0 rows` it is safe to remove from the keyset.
+3. Run [`semaphore vault check`](#checking-key-usage-vault-check); review the counted rows and the separately reported JWT signing-key ID. Retain old keys while any other encrypted feature record or backup still needs them.
 
 <a id="options"></a>
 
@@ -76,6 +73,7 @@ semaphore vault rekey --rollback /var/backups/vault.jsonl
 
 The backup is a JSON-lines file, one entry per Access Key (`project_id`,
 `key_id`, `secret`). A rollback writes those ciphertexts back verbatim.
+The file does not back up or restore the JWT signing key or Terraform states. Take a database-native backup and retain the relevant encryption keys before a complete rotation.
 
 <a id="legacy-single-key-migration"></a>
 
@@ -86,7 +84,7 @@ If your data was encrypted by an older Semaphore that used the single
 explicitly so it can be decrypted before being re-encrypted to the active key:
 
 ```bash
-semaphore vault rekey --old-key <base64-old-key>
+semaphore vault rekey --old-key '<base64-old-key>'
 ```
 
 This is unnecessary once the old key is part of the keyset — Semaphore looks each
@@ -96,10 +94,10 @@ value up by its stamped id and decrypts with the matching key automatically.
 
 ## Checking key usage (`vault check`)
 
-Read-only. Reports, per key id, how many locally stored Access Key secrets (and
-the JWT signing key) that key encrypts, plus the JWT signing key's status. Run it
-after `vault rekey` to confirm a retired key is safe to remove: a key with zero
-references can be deleted from the keyset.
+Reports counts for local project Access Key secrets and Terraform state ciphertexts by key ID, plus the JWT signing key's ID separately.
+The command does not re-encrypt data, but normal CLI store initialization can apply pending schema migrations.
+Run it after `vault rekey` to inspect this bounded coverage.
+A `0 rows`/`SAFE TO REMOVE` label covers only the counted rows; verify the separately reported JWT key, other encrypted feature records and retained backups before removing key material.
 
 ```bash
 semaphore vault check
@@ -108,6 +106,7 @@ semaphore vault check
 Example output:
 
 ```text
+Terraform states: 0 total
 Access keys: 12 total
   IFTi6Ipik8Q: 12 rows — active
   rcGGC2AQfKo: 0 rows — retired, SAFE TO REMOVE
@@ -120,13 +119,13 @@ Each key id is reported with one of the following statuses:
 |--------|---------|
 | `active` | The key currently encrypts new writes. |
 | `retired, rekey pending` | The key still encrypts some rows; run `vault rekey` to move them onto the active key. |
-| `retired, SAFE TO REMOVE` | No rows reference the key (`0 rows`) — it can be removed from the keyset. |
+| `retired, SAFE TO REMOVE` | No counted rows reference the key. Check the separately reported JWT key, other encrypted records and backups before removal. |
 | `legacy (no id)` | Rows encrypted before key ids existed; rekey to stamp an id. |
 | `MISSING KEY (cannot decrypt)` | A referenced key id is absent from the keyset. |
 
 The last line reports which key encrypts the JWT signing key, or
 `JWT signing key: not set` if none has been generated yet.
 
-If any secret references a key id that is missing from the keyset, the command
+If a counted Access Key or Terraform state references a key ID missing from the keyset, the command
 flags those rows and **exits with a non-zero status** — add the missing key back
 to the keyset before that data can be decrypted.

@@ -10,7 +10,7 @@ Semaphore provides built-in support for Terraform workspaces, allowing you to ma
 
 - **Workspace Management**: Create, switch, and delete workspaces directly from the Semaphore UI.
 - **State Isolation**: Each workspace maintains its own state file, preventing conflicts between environments.
-- **Environment Variables**: Configure workspace-specific environment variables.
+- **Variable Groups**: Configure task variables on the template; workspaces do not have separate variable groups.
 - **Workspace Selection**: Choose the target workspace when running Terraform commands.
 
 <a id="using-workspaces-in-semaphore"></a>

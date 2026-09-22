@@ -1,5 +1,7 @@
 <a id="options-for-faster-upstream-updates"></a>
 
+> **Historical assessment:** This page preserves the evidence and alternatives considered at the stated source baseline. Use [Product capabilities](Product-Capabilities) and [Upstream maintenance](Upstream-Maintenance) for the current feature set and supported maintenance procedure.
+
 The regular-merge option is adopted by the [maintenance procedure](Upstream-Maintenance).
 The ownership ledger, contract checks, assessment tooling, and measured documentation
 build policy are described in [maintenance tooling](Upstream-Maintenance-Tooling).

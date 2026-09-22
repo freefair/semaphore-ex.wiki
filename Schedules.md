@@ -2,7 +2,7 @@
 
 The schedule function in Semaphore allows to automate the execution of templates (e.g. playbook runs) at predefined intervals. This feature allows to implement routine automation tasks, such as regular backups, compliance checks, system updates, and more.
 
-Make sure to restart the Semaphore service after making changes for them to take effect.
+Schedule changes made in the web interface or API refresh the scheduler immediately. Restart the service when changing the global server configuration.
 
 [//]: # (## Setup and configuration)
 
@@ -40,8 +40,6 @@ On the autumn transition day, it runs once at 02:30 CEST and once at 02:30 CET.
 ### Global fallback
 
 You can change the global fallback timezone by updating the configuration file or setting an environment variable:
-
-You can change the timezone by updating the configuration file or setting an environment variable:
 
 1. **Using the configuration file**:
     Add or update the `timezone` field in your Semaphore configuration file:
@@ -82,10 +80,18 @@ When creating a new schedule, you'll need to configure the following options:
 |-------|-------------|
 | Name | A descriptive name for the scheduled task |
 | Template | The specific Task Template to execute |
-| Timing | Either in cron format for more fexibility or using the built-in options for common intervals |
+| Timing | Recurring cron timing, built-in intervals, or a one-time run at a selected date and time |
 | Schedule Timezone | Optional IANA timezone; leave empty to use the global fallback |
 
 ![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/schedule02.png) ![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/schedule03.png)
+
+## One-time schedules
+
+Choose the one-time timing option and enter a future date and time. The API uses
+`type: "run_at"` and a `run_at` timestamp rather than `cron_format`. Choose
+**Delete after run** to remove the schedule afterward; otherwise it is disabled
+once its scheduled time is past. A past one-time occurrence is not replayed when
+the service restarts.
 
 <a id="cron-format-syntax"></a>
 

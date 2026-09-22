@@ -1,6 +1,6 @@
 <a id="workflow-parameters-and-node-overrides"></a>
 
-The Enhanced edition lets workflow authors declare typed run parameters and narrowly authorize task-level overrides.
+Semaphore EX lets workflow authors declare typed run parameters and narrowly authorize task-level overrides.
 Each run stores an immutable effective-input snapshot, while credential values remain outside workflow definitions, run rows, API responses, and browser state.
 
 ## Table of Contents
@@ -63,7 +63,7 @@ Unknown fields in workflow definition and run-start payloads are rejected by the
 ## Run Start API
 
 `POST /api/project/{project_id}/workflows/{workflow_id}/run` accepts user parameter values and node overrides in one bounded request.
-The existing project-scoped workflow-run permission remains authoritative.
+Workflow visibility and `workflow.start`, including the workflow-specific start-role policy, remain authoritative.
 
 ```json
 {
@@ -156,9 +156,7 @@ An enqueue retry first looks up the task already attached to the run node and do
 ## UI and Compatibility Boundary
 
 The existing workflow editor embeds compact parameter and node-policy components in its current metadata and selected-node panels.
-The existing run buttons open a typed input dialog only when the workflow declares parameters or configurable overrides; workflows without inputs retain one-click start.
+Run buttons collect declared parameter values and configurable node overrides, then show the [execution review](Execution-Review) before confirmation. Workflows without custom inputs still use that review when execution preflight is enabled.
 The existing run view adds one compact expansion panel for effective values, sources, node overrides, and redacted credential references.
 
-These are narrow Enhanced hooks.
-Project navigation, graph rendering, Community authentication, task details, and other upstream host structures remain unchanged.
-The public core-to-enhanced interface change is versioned as contract `1.14.0`.
+These controls use the existing workflow editor, start dialog, and run view. The backend remains authoritative for parameter validation and allowed overrides.

@@ -32,7 +32,7 @@ Ordinary configuration, permissions and capability lifecycle controls govern opt
 
 ## Upstream Maintenance
 
-Use the [upstream maintenance runbook](Upstream-Maintenance) when rebasing this full-product fork onto `semaphoreui/semaphore`.
+Use the [upstream maintenance runbook](Upstream-Maintenance) when merging upstream changes into this full-product fork from `semaphoreui/semaphore`.
 The runbook maps every slice family to its implementation anchors, records conflict-sensitive invariants, and defines the required verification and guarded push sequence.
 
 ## UI Compatibility Checkpoint
@@ -121,7 +121,7 @@ After Slice 031, the accumulated UI diff was audited against the repository-cont
 ## Selection Interpretation
 
 The checked E03 parent includes both LDAP and OIDC group mapping because its selected label explicitly names both mechanisms.
-Slice 048 uses the existing OIDC login baseline but does not enable the separately unchecked P07 OIDC edition gate.
+The original selection distinguished OIDC login from group mapping. Those historical selection IDs do not impose an OIDC edition gate in the current product.
 The unchecked P06b SOPS entry is not planned.
 Foundation items lost their checkboxes in the edited selection but remain mandatory because D02 explicitly depends on them.
 

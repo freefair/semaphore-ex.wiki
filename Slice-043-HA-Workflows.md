@@ -1,5 +1,7 @@
 <a id="slice-043--ha-workflow-progression"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow continues to progress exactly once when callbacks and reconciliation occur on different server nodes.
 
 | Field | Value |

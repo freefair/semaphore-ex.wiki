@@ -1,6 +1,6 @@
 <a id="powershell"></a>
 
-Semaphore can run PowerShell scripts on Windows hosts (or from a Windows runner). To do this, create a **PowerShell** task template.
+Semaphore runs PowerShell scripts in the server or runner execution environment where a compatible PowerShell executable is installed. To do this, create a **PowerShell** task template.
 
 <a id="creating-a-powershell-template"></a>
 
@@ -34,9 +34,11 @@ Write-Host "Deploying to $env:TARGET_HOST"
 
 ## Running on Windows hosts
 
-PowerShell templates require either:
-- A **Windows runner** — a Semaphore runner deployed on a Windows host. See [Runners](Runners).
-- The Semaphore server itself running on Windows.
+The default executable is `powershell`, invoked with `-File`. For PowerShell Core,
+set the application's **Path** to `pwsh` (or its installed absolute path) in
+[Applications](Applications). The script runs locally in that execution
+environment; selecting PowerShell does not itself connect to a remote Windows
+host. The runner does not impose a Windows-only check for this application.
 
 <a id="notes"></a>
 

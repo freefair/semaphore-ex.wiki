@@ -1,6 +1,6 @@
 <a id="projects"></a>
 
-A project is the main unit of separation in Semaphore UI. Every resource you work with belongs to exactly one project: task templates, tasks, inventories, variable groups, keys, repositories, integrations, schedules, runners, and team members.
+A project is the main unit of separation in Semaphore UI. Most execution resources are project-scoped: task templates, tasks, inventories, variable groups, repositories, integrations, schedules, and memberships. Global credentials and runners can be shared through explicit controls; workflows can reference approved template versions from another project.
 
 Projects are independent from one another, so you can use them to organize unrelated systems within a single Semaphore installation: different teams, infrastructures, environments, or applications.
 
@@ -14,7 +14,7 @@ After you open a project, the left sidebar shows the project switcher at the top
 
 | Section | What it contains |
 |---|---|
-| **Dashboard** | Tabs [History](Project-History), [Stats](Project-Stats), [Activity](Project-Activity) and, for project owners, [Settings](Project-Settings) |
+| **Dashboard** | Tabs [History](Project-History), [Stats](Project-Stats), [Activity](Project-Activity) and, for users with project update permission, [Settings](Project-Settings) |
 | **Task Templates** | Definitions of what to run and how: [Task Templates](Task-Templates) |
 | **Workflows** | Graphs of templates with approvals and branching: [Workflows](Workflows) |
 | **Schedule** | Cron-like schedules for templates: [Schedules](Schedules) |

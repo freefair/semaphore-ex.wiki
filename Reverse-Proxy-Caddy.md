@@ -1,6 +1,8 @@
 <a id="caddy-config"></a>
 
-Caddy supports websockets and will by default only enable secure TLS ciphers (TLS1.2 + TLS1.3), so minimal config is needed.
+Caddy's `reverse_proxy` supports WebSocket upgrades. For a public hostname,
+Caddy automatically obtains and renews HTTPS certificates, so minimal
+configuration is needed.
 
 Example `/etc/caddy/Caddyfile` config:
 

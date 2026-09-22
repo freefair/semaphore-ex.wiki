@@ -7,6 +7,7 @@
 Read the [Markdown endpoint reference](API-Endpoints) for methods, paths, parameters and response schemas.
 The source contracts live in the product repository as [api-docs.yml](https://github.com/freefair/semaphore-ex/blob/develop/api-docs.yml) and [api-docs-ex.yml](https://github.com/freefair/semaphore-ex/blob/develop/api-docs-ex.yml).
 The Markdown manual is usable without Swagger UI or a documentation server.
+The [feature-route supplement](API-Feature-Routes) maps additional registered route groups to their lifecycle guides and source registrations.
 
 <a id="getting-started-with-the-api"></a>
 
@@ -55,12 +56,14 @@ curl -v -c /tmp/semaphore-cookie -XPOST \
 http://localhost:3000/api/auth/login
 ```
 
-Generate a new token, and get the new token:
+Generate a new token. The optional body supplies a display name and an absolute UTC
+expiry; omit either field when it is not needed:
 
 ```bash
 curl -v -b /tmp/semaphore-cookie -XPOST \
 -H 'Content-Type: application/json' \
 -H 'Accept: application/json' \
+ -d '{"name":"automation","expires_at":"2027-01-01T00:00:00Z"}' \
 http://localhost:3000/api/user/tokens
 ```
 
@@ -68,12 +71,18 @@ The command should return something similar to:
 
 ```json
 {
-    "id": "YOUR_ACCESS_TOKEN",
+    "id": "YOUR_ACCESS_TOKEN_SHOWN_ONCE",
+    "token_ref": "semaphore-token-sha256-...",
+    "name": "automation",
     "created": "2025-05-21T02:35:12Z",
     "expired": false,
+    "expires_at": "2027-01-01T00:00:00Z",
     "user_id": 3
 }
 ```
+
+The full `id` is the bearer credential and appears only in this create response.
+Token list responses contain an abbreviated `id` and the non-secret `token_ref`.
 ---
 
 <a id="using-token-to-make-api-requests"></a>
@@ -103,14 +112,15 @@ http://localhost:3000/api/project/1/tasks
 
 ## Expiring an API token
 
-If you no longer need the token, you should expire it to keep your account secure.
+If you no longer need the token, revoke it to keep your account secure.
 
-To manually revoke (expire) an API token, send a DELETE request to the token endpoint:
+To revoke an API token, send a DELETE request to the token endpoint using the
+non-secret `token_ref` returned when it was created or listed:
 
 ```bash
 curl -v -XDELETE \
 -H 'Content-Type: application/json' \
 -H 'Accept: application/json' \
 -H 'Authorization: Bearer YOUR_ACCESS_TOKEN' \
-http://localhost:3000/api/user/tokens/YOUR_ACCESS_TOKEN
+http://localhost:3000/api/user/tokens/semaphore-token-sha256-YOUR_TOKEN_REFERENCE
 ```

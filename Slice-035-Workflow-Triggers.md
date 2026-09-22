@@ -1,5 +1,7 @@
 <a id="slice-035--workflow-triggers"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow can start from a schedule, authenticated API request, or project webhook with the same validation, authorization, and immutable input rules as a manual start.
 
 The implemented contract is documented in [Workflow Triggers](Workflow-Triggers).

@@ -1,12 +1,14 @@
 <a id="snap-deprecated"></a>
 
+> **Upstream-only legacy instructions:** Semaphore EX does not publish a Snap package. `snap install semaphore` installs the upstream product, not this fork. Use [EX packages](Package-Installation), [binaries](Binary-Installation), or [containers](Docker-Installation). The commands below apply only to an existing upstream Snap installation.
+
 To install Semaphore via snap, run following command in terminal:
 
 ```bash
 sudo snap install semaphore
 ```
 
-Semaphore will be available by URL [https://localhost:3000](https://localhost:3000).&#x20;
+Semaphore will be available by URL [http://localhost:3000](http://localhost:3000).&#x20;
 
 But to log in, you should create an admin user. Use the following commands:
 

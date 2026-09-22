@@ -31,7 +31,7 @@ volumes:
 ```
 
 The container installs these packages into the bundled Ansible virtual environment
-every time it starts. The same mount works for the `semaphoreui/runner` image. See
+every time it starts. The same mount works for the `ghcr.io/freefair/semaphore-ex-runner` image. See
 [Additional Python dependencies](Docker-Installation#installing-additional-python-dependencies)
 for details and a custom-image alternative.
 

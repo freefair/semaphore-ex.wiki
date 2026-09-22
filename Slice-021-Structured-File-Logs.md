@@ -1,5 +1,7 @@
 <a id="slice-021--structured-file-logs"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An operator can enable bounded, redacted JSON Lines logs for application events, task events, and results without changing normal task execution.
 
 | Field | Value |

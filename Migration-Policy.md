@@ -1,6 +1,6 @@
 <a id="migration-policy"></a>
 
-Semaphore migrations must preserve Community data across edition changes and must behave consistently on SQLite, MySQL/MariaDB, and PostgreSQL. SQL remains authoritative; an enhanced module may add schema, but Community code must remain usable when those tables exist.
+Semaphore EX migrations preserve existing data and behave consistently on SQLite, MySQL/MariaDB and PostgreSQL. SQL remains authoritative. The selected module can add schema while shared core repositories remain compatible with those tables. There is one supported product build; the Community fixture below is a compatibility test, not an edition-switching workflow.
 
 ## Ownership and Shipped Identity
 
@@ -37,7 +37,7 @@ The migration matrix captures the schema immediately before the first enhanced t
 
 The normalized comparison covers column names, type families, nullability, and primary keys. Repository round trips separately verify generated identifiers and timestamp handling. Migration SQL is also transpiled and inspected for each registry dialect by unit tests.
 
-Community capability tests run the Community provider against the rolled-back `2.20.1` schema. The provider remains unavailable without querying enhanced tables. Conversely, the matrix proves that ordinary Community repositories continue to work when the enhanced tables are present. This is the supported mixed-version window; running an enhanced provider before its required migrations is not supported.
+Community capability tests run the Community provider against the rolled-back `2.20.1` schema. The provider remains unavailable without querying enhanced tables. Conversely, the matrix proves that ordinary Community repositories continue to work when the enhanced tables are present. This verifies a schema-compatibility boundary; it is not permission to switch the installed product to the unwired compatibility module. Running the selected provider before its required migrations is not supported.
 
 ## Change Staging
 

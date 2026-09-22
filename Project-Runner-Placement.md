@@ -136,7 +136,6 @@ Run the focused backend and clean-room contracts with:
 ```bash
 go test ./db ./db/sql ./services/tasks ./services/server ./api/projects ./api/runners -count=1
 go test -race ./db/sql ./services/tasks ./services/server ./api/projects -count=1
-go run /tmp/semaphore-runner-placement-contract.go
 GOWORK="$PWD/test/edition-contract/go.work" \
   go test github.com/semaphoreui/semaphore/pro/api/projects -count=1
 ```
@@ -145,11 +144,11 @@ Run the UI contract and build with the repository's supported Node.js version:
 
 ```bash
 cd web
-npm run test:unit -- tests/unit/runner-placement.spec.js
+yarn test:unit tests/unit/runner-placement.spec.js
 node_modules/.bin/eslint \
   src/components/RunnerForm.vue src/components/TemplateForm.vue \
   src/components/TaskDetails.vue tests/unit/runner-placement.spec.js
-npm run build
+yarn build
 ```
 
 Browser acceptance edits a template to require multiple tags, verifies both match modes, opens a task with a selected project runner, and opens a rejected task with its corrective hint and per-runner criteria at desktop and mobile widths.

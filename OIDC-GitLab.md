@@ -9,7 +9,7 @@
             "icon": "gitlab",
             "provider_url": "https://gitlab.com",
             "client_id": "***",
-            "client_secret": "gloas-***",
+            "client_secret_file": "/run/secrets/semaphore-oidc-gitlab-client-secret",
             "redirect_url": "https://your-domain.com/api/auth/oidc/gitlab/redirect",
             "username_claim": "|",
             "order": 3

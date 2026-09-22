@@ -5,6 +5,8 @@ The YAML blocks preserve the complete authored operation contract, including nes
 References beginning with `#/definitions/` name entries in the data-model reference.
 References beginning with `#/parameters/` or `#/responses/` name reusable entries in the shared contract below.
 These schemas document the checked-in API contract; consult feature guides for lifecycle and authorization requirements.
+The authored specification does not include every registered route. See [additional feature routes](API-Feature-Routes) for implemented API groups outside this schema inventory.
+For API tokens, the implementation additionally accepts `expires_at` on creation; see [API token usage](API-Guide).
 
 ## Shared contract
 
@@ -224,6 +226,7 @@ securityDefinitions:
 
 ## Endpoints
 
+- [`/api/capabilities/runtime-secrets`](#endpoint-runtime-secrets)
 - [`/api/apps`](#endpoint-1)
 - [`/api/audit-webhook`](#endpoint-2)
 - [`/api/audit-webhook/deliveries`](#endpoint-3)
@@ -5901,6 +5904,32 @@ tags:
     - terraform-state
 ```
 
+### X-LOCK
+
+OpenAPI extension for the actual HTTP `LOCK` method:
+
+```yaml
+summary: Acquire Terraform state lock
+responses:
+  "200":
+    description: Lock acquired
+  "409":
+    description: State already locked; lock info is returned
+```
+
+### X-UNLOCK
+
+OpenAPI extension for the actual HTTP `UNLOCK` method:
+
+```yaml
+summary: Release Terraform state lock with the matching lock ID
+responses:
+  "200":
+    description: Lock released
+  "409":
+    description: Lock ID does not own the state lock
+```
+
 <a id="endpoint-141"></a>
 
 ## `/api/user/`
@@ -6299,4 +6328,26 @@ schemes:
     - ws
     - wss
 summary: Websocket handler
+```
+
+<a id="endpoint-runtime-secrets"></a>
+
+## `/api/capabilities/runtime-secrets`
+
+### GET
+
+```yaml
+tags:
+  - global-credential
+summary: Read configured runtime-secrets lifecycle state
+description: Returns configured lifecycle metadata only; secret values and effective expiry state are excluded.
+responses:
+  "200":
+    description: Configured runtime-secrets lifecycle state
+    schema:
+      $ref: '#/definitions/RuntimeSecretsCapabilityConfiguration'
+  "403":
+    description: Administrator permission required
+  "500":
+    description: Runtime-secrets configuration could not be read
 ```

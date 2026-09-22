@@ -53,7 +53,7 @@ telegram_token: <token>
 {
     "telegram_alert": true,
     "telegram_token": "64********:AAG****_rM6obyR********************",
-    "telegram_chat":  "",
+    "telegram_chat":  ""
 }
 ```
 

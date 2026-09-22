@@ -1,6 +1,6 @@
 <a id="project-runner-lifecycle"></a>
 
-Project administrators can edit, activate, deactivate, clear, re-register, and safely delete project runners through the enhanced module.
+Project users with `CanManageProjectResources` (including the built-in Manager and Owner roles) can edit, activate, deactivate, clear, re-register, and safely delete project runners through Semaphore EX.
 The backend owns every state transition and rejects destructive changes while unfinished tasks are assigned to the runner.
 
 ## Contents
@@ -31,7 +31,7 @@ Project-runner edit forms do not expose the generic `active` field; activation u
 
 ## HTTP Contract
 
-All routes require an authenticated project administrator, `CanManageProjectResources`, and write access to the active `project_runners` capability.
+All routes require an authenticated user, `CanManageProjectResources` for the project, and write access to the active `project_runners` capability.
 Runner middleware resolves both `project_id` and `runner_id`, so cross-project access remains a non-disclosing `404`.
 
 | Operation | Route | Success |

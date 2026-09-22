@@ -6,6 +6,6 @@
 {
     "gotify_alert": true,
     "gotify_url":   "...",
-    "gotify_token": "***",
+    "gotify_token": "***"
 }
 ```

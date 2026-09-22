@@ -1,5 +1,7 @@
 <a id="slice-026--totp-capability-lifecycle"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can safely enable TOTP, and users can enroll and use it without risking an unrecoverable administrator lockout.
 
 Implementation details and operational guidance are documented in [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle).

@@ -1,5 +1,7 @@
 <a id="slice-014--a-task-is-routed-by-runner-tags-with-an-explanation"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A template author selects runner tags, starts a task, and sees the eligible runner chosen or a precise reason why no runner qualifies.
 
 | Field | Value |

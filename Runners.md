@@ -11,11 +11,14 @@ Semaphore runners operate on the same principle as GitLab or GitHub Actions runn
 
 For end users, working with Semaphore with or without runners appears the same.
 
-When no runners are defined, the Semaphore UI server itself acts as a runner. All tasks execute within the context of the Semaphore UI server, having access to the file system.
+Tasks use the local server executor unless effective remote mode, template/inventory runner tags, or a requested executor image selects remote execution. Registering a runner alone does not enable remote mode.
+For default remote execution set `runners.default_global_runners_mode: require` (or `prefer`; both currently select remote execution). `disable` turns off that default, while an empty value falls back to the deprecated `use_remote_runner`.
+Remote placement considers eligible project and global runners and prefers project scope, then fewer unfinished assignments, then lower runner ID. The mode names do not exclude project runners or override that ordering.
+A remote task with no eligible runner waits; it does not silently execute on the server.
 
 Using runners offers the following advantages:
 - Executing tasks more securely. For instance, a runner can be located within a closed subnet or isolated docker container.
-- Distributing the workload across multiple servers. You can start multiple runners, and tasks will be randomly distributed among them.
+- Distributing the workload across multiple servers. You can start multiple runners; deterministic placement accounts for scope, current assignments, tags, image compatibility, policy and health. See [runner placement](Project-Runner-Placement).
 
 <a id="set-up"></a>
 
@@ -29,16 +32,16 @@ To set up the server for working with runners you should add following option to
 
 ```json
 {
-  "use_remote_runner": true,
-  "runner_registration_token": "long string of random characters"
+  "runners": {
+    "default_global_runners_mode": "require"
+  }
 }
 ```
 
 or with using environment variables:
 
 ```bash
-SEMAPHORE_USE_REMOTE_RUNNER=True
-SEMAPHORE_RUNNER_REGISTRATION_TOKEN=long_string_of_random_characters
+SEMAPHORE_DEFAULT_GLOBAL_RUNNERS_MODE=require
 ```
 
 <a id="setup-a-runner"></a>
@@ -73,7 +76,8 @@ There are two ways to register a runner on the Semaphore server:
 
 #### Registering via CLI
 
-To register a runner this way, you need to add the `runner_registration_token` option to your Semaphore server's configuration file. This option should be set to an arbitrary string. Choose a sufficiently complex string to avoid security issues.
+Create a runner in the UI/API and use its one-time registration token. Project tokens fix the project binding on the server; secure policy requires this flow.
+For the legacy shared-token flow, configure `runners.registration_token` on the server and provide the same secret to the runner. The deprecated top-level `runner_registration_token` is a fallback. Keep token material in a secret source.
 
 When the `semaphore runner setup` command asks if you have a Runner token, answer No. Then use the following command to register the runner:
 
@@ -89,28 +93,21 @@ or
 
 As a result of running the `semaphore runner setup` command, a configuration file like the following will be created:
 
-```json
-{
-  "tmp_path": "/tmp/semaphore",
-  "web_host": "https://semaphore_server_host",
-
-  // Here you can provide other settings, for example: git_client, ssh_config_path, etc.
-  // ...
-
-  // Runner specific options
-  "runner": {
-    "token": "your runner's token",
-    // or
-    "token_file": "path/to/the/file/where/runner/saves/token",
-
-    // How often (in seconds) the runner polls the server for jobs and reports
-    // progress. Default: 1. Raise this when many runners share one server.
-    "check_interval_seconds": 1
-
-    // Other runner-specific options: max_parallel_tasks, webhook, one_off, etc.
-  }
-}
+```yaml
+tmp_path: /tmp/semaphore
+web_host: https://semaphore.example.org
+runner:
+  token_file: /var/lib/semaphore/runner-token
+  enabled: true
+  check_interval_seconds: 1
+  executor:
+    type: local
 ```
+
+Use either `runner.token` or `runner.token_file`, not both.
+Supply the issued token securely to the selected destination, or register with a one-time registration token first.
+Other runner options include `max_parallel_tasks`, `webhook` and `one_off`.
+
 
 You can manually edit this file without needing to call `semaphore runner setup` again.
 
@@ -132,7 +129,7 @@ Your runner is ready to execute tasks.
 
 ### Running the runner in Docker
 
-The `semaphoreui/runner` image starts the runner automatically. Pass the server URL and registration token through environment variables:
+The `ghcr.io/freefair/semaphore-ex-runner` image starts the runner automatically. Pass the server URL and registration token through environment variables:
 
 ```bash
 docker run -d \
@@ -182,13 +179,13 @@ SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS=5
 The Runners page in the Semaphore UI exposes this under **Advanced options** when
 generating setup snippets (config file, Docker, and environment-variable examples).
 
-Invalid or zero values fall back to the default of 1 second.
+Zero or negative intervals fall back to one second. A malformed integer environment value fails configuration parsing.
 
 <a id="runner-tags-pro"></a>
 
 ### Runner tags
 
-You can assign one or more tags to a project runner. Templates can then require a tag so tasks run only on matching runners. Configure tags when adding a runner in the project UI, and set the required tag in the template settings.
+Assign tags to runners, then select required tags and an `all` or `any` match mode in the template. An empty policy selects default runners. See [multi-tag placement](Project-Runner-Placement) for normalization, precedence and task diagnostics.
 
 ### Secure registration policy
 

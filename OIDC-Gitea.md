@@ -2,12 +2,12 @@
 
 ```json title="config.json"
 "oidc_providers": {
-    "github": {
-        "icon": "github",
+    "gitea": {
+        "icon": "git",
         "display_name": "Sign in with gitea instance",
         "client_id": "123-456-789",
-        "client_secret": "**********",
-        "redirect_url": "https://your-semaphore.tld/api/auth/oidc/github/redirect",
+        "client_secret_file": "/run/secrets/semaphore-oidc-gitea-client-secret",
+        "redirect_url": "https://your-semaphore.tld/api/auth/oidc/gitea/redirect",
         "endpoint": {
             "auth": "https://your-gitea.tld/login/oauth/authorize",
             "token": "https://your-gitea.tld/login/oauth/access_token",
@@ -23,6 +23,8 @@
 ```
 
 In your `gitea` instance, go to `https://your-gitea.tld/user/settings/applications` and create a new `oauth2` application.
-As redirect URI use `https://your-semaphore.tld/api/auth/oidc/github/redirect`.
+As redirect URI use `https://your-semaphore.tld/api/auth/oidc/gitea/redirect`.
 
-Authentication works fine. But "Name" and "Username" does not recieved correctly. The username will be a unique ID in semaphore and the name will be set to "Anonymous", which is changeable by the user itself. The emails is mapped correctly.
+Set `username_claim`, `email_claim`, and `name_claim` to fields returned by your
+Gitea user-information endpoint. Test the complete authorization-code flow with a
+non-administrator account before enabling it for a wider audience.

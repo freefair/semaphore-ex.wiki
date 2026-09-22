@@ -1,5 +1,7 @@
 <a id="slice-063--template-search"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A project user can quickly filter the templates they are already allowed to see by name, description, playbook, or tag and operate the result with keyboard or pointer.
 
 | Field | Value |

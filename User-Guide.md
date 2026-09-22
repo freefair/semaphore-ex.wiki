@@ -36,8 +36,9 @@ In this order, because each step depends on the previous one.
 | [Task Templates](Task-Templates) | Every field of the template form, plus template types. |
 | [Apps](Applications) | What each application runs: Ansible, Terraform, OpenTofu, Terragrunt, and scripts. |
 | [Tasks](Tasks) | Starting a task, task statuses, logs, stopping, and re-running. |
-| [Schedules](Schedules) | Running templates on a cron schedule. |
-| [Workflows](Workflows) | Chaining templates with approvals and branching. |
+| [Schedules](Schedules) | Recurring cron schedules and one-time task runs. |
+| [Workflows](Workflows) | Parallel graphs, approvals, parameters, triggers, version history, and artifact handoffs. |
+| [Execution review](Execution-Review) | Review the resolved task or workflow plan before confirmation. |
 | [Integrations](Integrations) | Starting tasks from incoming webhooks. |
 | [Project runners](Project-Runners) | Sending a project's tasks to your own runners. |
 | [Your account](Your-Account) | Personal settings and API tokens. |

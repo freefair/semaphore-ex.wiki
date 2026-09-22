@@ -1,5 +1,7 @@
 <a id="slice-022--audit-webhook-export"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can send a versioned, redacted audit stream to an HTTPS receiver and inspect whether each delivery succeeded.
 
 | Field | Value |

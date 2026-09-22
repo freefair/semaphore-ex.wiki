@@ -1,7 +1,7 @@
 <a id="debug-log-filtering"></a>
 
 Debug log filtering narrows high-volume diagnostic output by stable component name. The same
-per-instance filter controls `DEBUG` records written to stdout, Syslog, and the optional enhanced
+per-instance filter controls `DEBUG` records written to the console, Syslog, and the optional enhanced
 structured debug file. It never filters warnings, errors, audit events, or required task result
 records.
 
@@ -58,7 +58,7 @@ For configuration-file changes, send `SIGHUP` to the Semaphore process. Each ins
 atomically swaps its own immutable filter snapshot. A flag or environment value continues to win
 on every reload. Instances do not share mutable filter state.
 
-The enhanced edition can additionally persist accepted structured debug records as JSON Lines:
+Semaphore EX can additionally persist accepted structured debug records as JSON Lines:
 
 ```yaml
 log:

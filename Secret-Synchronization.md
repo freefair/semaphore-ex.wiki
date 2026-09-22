@@ -1,81 +1,70 @@
 <a id="syncing-secrets-from-remote-storages"></a>
 
-Semaphore can connect to an external secret manager — such as **HashiCorp Vault**, **OpenBao**, **AWS Secrets Manager**, **Azure Key Vault**, or **Devolutions Server (DVLS)** — and automatically import secrets from it into the Key Store. Instead of copying credentials into Semaphore by hand and keeping them up to date, you point Semaphore at your remote storage and it maintains a local mirror for you.
-
-**Sync paths** are the rules that tell Semaphore *which* secrets to import from a remote storage and *how* to name them once they arrive. A secret manager can hold thousands of secrets across many folders; sync paths let you select just the subtrees you care about and control the naming of the keys that get created.
+Semaphore EX supports **outbound managed synchronization: Semaphore → Vault/OpenBao**.
+It writes selected local keys to explicit KV v2 fields.
+It does not provide a remote-to-local import, folder discovery, or a local mirror of Vault/OpenBao.
+For reading remote values during tasks, use [runtime secret references](Runtime-Secrets).
 
 <a id="key-concepts"></a>
 
 ## Key concepts
 
-- **Remote storage** — a configured connection to an external secret manager, including its address and the credential Semaphore uses to read from it.
-- **Sync** — the process of reading secrets from the remote storage and reconciling them with the keys stored in Semaphore.
-- **Sync path** — a single import rule, made up of a *path*, a *prefix*, and a *separator*.
+| Mode | Source of the value | When it is read or written |
+|---|---|---|
+| Read-only runtime resolution | Vault/OpenBao | One field is read while preparing a task that uses its reference |
+| Outbound managed synchronization | An explicitly selected local Semaphore key | A manual or scheduled operation writes its selected remote target |
+
+New providers default to read-only runtime resolution.
+Only Vault and OpenBao are implemented providers; AWS Secrets Manager, Azure Key Vault and Devolutions Server are not enabled by this feature.
 
 <a id="how-a-sync-path-works"></a>
 
-## How a sync path works
+## Configure outbound mappings
 
-Each sync path has three fields:
+1. Create the local key in the project's **Key Store**. Supported types are plain string, login/password and SSH.
+2. Edit the Vault/OpenBao storage and choose **Outbound managed synchronization**.
+3. Add one mapping per target: **Semaphore key**, **KV v2 mount**, **Remote path**, and **Remote field**.
+4. Save, then run a manual synchronization and inspect its result before enabling a schedule.
 
-- **Path** — the location in the remote storage to import from. This is the base folder, prefix, or subtree that Semaphore lists and reads. Everything found under it becomes a candidate for import.
-- **Prefix** — a string added to the front of every generated key name. Use it to namespace imported secrets so they don't collide with keys from other paths or other storages (for example, `prod-`).
-- **Separator** — the character used to join the pieces of a secret's remote location into a single key name. Because a remote secret may live several folders deep, the separator determines how that hierarchy is flattened into one readable name.
-
-When a sync runs, Semaphore walks the **path**, and for each secret it finds it builds a key name by combining the secret's location with the **separator** and prepending the **prefix**. The type of key created (SSH key, login/password, or a plain secret string) is inferred automatically from the shape of the remote secret.
-
-You can define **multiple sync paths** on a single storage. Each path is imported independently, so you can pull from several unrelated areas of the same secret manager and give each its own prefix and naming style.
-
-> **Tip**
->
-> Sensible defaults are applied per provider — for example, HashiCorp Vault, OpenBao, and AWS Secrets Manager default to `/` as the separator, Azure Key Vault to `-`, and Devolutions Server to `\` — so in most cases you only need to fill in the path.
+Only local shared keys are eligible; a key already backed by an environment variable, file or external provider is not an outbound source.
+Login/password and SSH keys are serialized to their credential JSON representation inside the selected string field.
+Mappings are explicit; prefix/separator-based subtree import is not implemented.
 
 <a id="running-a-sync"></a>
 
-## Running a sync
+## Run and inspect synchronization
 
-There are two ways a sync happens:
-
-1. **Manually.** Open the storage and use the **Sync now** action. Semaphore immediately reconciles that storage against its configured sync paths. This is useful for a first import or to pull in a change right away.
-2. **Automatically, on a schedule.** Enable **Sync keys** for the storage and set a **sync interval** in minutes. Semaphore then re-runs the sync on that cadence in the background. An interval of `0` disables automatic syncing, leaving only the manual option.
-
-Each storage records when it was last synced and whether the last attempt failed, so you can always see the state of the mirror.
-
-> **Note**
->
-> In a high-availability deployment, automatic syncs are coordinated across nodes, so a given sync runs on only one node at a time — you won't get duplicate imports.
+Use the storage's **Sync now** action for a manual operation.
+Enable **Automatic synchronization enabled** and set a positive interval in minutes for scheduled operations.
+The history records changed, skipped, conflicting and failed mappings without returning their secret values.
+Read-only configurations are not scheduled.
 
 <a id="what-syncing-does-to-your-keys"></a>
 
-## What syncing does to your keys
+## Remote changes and conflicts
 
-A sync is a **full mirror**, not a one-time copy. On every run, Semaphore reconciles the remote storage with the keys it previously imported:
+Synchronization updates only the mapped fields and uses KV v2 compare-and-set to avoid overwriting a concurrent remote change.
+It records the remote version and a content fingerprint after successful writes.
+A conflicting remote change produces a conflict result; inspect the history and explicitly resolve it before an overwrite is attempted.
+A further remote change produces another conflict.
 
-- **New** secrets found under a sync path are created as keys.
-- **Existing** imported keys are **updated** to match the current remote value.
-- Keys that were previously imported but **no longer exist** in the remote storage are **removed**.
-
-Only keys that Semaphore imported are touched — keys you created manually are never modified or deleted by a sync.
-
-> **Warning**
->
-> Because imported keys are managed copies of the remote secrets, deleting a storage (or disabling its sync) also removes the keys that came from it.
+The local key remains the source. A missing local key is skipped rather than used as a request to delete a remote secret.
+Unrelated remote fields are preserved; this is not full-mirror reconciliation.
+Changing a provider back to read-only disables automatic writes and clears its managed sync configuration.
 
 <a id="two-scopes-shared-keys-and-environment-variables"></a>
 
-## Two scopes: shared keys and environment variables
+## Variable Groups and runtime references
 
-Sync paths can be configured in two places:
-
-- **Storage level** — imported secrets become **shared keys**, available across the project wherever keys are used.
-- **Environment level** — a [Variable Group](Variable-Groups) can point at a storage and its sync paths to import secrets as **environment variables** scoped to that group.
-
-The mechanics are identical; only the destination of the imported secrets differs.
+Variable Groups use individual runtime references for secrets needed by a task.
+They do not import remote folders or receive copies from outbound synchronization.
+See [Variable Groups](Variable-Groups#runtime-secret-references).
 
 <a id="notes-and-limitations"></a>
 
-## Notes and limitations
+## Permissions and operation details
 
-- Syncing is supported only for **external** storage types (HashiCorp Vault, OpenBao, AWS Secrets Manager, Azure Key Vault, Devolutions Server). The built-in **Database** storage holds secrets natively and has nothing to sync.
-- The remote storage credential itself (the token or key Semaphore uses to authenticate) is stored securely and separately from the secrets it imports.
-- If sync is turned off and no paths remain, the sync configuration for that storage is cleared.
+Provider configuration and synchronization require the corresponding project permissions and enabled runtime-secret capability.
+The provider credential needs read and patch permissions on the configured KV v2 targets.
+Operations have idempotent request IDs, durable history and leases for coordinated execution across nodes.
+See [Runtime secrets](Runtime-Secrets#managed-outbound-synchronization) for API examples, explicit conflict resolution and the operation-history schema.

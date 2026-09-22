@@ -5,6 +5,6 @@
 ```json
 {
     "microsoft_teams_alert": true,
-    "microsoft_teams_url":   "...",
+    "microsoft_teams_url":   "..."
 }
 ```

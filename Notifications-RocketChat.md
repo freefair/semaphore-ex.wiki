@@ -5,6 +5,6 @@
 ```json
 {
     "rocketchat_alert": true,
-    "rocketchat_url":   "...",
+    "rocketchat_url":   "..."
 }
 ```

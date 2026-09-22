@@ -342,7 +342,9 @@ Aliases: `vault`.
 
 ## `semaphore vaults check`
 
-Read-only. Reports, per key id, how many locally stored Access Key secrets and the JWT signing key it encrypts, plus the JWT option's status. Use it after `vault rekey` to confirm a retired key is safe to remove: a key with zero references can be deleted from the keyset. Rows whose key id is missing from the keyset are flagged and cause a non-zero exit.
+Reports local project Access Key and Terraform state ciphertext counts by key ID, plus the JWT signing-key ID separately.
+The `SAFE TO REMOVE` label is not proof that backups or other encrypted feature records no longer need a key.
+See [vault commands](CLI-Vaults) for coverage and rotation precautions.
 
 ```bash
 semaphore vaults check
@@ -350,7 +352,10 @@ semaphore vaults check
 
 ## `semaphore vaults rekey`
 
-Re-encrypt all locally stored secrets (access keys and the JWT signing key) under the active key, stamping its key id into each value.  Zero-downtime rotation:   1. Add a new key to the keyset (a file in keys_folder, or a keys: entry) and      point active.access_key (or access_key_file) at it; reload applies it      within keys_poll_interval, or send `kill -HUP <pid>`.   2. Run `vault rekey` to re-encrypt existing data to the new key.   3. Run `vault check`; once the old key shows 0 rows it is safe to remove.  Legacy: `vault rekey --old-key <old-key>` decrypts un-prefixed data with an explicit old key.
+Re-encrypts local project Access Key secrets, the JWT signing key and Terraform state ciphertexts using the applicable active keyring.
+Select the active stored-secret key with `active.secret_key` or `active.secret_key_file` inside the encryption keys file; use `active.option_key` or `active.option_key_file` for a separate option keyring.
+The `--backup` and `--rollback` files cover project Access Key ciphertexts only.
+See [vault commands](CLI-Vaults) for the complete procedure.
 
 ```bash
 semaphore vaults rekey

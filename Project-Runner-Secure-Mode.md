@@ -21,7 +21,7 @@ returns work.
 Migration `2.20.8` adds the policy, registration kind, latest transport and
 protocol report, compliance state, redacted reason and remediation, and the
 last security check time to `runner`. Existing rows use `standard`, so an
-unchanged Community or older runner remains compatible.
+compatible older runner remains compatible.
 
 The public identity is stored in the existing `runner.public_key` column and is
 never serialized in runner API responses or backups. The runner creates its

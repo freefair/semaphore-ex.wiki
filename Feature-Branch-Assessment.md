@@ -1,5 +1,7 @@
 <a id="feature-branch-assessment"></a>
 
+> **Historical assessment:** This page preserves the evidence and alternatives considered at the stated source baseline. Use [Product capabilities](Product-Capabilities) and [Upstream maintenance](Upstream-Maintenance) for the current feature set and supported maintenance procedure.
+
 ## Purpose
 
 This assessment records what is still useful in the remote feature branches without treating an old branch as merge-ready.

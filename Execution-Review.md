@@ -1,6 +1,6 @@
 <a id="review-an-execution"></a>
 
-Enhanced installations show an execution review inside the existing task and workflow start dialog.
+Semaphore EX installations show an execution review inside the existing task and workflow start dialog.
 
 1. Enter the task or workflow inputs and choose **Run**.
 2. Review the definition, input names and sources, resolved references, provisional runner selection, command shape, warnings, and denials.

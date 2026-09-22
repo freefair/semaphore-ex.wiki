@@ -1,5 +1,7 @@
 <a id="slice-056--notification-governance"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An administrator can route selected task, workflow, approval, and system events to managed destinations and inspect the complete delivery history.
 
 | Field | Value |

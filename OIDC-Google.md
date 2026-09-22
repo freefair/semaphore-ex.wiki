@@ -9,7 +9,7 @@
             "display_name": "Sign in with Google",
             "provider_url": "https://accounts.google.com",
             "client_id": "***.apps.googleusercontent.com",
-            "client_secret": "GOCSPX-***",
+            "client_secret_file": "/run/secrets/semaphore-oidc-google-client-secret",
             "redirect_url": "https://your-domain.com/api/auth/oidc/google/redirect",
             "username_claim": "|",
             "name_claim": "name",

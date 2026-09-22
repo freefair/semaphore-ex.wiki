@@ -1,5 +1,7 @@
 <a id="slice-050--docker-executor"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized project user can run one ordinary Semaphore task in an isolated Docker container and follow its normal logs and result.
 
 | Field | Value |

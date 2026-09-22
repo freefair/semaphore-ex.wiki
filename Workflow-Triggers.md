@@ -1,6 +1,6 @@
 <a id="workflow-triggers"></a>
 
-The Enhanced edition can start one workflow through a manual action, a UTC schedule, an authenticated API request, or an authenticated webhook request.
+Semaphore EX can start one workflow through a manual action, a UTC schedule, an authenticated API request, or an authenticated webhook request.
 Every trigger uses the same workflow-start service as a direct run, so permissions, definition validation, immutable input snapshots, and run idempotency remain consistent.
 
 ## Table of Contents
@@ -136,12 +136,12 @@ The scheduler evaluates the current UTC minute and derives a stable occurrence i
 
 Repeated scheduler passes over the same minute reuse that identity.
 Changing the trigger or workflow definition creates a new identity for later occurrences without mutating an existing run.
-Timezone-specific schedules remain outside this slice and are delivered by Slice 064.
+The trigger resource has no separate timezone field. These workflow triggers are distinct from [task schedules](Schedules), which expose per-schedule IANA timezones.
 
 ## Authorization and Capability Gates
 
 The backend requires the `workflow_triggers` capability for every management, external, test, and scheduled path.
-Read access is required to list triggers and history, write access plus the existing project-resource permission is required to manage triggers, and execute access plus the current project-run permission is required to fire them.
+The authenticated management routes, including list, history, and test, require `workflow.administer` and workflow visibility. Capability read/write/execute access remains operation-specific. Firing additionally requires the owner's current `workflow.start` permission and visibility, including the workflow-specific start-role policy.
 
 External and scheduled starts execute as the trigger owner.
 The service reloads the owner and their current project membership before every start, so removing run permission prevents future invocations without rewriting the trigger.
@@ -167,7 +167,7 @@ Later trigger edits, rotation, deletion, or workflow-definition changes do not m
 
 The existing workflow view adds one capability-gated toolbar action and mounts one focused trigger dialog.
 The dialog owns trigger CRUD, one-time credential or signing-secret reveal, signing rotation, test input, safe replay history, and its responsive table/card rendering.
-Project navigation, workflow routing, graph rendering, editor state, run controls, and Community host behavior remain unchanged.
+Trigger management stays inside the existing workflow view.
 
 The backend remains authoritative for capability and permission enforcement.
 The UI gate only keeps unavailable actions out of the normal interface and does not replace server-side checks.

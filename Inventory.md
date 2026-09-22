@@ -3,7 +3,7 @@
 ![Inventory list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/inventory-list.webp)
 
 An Inventory is a file that contains a list of hosts Ansible will run plays against.
-An Inventory also stores variables that can be used by playbooks. An Inventory can be stored in YAML, JSON, or TOML.
+An Inventory also stores variables used by playbooks. The web editor supports static INI and YAML inventories; file inventories can use formats or executable inventory plugins supported by the installed Ansible environment.
 More information about Inventories can be found in the [Ansible Documentation.](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html)
 
 Semaphore UI can either read an Inventory from a file on the server that the Semaphore user has read access to, or a static Inventory that is edited via the web GUI.

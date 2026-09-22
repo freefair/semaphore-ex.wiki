@@ -59,8 +59,18 @@ configuration on every executable node.
 
 ### Convergence
 
-Nodes with multiple incoming edges can require **all** upstream nodes to finish
-(default) or **any** one of them. Set **Convergence** in the node property panel.
+Use **Join mode** in the node property panel:
+
+| Mode | Readiness |
+|---|---|
+| `all-successful` (default) | Every selected predecessor must succeed. |
+| `all-complete` | Every selected predecessor must finish, regardless of result. |
+| `any-successful` | One selected predecessor must succeed. |
+
+Edge conditions select predecessors. A branch with no selected predecessor becomes
+`skipped`; `always` does not reactivate skipped branches. Independent ready task
+nodes can run concurrently, up to **Max parallel tasks** (default 4, range 1–32).
+See [Conditional parallel workflows](Workflow-Conditional-Parallel).
 
 <a id="delay-nodes"></a>
 
@@ -75,7 +85,7 @@ does not occupy a task worker slot. While waiting:
 - Downstream nodes connected via edges are not started until the delay completes.
 
 If the workflow run is **stopped** while a delay is active, the delay is
-cancelled and the run ends in **stopped** status.
+canceled and the run ends in **canceled** status after stop reconciliation.
 
 <a id="approval-nodes"></a>
 
@@ -83,7 +93,7 @@ cancelled and the run ends in **stopped** status.
 
 When the run reaches an approval node, status changes to **approval** until
 someone approves or rejects. Approve/Reject controls appear on the run view.
-Rejected approvals fail the run according to the connected edge conditions.
+The approval remains pending until its role policy and distinct-approver requirement are satisfied. A rejection blocks the approval node. See [Workflow approvals](Workflow-Approvals) for role coverage, separation of duties, and timeout outcomes.
 
 <a id="edge-conditions"></a>
 
@@ -94,8 +104,9 @@ Each edge has a condition that determines when the downstream node becomes ready
 | Condition | Downstream starts when the upstream node… |
 |-----------|-------------------------------------------|
 | **On success** | Finishes successfully (default). |
-| **On failure** | Finishes with an error. |
-| **Always** | Finishes in any terminal state (success or failure). |
+| **On failure** | Ends `failed`, `canceled`, or `stopped`. |
+| **Always** | Finishes in a terminal state other than `skipped`. |
+| **Expression** | Its immutable result satisfies a typed boolean expression. |
 
 Use **On failure** branches for compensating actions or notifications. Use
 **Always** when the next step should run regardless of outcome.
@@ -107,11 +118,15 @@ Use **On failure** branches for compensating actions or notifications. Use
 - **Run workflow** — starts a new run from the Workflows list.
 - **Run view** — full-screen graph with live status on each node (running, success,
   failed, approval, delay countdown).
-- **Stop** — while a run is `running` or `approval`, users with
-  `run_project_tasks` can stop it. All active tasks are stopped, pending
-  approvals are rejected, and the run is marked **stopped**.
+- **Stop** — users with workflow visibility and `workflow.stop` request a durable
+  stop. The run enters `stopping`; reconciliation stops active tasks, cancels
+  pending approvals, and finishes the run as `canceled`.
+- **Retry reconciliation** — users with `workflow.administer` can recover a
+  quarantined run. This repairs progression; it does not rerun finished tasks.
 
-Run statuses: `running`, `approval`, `success`, `failed`, `stopped`.
+Current run statuses are `pending`, `queued`, `running`, `approval`, `stopping`,
+`succeeded`, `failed`, `blocked`, and `canceled`. Older stored runs can also carry
+`success` or `stopped`. See [Workflow reconciliation](Workflow-Reconciliation).
 
 <a id="run-versioning"></a>
 
@@ -125,26 +140,67 @@ to build templates.
 
 ## Workflow artifacts (set_stats)
 
-When an Ansible task in a workflow uses `set_stats`, the variables are stored as
-**workflow artifacts** for that run. Downstream task nodes in the same run
-receive them as extra variables automatically.
+Declare typed outputs on the producing node and explicit input references on
+reachable downstream nodes. Ansible publishes those declared outputs under
+`semaphore_workflow_outputs` using `ansible.builtin.set_stats` with
+`per_host: false`. Arbitrary `set_stats` values are not copied into later tasks.
 
-> **Warning**
->
-> If steps in the workflow run on **remote runners**, workflow artifacts do not yet
-> flow across remote-runner steps — they are only passed between tasks executed
-> locally on the Semaphore server. Plan artifact hand-offs accordingly or keep
-> artifact-producing and -consuming steps on the same execution path.
+The server persists values and attempt provenance; supported remote runners send
+the same structured output events to the server. Handoffs are scoped to the
+workflow run and producing attempt, not the machine that executed the task.
+Missing or invalid required values block downstream execution.
+See [Workflow artifacts](Workflow-Artifacts) for a complete example.
+
+Downloadable files use the separate [file artifact API and retention
+policy](Workflow-File-Artifacts).
 
 <a id="permissions"></a>
 
 ## Permissions
 
-- Managing workflows (create, edit, delete) requires project resource management
-  permissions.
-- Running workflows requires `run_project_tasks`.
-- Resolving approvals requires appropriate project access (same users who can run
-  tasks in the project).
+| Action | Permission |
+|---|---|
+| View definitions, runs, and artifacts | `workflow.view` |
+| Create and edit definitions | `workflow.edit` |
+| Start runs | `workflow.start`, with visibility |
+| Stop runs | `workflow.stop`, with visibility |
+| Change access/approval policies, manage triggers, delete definitions, retry reconciliation | `workflow.administer` |
+
+Workflow-specific view and start role lists can further narrow project permissions.
+Approval decisions use the frozen role policy and the approver's current eligible
+role; permission to run project tasks alone is not sufficient.
+
+## Parameters and execution review
+
+Declare typed run parameters and allowed node overrides in the editor. At launch,
+supply values in the run dialog, then review the resolved execution plan and
+choose **Confirm run**. See [Parameters and overrides](Workflow-Parameters-Overrides)
+and [Execution review](Execution-Review).
+
+## Definition history
+
+**Version history** lists immutable saved definitions. Compare two versions to
+inspect their changes, or preview and confirm **Restore**. Restoration creates a
+new revision and retains the original history. Each run remains bound to its
+saved definition version. These definition versions are separate from the
+optional run version labels above.
+
+## Cross-project template references
+
+A source project can publish a task-template version and grant a destination
+project permission to reference or execute it. The destination must accept the
+grant. A workflow node then selects that approved, pinned version; it does not
+copy arbitrary resources from another project. Reference permission permits
+authoring, while execution also requires an active execute grant. Revocation
+prevents later execution through the grant. See
+[Template sharing](Task-Templates#cross-project-template-sharing).
+
+## Triggers
+
+Use the workflow's **Triggers** action to manage manual, scheduled, API, and
+signed-webhook triggers. Trigger owners must retain permission to start the
+workflow. See [Workflow triggers](Workflow-Triggers) for authentication,
+idempotency, and scheduled occurrence behavior.
 
 <a id="api"></a>
 

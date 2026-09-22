@@ -3,7 +3,16 @@
 Enhanced Edition can keep one reusable credential at global scope and grant selected projects permission to reference it without copying or disclosing the value.
 Authorized workflow tasks resolve the current credential version only at dispatch time and retain value-free usage provenance.
 
-[[toc]]
+- [Domain Boundary](#domain-boundary)
+- [Immutable Versions and Fingerprints](#immutable-versions-and-fingerprints)
+- [Project Grants](#project-grants)
+- [Execution-Time Resolution](#execution-time-resolution)
+- [Global Vault and OpenBao Providers](#global-vault-and-openbao-providers)
+- [Permission Boundaries](#permission-boundaries)
+- [API Views and Redaction](#api-views-and-redaction)
+- [Audit Contract](#audit-contract)
+- [UI Integration](#ui-integration)
+- [Verification](#verification)
 
 ## Domain Boundary
 

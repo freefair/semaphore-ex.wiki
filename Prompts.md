@@ -17,7 +17,7 @@ This feature allows you to:
 | **Definition** | Predefined template-specific options | Custom fields you create |
 | **Examples** | Ansible: `--limit`, `--tags`<br/>Terraform: workspaces, `-destroy` | Environment name, version number, custom parameters |
 | **Configuration** | Enable via checkboxes in template | Add in template settings with name and type |
-| **Passed as** | Built-in CLI flags | Ansible: `--extra-vars`<br/>Terraform: `-var` |
+| **Passed as** | Typed task parameters or built-in options | App-specific extra variables, or process environment when configured |
 
 **Prompts** are standardized options built into Semaphore for specific tools, while **Survey Variables** are flexible custom fields you define yourself.
 
@@ -113,16 +113,9 @@ Enable the prompt to let the user skip the `ansible-galaxy install` step for rol
 
 ### Force Galaxy install
 
-Enable the prompt to let the user force `ansible-galaxy install --force` for every requirements file, ignoring the requirements checksum Semaphore keeps between runs.
-
-**CLI equivalent**: `ansible-galaxy role install -r requirements.yml --force`
-
-**Use cases**:
-- A requirements file references a branch rather than a fixed version and you need the latest commit
-- A previous install left roles or collections in a broken state
-- Verify that a playbook works from a clean set of dependencies
-
-See [Galaxy requirements](Ansible#galaxy-requirements) for how the template-level defaults work.
+There is no dedicated Force Galaxy prompt in this version.
+To change installation flags, configure the template's separate Galaxy role/collection arguments; `--force` is an installation argument rather than a task `params.force_galaxy_install` field.
+See [Galaxy requirements](Ansible#galaxy-requirements) for the supported install behavior.
 
 <a id="enabling-ansible-prompts"></a>
 
@@ -138,18 +131,31 @@ To enable Ansible prompts:
    - ☐ **Skip Tags** - Enable `--skip-tags` flag
    - ☐ **Debug** - Enable verbosity (`-v`) selection
    - ☐ **Skip Galaxy install** - Allow skipping `ansible-galaxy install`
-   - ☐ **Force Galaxy install** - Allow forcing `ansible-galaxy install --force`
+   - ☐ **Dry Run** - Show `--check` (shown by default unless hidden)
+   - ☐ **Diff** - Show `--diff` (shown by default unless hidden)
 4. Save the template
 
 ![](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/ansible_2.png)
 
-When enabled, these fields appear in the task run form, API requests, and schedule configurations.
+Enabled fields appear in the task and schedule forms.
+For API calls, use the typed `params` members described below.
+Debug supports levels 1–6, defaults to 4 when unspecified/less than 1, and caps larger values at 6.
+Limit, Tags and Skip Tags are lists; add each value with the form picker.
 
 <a id="terraformopentofu-prompts"></a>
 
 ## Terraform/OpenTofu Prompts
 
-For Terraform and OpenTofu templates, Semaphore provides several built-in prompts:
+Terraform, OpenTofu and Terragrunt task forms expose `plan`, `destroy`, `auto_approve`, `upgrade` and `reconfigure`.
+Workspace selection uses the task inventory/workspace ID rather than an app `params.workspace` member.
+
+| Task option | Effect |
+|---|---|
+| Plan | Complete after planning, without apply |
+| Destroy | Add `-destroy` to the execution arguments |
+| Auto Approve | Apply after a successful plan when the template allows it, or when template auto-approve is already enabled |
+| Upgrade | Add `-upgrade` to init |
+| Reconfigure | Use `-reconfigure` instead of the default `-migrate-state` during init |
 
 <a id="workspace-selection"></a>
 
@@ -190,29 +196,18 @@ Enable the `-destroy` flag to tear down infrastructure.
 
 ### Migrate State Flag
 
-Enable the `-migrate-state` flag when changing backend configuration.
-
-**CLI equivalent**: `terraform init -migrate-state`
-
-**Use cases**:
-- Move state to a different backend
-- Migrate between storage locations
-- Update backend configuration
+The task form exposes **Reconfigure**, not a separate Migrate State checkbox.
+During init, `params.reconfigure: true` selects `-reconfigure`; otherwise Semaphore adds `-migrate-state`.
+Use the mode appropriate to the reviewed backend change and retain a state backup before moving state.
 
 <a id="enabling-terraform-prompts"></a>
 
 ### Enabling Terraform Prompts
 
-Terraform prompts are available in the template settings:
-
-1. Go to **Task Templates** and select your Terraform template
-2. Configure available prompts in template settings:
-   - Workspace selection (automatically enabled if workspaces are configured)
-   - Destroy flag option
-   - Migrate state option
-3. Save the template
-
-The task form displays these options when running Terraform tasks.
+The task form presents the five Terraform-family options above.
+Template settings control whether task-level Auto Approve is honored and can enable Auto Approve as a template default.
+Without plan-only mode, no changes, or effective Auto Approve, execution waits for confirmation after planning.
+Executor restrictions also apply; the [Kubernetes executor](Kubernetes-Executor#lifecycle-and-logs) requires plan-only or auto-approve execution.
 
 <a id="bash-powershell-and-python-prompts"></a>
 
@@ -242,7 +237,7 @@ When running a task from a template with prompts enabled:
 3. Fill in values for the prompts you want to use (optional fields can be left empty)
 4. Click **Run Task**
 
-The task executes with your specified prompt values passed as CLI flags.
+The task executes with the allowed prompt values mapped to the corresponding execution options.
 
 <a id="api-calls"></a>
 
@@ -250,22 +245,49 @@ The task executes with your specified prompt values passed as CLI flags.
 
 To pass prompt values via API, include them in the request payload:
 
-**Ansible example:**
+**Ansible request body** for `POST /api/project/{project_id}/tasks`:
 
-```bash
-curl -XPOST \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer YOUR_TOKEN' \
-  -d '{
-    "template_id": 123,
-    "limit": "webservers",
-    "tags": "deploy,restart",
-    "skip_tags": "testing"
-  }' \
-  https://your-semaphore.com/api/project/1/tasks
+```json
+{
+  "template_id": 123,
+  "params": {
+    "limit": ["webservers"],
+    "tags": ["deploy", "restart"],
+    "skip_tags": ["testing"],
+    "debug": true,
+    "debug_level": 2,
+    "dry_run": true,
+    "diff": true,
+    "skip_galaxy_install": false
+  }
+}
 ```
 
-**Important**: Prompts must be enabled in the template for the values to be accepted. If you pass prompt values via API without enabling them, those values will be ignored.
+`limit`, `tags` and `skip_tags` belong inside `params` and must be arrays of strings.
+A comma-separated string is not the API shape.
+The executor joins each list into the corresponding tool flag.
+If an override is disabled, the template's value remains effective; an enabled override with an empty array clears that template list.
+Debug and Skip Galaxy respect their template controls; hidden Dry Run/Diff flags are not added.
+
+**Terraform/OpenTofu/Terragrunt request body:**
+
+```json
+{
+  "template_id": 124,
+  "inventory_id": 7,
+  "params": {
+    "plan": true,
+    "destroy": false,
+    "auto_approve": false,
+    "upgrade": false,
+    "reconfigure": false
+  }
+}
+```
+
+`inventory_id` identifies the selected workspace/inventory.
+Common task fields include `git_branch` and `arguments`; `arguments` is a JSON-encoded array string, such as `"[\"--flag\"]"`, and is honored only when template argument overrides are enabled.
+Use normal authentication and project task-start permissions for the endpoint.
 
 <a id="scheduled-tasks"></a>
 
@@ -283,12 +305,10 @@ Configure prompt values in the schedule settings so each scheduled run uses the 
 
 ### Integrations and Webhooks
 
-Integrations can extract values from webhooks and map them to prompts:
-
-**Example**: GitHub webhook triggers deployment
-- Extract branch name from webhook
-- Map to Limit prompt to target specific environment
-- Deploy only to servers matching the branch environment
+Integration extractors can target task parameters (`params`) or environment extra variables.
+Preserve the target parameter type: an Ansible limit/tag extractor must yield an array, while a boolean Terraform parameter needs a boolean.
+An extracted branch string is not automatically converted into a host policy or the top-level `git_branch` field.
+Use the integration's configured task defaults for top-level task fields.
 
 See [Integrations](Integrations) for webhook configuration.
 
@@ -321,19 +341,13 @@ Use prompts for tool-specific CLI options and Survey Variables for custom parame
 
 If templates are triggered via API, document which prompts are available and their expected format:
 
-```markdown
-## API Usage
-
-Enabled prompts:
-- `limit`: Host pattern (optional)
-- `tags`: Comma-separated tag list (optional)
-
-Example:
-POST /api/project/1/tasks
+```json
 {
   "template_id": 123,
-  "limit": "webservers:&production",
-  "tags": "deploy"
+  "params": {
+    "limit": ["webservers:&production"],
+    "tags": ["deploy"]
+  }
 }
 ```
 
@@ -413,7 +427,7 @@ Use Terraform destroy for temporary infrastructure:
 
 **Problem**: Passing prompt values but they don't take effect
 
-**Solution**: Verify the corresponding prompt is enabled in the template settings. Prompts must be explicitly enabled.
+**Solution**: Check the typed `params` shape and the relevant template control. Ansible list overrides/Debug/Skip Galaxy require their controls; Dry Run and Diff are available unless hidden. Terraform Auto Approve also requires the applicable template setting.
 
 <a id="cannot-specify-limit"></a>
 
@@ -436,7 +450,7 @@ Use Terraform destroy for temporary infrastructure:
 **Solution**:
 1. Ensure prompts are enabled in template
 2. Check JSON formatting in request body
-3. Verify field names match exactly (`limit`, not `host_limit`)
+3. Put app fields inside `params` and use arrays for `limit`, `tags` and `skip_tags`
 
 <a id="tags-not-filtering-tasks"></a>
 
@@ -447,7 +461,7 @@ Use Terraform destroy for temporary infrastructure:
 **Solution**:
 1. Verify tasks in playbook have proper tags defined
 2. Check for typos in tag names
-3. Ensure tags are comma-separated without spaces: `deploy,restart` not `deploy, restart`
+3. Add each tag in the form picker, or send `params.tags` as an array such as `["deploy", "restart"]`
 
 <a id="related-documentation"></a>
 

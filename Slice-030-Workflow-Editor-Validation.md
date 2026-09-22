@@ -1,5 +1,7 @@
 <a id="slice-030--workflow-editor-and-validation"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized project user can create, validate, save, reopen, and edit a workflow graph before any execution behavior is enabled.
 
 | Field | Value |

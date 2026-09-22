@@ -19,7 +19,7 @@ It's important to understand the difference between survey variables and prompts
 | **Definition** | Custom fields you create | Predefined template-specific options |
 | **Examples** | Environment name, version number, API endpoint | Ansible: `--limit`, `--tags`<br/>Terraform: workspaces |
 | **Configuration** | Add in template settings with name and type | Enable via checkboxes in template |
-| **Passed as** | Ansible: `--extra-vars`<br/>Terraform: `-var` | Built-in CLI flags |
+| **Passed as** | App-specific extra variables, or process environment when selected | Typed task parameters or built-in options |
 
 **Survey variables** are flexible custom fields you define yourself, while **prompts** are built-in options specific to each template type (like Ansible's `--limit` or `--tags` flags).
 
@@ -63,7 +63,8 @@ Text input field for string values.
 
 ### Integer
 
-Numeric input field for integer values.
+Input field whose task-form validation accepts decimal digits (non-negative whole numbers).
+Form input remains a string; the downstream tool determines its numeric interpretation.
 
 **Use cases**: Port numbers, retry counts, timeouts, resource limits
 
@@ -121,11 +122,13 @@ Password input field where the value is hidden.
 
 You can set an optional default for most variable types. When a user opens the task run dialog, fields are pre-filled with these defaults.
 
-- **String, integer, text, secret**: a single default value
+- **String, integer, text**: a single default value
+- **Secret**: the editor does not provide a default-value field; supply the secret for the run
 - **Enum**: one option from the list
 - **Select**: one or more options from the list
 
-Defaults are useful for schedules and integrations where the same template runs repeatedly with predictable parameters. Users can still change the values before starting a task.
+Defaults prefill the task and schedule forms; users can change them before saving or starting.
+They are not a backend guarantee for unattended starts. API/integration clients should supply the required values explicitly rather than relying on the browser's default initialization.
 
 <a id="pass-variable-as-target"></a>
 
@@ -169,7 +172,7 @@ Survey variables are passed as Ansible extra variables using the `--extra-vars` 
 When running the task, the user enters "2.5.0" in the survey form, and Ansible receives it as:
 
 ```bash
-ansible-playbook playbook.yml --extra-vars "app_version=2.5.0"
+ansible-playbook playbook.yml --extra-vars '{"app_version":"2.5.0"}'
 ```
 
 <a id="terraformopentofu-templates"></a>
@@ -193,10 +196,10 @@ resource "aws_instance" "web" {
 }
 ```
 
-When running the task, the user enters "3" in the survey form, and Terraform receives it as:
+When the user enters "3", the generated planning arguments carry the equivalent of:
 
 ```bash
-terraform apply -var="instance_count=3"
+terraform plan -var="instance_count=3"
 ```
 
 <a id="shellbash-templates"></a>
@@ -240,8 +243,11 @@ done
 Survey variables are passed to the running PowerShell script as command-line arguments:
 
 ```bash
-pwsh your_script.sh var1=val1 var2=val2 ... varN=valN
+powershell -File your_script.ps1 var1=val1 var2=val2 ... varN=valN
 ```
+
+The default executable is `powershell`; for PowerShell Core, configure the application path as `pwsh`, which is also invoked with `-File`.
+See [PowerShell](PowerShell) for execution-host setup.
 
 To parse the arguments, use the following code in the running script:
 
@@ -278,7 +284,7 @@ foreach ($region in $regions) {
 Survey variables are passed to the running Python script as command-line arguments:
 
 ```bash
-python3 your_script.sh var1=val1 var2=val2 ... varN=valN
+python3 your_script.py var1=val1 var2=val2 ... varN=valN
 ```
 
 To parse the argument use following code in the running script:
@@ -324,32 +330,27 @@ When running a task from a template with survey variables:
 4. Click **Run Task**
 
 The task executes with your provided values passed to the playbook or script.
-<!--
 <a id="api-calls"></a>
 
 ### API calls
 
-To pass survey variable values via API:
+Send survey extra values in the task's `environment` field and secret survey values separately in `secret`.
+Both fields contain **JSON-encoded object strings**, not nested JSON objects.
+For example, the request body for `POST /api/project/{project_id}/tasks` is:
 
-**Example API request:**
-
-```bash
-curl -XPOST \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer YOUR_TOKEN' \
-  -d '{
-    "template_id": 123,
-    "environment": {
-      "app_version": "2.5.0",
-      "environment": "production"
-    }
-  }' \
-  https://your-semaphore.com/api/project/1/tasks
+```json
+{
+  "template_id": 123,
+  "environment": "{\"app_version\":\"2.5.0\",\"target_regions\":[\"us-east-1\",\"eu-west-1\"]}"
+}
 ```
 
-Survey variable values are passed in the `environment` object of the request payload.
+Build the request with a JSON library, using `JSON.stringify(values)` for `environment` and `JSON.stringify(secretValues)` for `secret`.
+Keep actual secret values outside saved examples and logs.
+Task creation removes the secret field from the persisted/public task payload and stores its values in a task-bound encrypted secret record for execution.
+A re-run does not recover the old secret from the public task response; supply it again or use a managed secret source.
 
-**Important**: The task runs unattended when triggered via API—no interactive prompt appears. -->
+`required` and integer checks in the survey form guide interactive entry; callers should validate supplied values and downstream code should still validate its inputs.
 
 <a id="scheduled-tasks"></a>
 
@@ -362,7 +363,11 @@ Schedules can include survey variable values to run the same template with diffe
 1. Add survey variables to your template
 2. Create a schedule for that template
 3. In the schedule configuration, define values for your survey variables
-4. Each scheduled run uses those predefined values
+4. Each scheduled run uses those saved non-secret values
+
+The persisted schedule `task_params` structure has no `secret` field.
+Although the shared form can display secret survey inputs, those values are not retained for a scheduled run in this version.
+Use a configured Variable Group secret or runtime secret source for unattended credentials; do not place a secret in the plain `environment` field.
 
 **Example use case**: Run a backup playbook with different retention policies:
 - Daily schedule with `retention_days=7`
@@ -450,7 +455,10 @@ Don't assume survey variable values are always valid. Add validation logic in yo
 
 ### Use secrets for sensitive data
 
-Always use the secret type for sensitive values like API keys, passwords, or tokens. This ensures values are hidden in the UI and logs.
+Use the secret type and the task `secret` input for sensitive per-run values.
+Semaphore masks recognized secret values and avoids returning task-bound survey secrets through the public task payload.
+Do not print secrets from a playbook or script; derived or transformed output is not a safe delivery mechanism.
+For schedules, use managed secret sources as described above.
 
 <a id="combine-with-variable-groups"></a>
 

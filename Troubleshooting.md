@@ -58,25 +58,33 @@ There are two ways:
 
 ## panic: pq: SSL is not enabled on the server
 
-This means that your Postgres doesn't work by SSL.
+This means the PostgreSQL server rejected an SSL connection. It commonly occurs
+when Semaphore connects to a local PostgreSQL instance that was deliberately
+configured without TLS.
 
 <a id="how-to-fix-this-1"></a>
 
 ### How to fix this
 
-Add option `sslmode=disable` to the configuration file:
+For a local, non-TLS PostgreSQL server only, set `sslmode` to `disable`:
 
 ```json
-	"postgres": {
-		"host": "localhost",
-		"user": "postgres",
-		"pass": "pwd",
-		"name": "semaphore",
-		"options": {
-			"sslmode": "disable"
-		}
-	},
+{
+  "postgres": {
+    "host": "127.0.0.1",
+    "user": "semaphore",
+    "pass": "set-through-your-secret-source",
+    "name": "semaphore",
+    "options": {
+      "sslmode": "disable"
+    }
+  }
+}
 ```
+
+Do not disable TLS for a remote, shared, or untrusted network connection. Configure
+PostgreSQL with a trusted server certificate and use the TLS mode required by your
+database driver and deployment policy instead.
 ---
 <a id="fatal-bad-numeric-config-value-0-for-git_terminal_prompt-invalid-unit"></a>
 
@@ -173,12 +181,14 @@ Most likely, you are trying to connect to the LDAP server using an insecure meth
 
 ### How to fix this
 
-Enable TLS in your `config.json` file:
+For the legacy flat LDAP configuration, enable StartTLS with a valid server
+certificate in the trust store:
 
 ```json
-...
-"ldap_needtls": true
-...
+{
+  "ldap_enable": true,
+  "ldap_needtls": true
+}
 ```
 
 ---
@@ -196,10 +206,10 @@ You have the wrong password or `binddn`.
 Use `ldapwhoami` tool and check if your binddn works:
 
 ```bash
-ldapwhoami\
-  -H ldap://ldap.com:389\
-  -D "CN=/your/ldap_binddn/value/in/config/file"\
-  -x\
+ldapwhoami \
+  -H ldaps://ldap.example.com:636 \
+  -D "CN=service-account,OU=Service Accounts,DC=example,DC=com" \
+  -x \
   -W
 ```
 
@@ -225,12 +235,12 @@ almost always a wrong `ldap_searchdn`, less often a wrong `ldap_binddn`.
 Check that the search base exists, using the same credentials Semaphore uses:
 
 ```bash
-ldapsearch\
-  -H ldap://ldap.example.com:389\
-  -D "CN=/your/ldap_binddn/value/in/config/file"\
-  -b "/your/ldap_searchdn/value/in/config/file"\
-  -x\
-  -W\
+ldapsearch \
+  -H ldaps://ldap.example.com:636 \
+  -D "CN=service-account,OU=Service Accounts,DC=example,DC=com" \
+  -b "OU=People,DC=example,DC=com" \
+  -x \
+  -W \
   -s base
 ```
 

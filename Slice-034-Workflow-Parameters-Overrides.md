@@ -1,5 +1,7 @@
 <a id="slice-034--workflow-parameters-and-node-overrides"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A workflow author declares typed run parameters, and an authorized starter supplies values that become an immutable, auditable run snapshot.
 
 | Field | Value |

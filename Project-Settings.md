@@ -1,6 +1,6 @@
 <a id="settings"></a>
 
-The **Settings** tab of the project dashboard is available to project **Owners**. It holds the general project options and the destructive actions.
+The **Settings** tab of the project dashboard is available to users with project update permission, including project **Owners**. Individual governance panels enforce their own permissions. It holds the general project options and the destructive actions.
 
 ![Project settings](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/project-settings-general.webp)
 
@@ -16,6 +16,19 @@ The **Settings** tab of the project dashboard is available to project **Owners**
 | **Allow alerts for this project** | Master switch for notifications. When it is off, no channel sends alerts about tasks of this project, even if the channel is configured on the server. |
 
 **Test alerts** sends a test message through every configured [notification channel](Notifications), so you can verify the server configuration without running a task. **Save** applies the changes.
+
+## Execution governance
+
+The settings page also exposes these panels when their capabilities and your
+permissions allow them:
+
+- [Deployment windows](Deployment-Windows): publish rules, preview target impact,
+  inspect current eligibility, and read decision history.
+- [Policy guardrails](Policy-Guardrails): edit and validate policies, test fixtures,
+  preview impact, publish revisions, and inspect history. Rollback requires its
+  separate permission.
+- [Workflow file artifact retention](Workflow-File-Artifacts#retention-governance):
+  set a project policy that narrows the global retention and size limits.
 
 <a id="danger-zone"></a>
 

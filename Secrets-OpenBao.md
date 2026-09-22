@@ -1,39 +1,60 @@
 <a id="openbao-secret-storage"></a>
 
-Semaphore UI supports [OpenBao](https://openbao.org) as a storage for secrets.
-
-OpenBao is an open-source fork of HashiCorp Vault and is API-compatible with it, so the storage works exactly like the [HashiCorp Vault storage](Secrets-Hashicorp-Vault).
-
-You can provide the following options:
-- **Server URL** — address of your OpenBao server.
-- **Mount** — the KV v2 secrets engine mount path (`secret` by default).
-- **Namespace** — OpenBao namespace (v2.3+), optional.
-- **Token** — authentication token. The token can be:
-    - Stored in the database.
-    - Provided via an environment variable.
-    - Provided via a file.
-> **Warning**
->
-> When the token comes from a **file**, that file must be **inside** the secrets directory Semaphore uses. Configure that directory using `dirs.secrets` or the `SEMAPHORE_SECRETS_PATH` environment variable. The legacy top-level `secrets_path` option is still accepted for older configs. If none are set, the default is `/tmp/semaphore`. See [Secrets directory](Configuration-File#secrets-directory) for precedence details.
-
-The storage can work in read-only mode.
+Semaphore EX uses OpenBao as a **runtime secret provider** for KV v2.
+Semaphore stores a reference to one named field and reads its value when preparing a task that needs it.
+It does not import a remote folder into the Key Store or retain resolved KV values as local secret copies.
+An optional, separate [outbound synchronization](Secret-Synchronization) writes explicitly selected local Semaphore keys to OpenBao.
 
 <a id="how-to-use"></a>
 
-## How to use
+## Configure the provider
 
-1. In your project, open **Key Store** → **Storages** and create a new **OpenBao** storage (URL, mount path, and token).
-2. When creating or editing a key in the Key Store, select your OpenBao storage as the storage type.
-3. Provide the secret path in OpenBao where the credential should be stored.
+1. Open **Key Store → Storages** in the project and create a storage of type **OpenBao**.
+2. Set the server URL, KV v2 mount and optional namespace. Use HTTPS outside local loopback testing; configure a private CA when needed.
+3. Select token, AppRole or Kubernetes authentication, then choose its credential source:
+   **Store in DB** stores the entered value through access-key encryption; **From ENV** stores an environment-variable name; **From File** stores an
+   absolute file path inside Semaphore's configured secrets directory. Storage reads
+   never return the resolved value.
+4. Keep **Read-only runtime resolution (recommended)** selected unless you explicitly need outbound writes.
+5. Save and use **Test connection**. A successful token self-lookup confirms authentication; a task still needs read permission on its actual secret path.
 
-<a id="syncing-secrets"></a>
+The default mount is `secret`. AppRole additionally needs a role ID and secret ID; Kubernetes authentication needs a role and service-account JWT.
+See [authentication and provider settings](Runtime-Secrets#authentication) for API fields and token renewal behavior.
 
-## Syncing secrets
+## Reference a secret
 
-Secrets stored in OpenBao can be automatically imported into the Key Store and kept in sync, the same way as with other external storages. See [Syncing secrets from remote storages](Secret-Synchronization).
+Create or edit a key, choose the configured provider, and enter:
+
+| Field | Meaning |
+|---|---|
+| Storage | The provider configured in this project |
+| Mount | KV v2 engine mount, for example `secret` |
+| Path | Relative secret path, for example `applications/deploy` |
+| Field | One string-valued field, for example `token` |
+| Version | Optional KV v2 version; zero or omitted uses the latest |
+
+Do not enter the secret value alongside a provider reference.
+For a plain secret use a string-valued field; SSH and login/password credentials use the corresponding JSON credential representation inside that field, as described in [Environment and file secrets](Environment-and-File-Secrets).
+The reference is stored; the task resolves the value through the normal credential preparation path.
+A missing field, permission failure or provider outage prevents tasks that need that reference from proceeding.
+There is no fallback to a synchronized local copy.
 
 <a id="variable-groups"></a>
 
 ## Variable Groups
 
-OpenBao can also be used as a storage for [Variable Groups](Variable-Groups). When editing a variable group, select your OpenBao storage as the storage type and specify the path of the folder where secrets will be stored.
+A [Variable Group](Variable-Groups#runtime-secret-references) can contain individual provider-backed secret references configured through the environment API with the same mount/path/field/version coordinates.
+The published Variable Group UI does not expose these per-secret provider controls. Configure each reference explicitly through the API; selecting a remote folder does not import its contents.
+
+<a id="syncing-secrets"></a>
+
+## Optional outbound synchronization
+
+Choose **Outbound managed synchronization** only to write local Semaphore keys into selected remote fields.
+Runtime references continue to resolve from OpenBao; enabling this mode does not cache their values.
+Follow [Secret synchronization](Secret-Synchronization) for mappings, conflicts and history.
+
+## API and implementation details
+
+Use storage type `openbao` with `POST /api/project/{project_id}/secret_storages`.
+See [Runtime secrets](Runtime-Secrets) for complete configuration, reference payloads, lifecycle controls and error categories.

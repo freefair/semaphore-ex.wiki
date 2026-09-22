@@ -45,7 +45,7 @@ Semaphore moves the run to a shared server and adds the parts that were missing:
   read pipeline YAML.
 
 Semaphore is self-hosted. There is no SaaS version: you run the binary or container on
-your own infrastructure, and your secrets never leave it.
+your own infrastructure. Tasks receive the credentials they need and may contact external providers, managed systems and configured notification services.
 
 <a id="what-it-runs"></a>
 

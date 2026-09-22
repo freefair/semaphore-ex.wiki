@@ -1,5 +1,7 @@
 <a id="slice-062--server-generated-ssh-keys"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 An authorized user can ask Semaphore to generate an SSH credential and copy its public OpenSSH key without ever receiving the stored private key back.
 
 | Field | Value |

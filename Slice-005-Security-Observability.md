@@ -1,5 +1,7 @@
 <a id="slice-005--enhanced-features-inherit-security-and-observability-guards"></a>
 
+> **Engineering record:** This page preserves the scope and acceptance criteria of an implementation slice. Use [Product capabilities](Product-Capabilities) and the linked current guides for supported behavior and setup.
+
 A denied enhanced action produces a redacted audit event and measurable result without leaking secrets through logs, metrics, traces, or errors.
 
 | Field | Value |

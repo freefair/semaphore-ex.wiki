@@ -66,7 +66,7 @@ The API refuses to reset the last recoverable administrator while that administr
 The host-local command remains available when no web session can be recovered:
 
 ```bash
-semaphore user totp disable --login <login>
+semaphore user totp disable --login '<login>'
 ```
 
 The command deletes the enrollment and revokes every session in one transaction.
