@@ -48,7 +48,7 @@ This verifies basic connectivity using WinRM + Kerberos.
 
 <a id="semaphore-ui-host-requirements"></a>
 
-## Semaphore UI host requirements
+## Semaphore EX host requirements
 
 On the Semaphore host, install the following packages:
 

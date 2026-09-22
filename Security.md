@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Security is a top priority in Semaphore UI. Whether you're automating critical infrastructure tasks or managing team access to sensitive systems, Semaphore UI is designed to provide robust, secure operations out of the box. This section outlines how Semaphore handles security and what you should consider when deploying it in production.
+Security is a top priority in Semaphore EX. Whether you're automating critical infrastructure tasks or managing team access to sensitive systems, Semaphore EX is designed to provide robust, secure operations out of the box. This section outlines how Semaphore handles security and what you should consider when deploying it in production.
 
 <a id="authentication--authorization"></a>
 
@@ -102,7 +102,7 @@ To ensure Semaphore is securely deployed:
     }
     ```
 
-- **Run behind a firewall**<br />Limit access to the Semaphore UI and database to only trusted IPs.
+- **Run behind a firewall**<br />Limit access to the Semaphore EX and database to only trusted IPs.
 
 - **Database security**<br />Use strong passwords and restrict database access to Semaphore only.
 

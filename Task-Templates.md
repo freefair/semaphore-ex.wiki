@@ -170,10 +170,10 @@ By default, tasks from the same template execute sequentially. To allow concurre
 
 ## Executor image (Docker and Kubernetes runners)
 
-When a project runner uses the **Docker** or **Kubernetes** executor, each task normally runs in the default job image configured on the runner (for example `semaphoreui/job:latest`). You can override that image per template.
+When a project runner uses the **Docker** or **Kubernetes** executor, each task normally runs in the default job image configured on the runner (for example `registry.example.com/automation/job:approved`). You can override that image per template.
 
 1. Open the template settings
-2. Set **Executor image** to the container image reference (for example `my-registry/ansible:2.16` or `semaphoreui/job:latest`)
+2. Set **Executor image** to the container image reference (for example `my-registry/ansible:2.16` or `registry.example.com/automation/job:approved`)
 3. Save the template
 
 **Behavior**:

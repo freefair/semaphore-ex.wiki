@@ -1,6 +1,6 @@
 <a id="terraformopentofu"></a>
 
-Using Semaphore UI you can run Terraform code. To do this, you need to create a **Terraform Code Template**.
+Using Semaphore EX you can run Terraform code. To do this, you need to create a **Terraform Code Template**.
 
 1. Go to **Task Templates** section and click the **New Template** button.
 2. Select **Terraform** as the app type.

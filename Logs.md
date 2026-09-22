@@ -302,4 +302,4 @@ Failed deliveries remain in history instead of disappearing after three attempts
 - **Activity and tasks log:** Tracks all user actions. Optionally, Semaphore EX can write these to a file.
 - **Task history:** Stores real-time and historical task execution logs. Retention is configurable per template.
 
-Following these guidelines ensures you have proper visibility into Semaphore UI operations while controlling storage usage and log retention.
+Following these guidelines ensures you have proper visibility into Semaphore EX operations while controlling storage usage and log retention.

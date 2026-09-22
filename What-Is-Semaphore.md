@@ -1,6 +1,7 @@
 <a id="what-is-semaphore"></a>
 
-Semaphore UI is a self-hosted web interface and REST API for running automation that
+Semaphore EX is a full-featured fork of Semaphore UI with further development.
+It provides a self-hosted web interface and REST API for running automation that
 you already have. You point it at a Git repository holding your Ansible playbooks,
 Terraform configurations, or shell scripts, tell it which credentials and hosts to
 use, and it becomes the one place where your team runs that automation, stores the

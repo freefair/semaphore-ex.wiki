@@ -1,42 +1,46 @@
 <a id="kubernetes-helm-chart"></a>
 
-Semaphore EX publishes server and runner container images, but this repository does not publish an EX-specific Helm chart.
-The [upstream chart](https://artifacthub.io/packages/helm/semaphoreui/semaphore) is an external deployment option whose defaults select upstream Semaphore.
-Override its image explicitly and review the rendered resources for your environment.
+Run Semaphore EX on Kubernetes using the EX container images and deployment definitions maintained for your cluster.
+The product repository and release pipeline do not currently provide a Semaphore EX Helm chart.
+There is therefore no EX chart repository or supported `helm install` command to copy from this guide.
 
-## Inspect and configure
+## Container images
 
-```bash
-helm repo add semaphoreui https://semaphoreui.github.io/charts
-helm repo update
-helm show chart semaphoreui/semaphore
-helm show values semaphoreui/semaphore > values.yaml
-```
+| Component | Image |
+|---|---|
+| Server | `ghcr.io/freefair/semaphore-ex` |
+| Remote runner | `ghcr.io/freefair/semaphore-ex-runner` |
 
-Pin the chart version you reviewed with `--version <chart-version>` on subsequent commands.
-In the reviewed chart, the image keys are `image.repository` and `image.tag`:
+Pin the chosen EX release tag, for example `v2.20.0-ex.2.1`, instead of relying on a changing `latest` tag.
+Use [Semaphore EX releases](https://github.com/freefair/semaphore-ex/releases) to select a release.
+The server and runner are separate workloads with different startup configuration.
 
-```yaml
-image:
-  repository: ghcr.io/freefair/semaphore-ex
-  tag: v2.20.0-ex.2.1
-```
+## Deployment requirements
 
-This is an image override, not a complete production values file.
-Configure database connectivity, persistent volumes, the public URL and ingress/TLS before installation.
-The inspected upstream values default to `database.type: bolt`, which Semaphore EX rejects. Select a supported database and verify the rendered configuration; for an external PostgreSQL or MySQL database, use `database.type: postgres` or `database.type: mysql` and provide its connection settings and credential Secret. Changing only the image is insufficient.
-Use the chart's existing-Secret references for credentials; `secrets.existingSecret` supplies the cookie and access-key encryption material using the configured key names.
-Keep credentials outside versioned values files.
-The chart's `appVersion` is upstream metadata and does not identify the selected EX image.
+Your Deployment or Helm templates must provide:
 
-## Render, apply and verify
+- A supported database: PostgreSQL, MySQL/MariaDB, or SQLite for a single server. BoltDB is not supported.
+- Persistent database data and server configuration. The server image uses `/var/lib/semaphore` for its default data directory and `/etc/semaphore` for generated configuration.
+- Stable encryption and cookie keys supplied through Kubernetes Secret references. Back them up alongside the database.
+- Database and first-administrator configuration as described in [Docker installation](Docker-Installation) and [container bootstrap settings](Configuration-Schemas#container-bootstrap-settings).
+- A Service for the configured HTTP port, normally `3000`, and ingress/TLS with WebSocket forwarding.
+- An appropriate public `web_host`, writable task directories, and network access to the database, repositories and managed systems.
 
-Render with `helm template` using your chosen chart version and values before running `helm upgrade --install`.
-Review the resulting image, mounts and Secret references without printing secret contents.
-For multiple server replicas, configure [High availability](High-Availability); increasing a replica count alone does not enable it.
+For a single-server SQLite deployment, avoid simultaneous old and new server Pods sharing the database during replacement.
+For multiple server replicas, configure [High availability](High-Availability) with shared SQL, Redis and consistent configuration first. A replica count alone does not enable HA.
 
-After installation, verify rollout/readiness, sign in, and inspect authenticated `/api/info` for `edition: enhanced` and the expected version/source revision.
-Confirm the configured database, persistence and a non-destructive task work in your cluster.
+## Helm
 
-Installing the server on Kubernetes is separate from using the [Kubernetes executor](Kubernetes-Executor), which creates Pods for task execution.
-Remote EX runners use `ghcr.io/freefair/semaphore-ex-runner` and their own [registration and configuration](Runners).
+You can maintain your own chart around the EX container contract above.
+Inspect its rendered images, environment, Secret references, storage and rollout strategy before deploying.
+A third-party chart or an image override is not an EX-maintained installation contract.
+This guide does not claim that an external chart's defaults are compatible with EX.
+
+## Verify the deployment
+
+Check the workload rollout and server logs, sign in, and inspect authenticated `GET /api/info` for the expected version and source revision.
+The full-product compatibility field is `edition: enhanced`.
+Verify persistence across a controlled Pod replacement and run a non-destructive task suited to your environment.
+
+Running the server on Kubernetes is separate from using the [Kubernetes executor](Kubernetes-Executor), which creates Pods for individual tasks.
+Configure remote runners using [Runner setup](Runners).

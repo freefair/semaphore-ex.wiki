@@ -1,7 +1,7 @@
 <a id="binary-file"></a>
 
 Install **Semaphore EX** from the [fork releases](https://github.com/freefair/semaphore-ex/releases).
-Upstream `semaphoreui/semaphore` downloads are a different product build.
+Use the EX release assets named below to obtain this product.
 Release assets use the prefix `semaphore-ex_`; the executable inside is still named `semaphore`.
 
 ## Download and verify

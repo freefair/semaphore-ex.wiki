@@ -50,7 +50,7 @@
 - [Binary file](Binary-Installation)
 - [Cloud deployment](Cloud-Deployment)
 - [Docker](Docker-Installation)
-- [Kubernetes (Helm chart)](Kubernetes-Installation)
+- [Kubernetes deployment](Kubernetes-Installation)
 - [Package manager](Package-Installation)
 - [Snap (deprecated)](Snap-Installation)
 - [Installation](Installation)

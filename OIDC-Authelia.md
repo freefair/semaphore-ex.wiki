@@ -34,7 +34,7 @@ identity_providers:
 
 <a id="semaphore-ui-configuration"></a>
 
-## Semaphore UI configuration
+## Semaphore EX configuration
 
 ```json title="config.json"
 {

@@ -18,4 +18,4 @@
 }
 ```
 
-Tutorial in Semaphore UI blog: [GitLab authentication in Semaphore UI](OpenID-Connect).
+See [OpenID Connect in Semaphore EX](OpenID-Connect) for the authentication flow and configuration contract.

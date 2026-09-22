@@ -28,20 +28,9 @@ https://semaphore.example.com/api/auth/oidc/okta/login
 ```
 
 <a id="related-github-issues"></a>
-
-## Related GitHub Issues
-
-* [#1434](https://github.com/semaphoreui/semaphore/issues/1434) — Help with OIDC Azure AD configuration/debugging
-* [#1864](https://github.com/semaphoreui/semaphore/issues/1864) — v2.9.56 breaks oidc auth with keycloak
-* [#1329](https://github.com/semaphoreui/semaphore/issues/1329) — testing oidc_providers
-
-[Explore all Okta-related issues →](https://github.com/semaphoreui/semaphore/issues?q=is%3Aissue%20okta)
-
 <a id="related-github-discussions"></a>
 
-## Related GitHub Discussions
+## Troubleshooting and support
 
-* [#2822](https://github.com/semaphoreui/semaphore/discussions/2822) — When setting up GitHub OpenID, parsing is not possible except for Email
-* [#1030](https://github.com/semaphoreui/semaphore/discussions/1030) &mdash; SAML support?
-
-[Explore all Okta-related discussions →](https://github.com/semaphoreui/semaphore/discussions?discussions_q=okta)
+Check the [EX OpenID Connect guide](OpenID-Connect) for callback paths, claims and supported flows.
+Report product problems in the [Semaphore EX issue tracker](https://github.com/freefair/semaphore-ex/issues), including your EX version and redacted configuration.

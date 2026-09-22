@@ -1,43 +1,23 @@
 <a id="get-started"></a>
 
-Semaphore UI is a web interface and API for running repeatable automation with Ansible, Terraform/OpenTofu, Bash, PowerShell, and Python. It brings together automation stored in Git, credentials, variables, schedules, workflows, and execution environments, then keeps the status and log for every run.
+Semaphore EX is a full-featured fork of Semaphore UI with further development.
+This guide uses Semaphore EX and a small playbook in your own Git repository to verify a first task.
+It requires no external demo project, role download or public ping target.
 
-This guide uses Ansible for the first working example. Use a playbook from your own repository, or follow the reproducible example shown in the screenshots with the public [`semaphoreui/semaphore-demo`](https://github.com/semaphoreui/semaphore-demo) repository.
+<a id="1-install-semaphore"></a>
 
-  [Video walkthrough](https://www.youtube-nocookie.com/embed/LVKwud2Wno4)
+<a id="native-package"></a>
 
-## 1. Install Semaphore
+<a id="docker-compose"></a>
 
-Choose the installation method that matches where Semaphore will run. Each method is shown below as a separate section.
+<a id="binary-archive"></a>
 
-### Native package
+<a id="kubernetes-with-helm"></a>
 
-Use a published EX release and [verify its signed checksums](Binary-Installation#download-and-verify) before installing. These commands use `v2.20.0-ex.2.1`.
+## 1. Install Semaphore EX
 
-For Debian or Ubuntu on `amd64`:
-
-```bash
-wget https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
-sudo apt install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.deb
-```
-
-For RHEL, Fedora, Rocky Linux, or AlmaLinux on `amd64`:
-
-```bash
-curl -LO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
-sudo dnf install ./semaphore-ex_2.20.0-ex.2.1_linux_amd64.rpm
-```
-
-Configure the database and first administrator, then start Semaphore with the generated configuration:
-
-```bash
-semaphore setup --config ./config.json
-semaphore server --config ./config.json
-```
-
-For a local evaluation, choose SQLite, accept or set the database and playbook paths, enter the public URL, and create the first administrator when prompted.
-
-### Docker Compose
+Use an [EX package](Package-Installation), [EX binary](Binary-Installation), or the container example below.
+For Kubernetes deployments, read [Kubernetes installation](Kubernetes-Installation); this project does not publish an EX Helm chart.
 
 Create `compose.yaml`:
 
@@ -56,375 +36,161 @@ services:
       SEMAPHORE_DB_PATH: /var/lib/semaphore
       SEMAPHORE_ADMIN: admin
       SEMAPHORE_ADMIN_NAME: Admin
-      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      SEMAPHORE_ADMIN_EMAIL: semaphore@example.com
       SEMAPHORE_ADMIN_PASSWORD: ${SEMAPHORE_ADMIN_PASSWORD:?Set an administrator password}
       SEMAPHORE_ACCESS_KEY_ENCRYPTION: ${SEMAPHORE_ACCESS_KEY_ENCRYPTION:?Set an encryption key}
-
 volumes:
   semaphore-data:
   semaphore-config:
 ```
 
-Generate an encryption key, then put it and a strong administrator password in a `.env` file beside `compose.yaml`:
-
-```bash
-openssl rand -base64 32
-```
-
-```dotenv
-SEMAPHORE_ADMIN_PASSWORD=replace-with-a-long-password
-SEMAPHORE_ACCESS_KEY_ENCRYPTION=paste-the-generated-key-here
-```
-
-Keep `.env` out of version control and start the container:
+The tag is a pinned EX release example. Select your intended version from [EX releases](https://github.com/freefair/semaphore-ex/releases).
+Provide a strong `SEMAPHORE_ADMIN_PASSWORD` and a stable base64-encoded 32-byte `SEMAPHORE_ACCESS_KEY_ENCRYPTION` through your environment or a local, untracked `.env` file.
+Generate an encryption key with `openssl rand -base64 32`; retain it for subsequent starts and backups.
+Do not commit either secret to Git.
 
 ```bash
 docker compose up -d
-docker compose logs -f semaphore
+docker compose logs semaphore
 ```
 
-### Binary archive
+The data and configuration volumes preserve the database and generated configuration when the container is recreated.
+The loopback port binding is for local access; use [TLS and a reverse proxy](Reverse-Proxy) for remote users.
+See [Docker installation](Docker-Installation) for external databases and additional dependencies.
 
-Download the archive for your operating system and CPU architecture from [GitHub Releases](https://github.com/freefair/semaphore-ex/releases). Verify its [signed checksums](Binary-Installation#download-and-verify) before extracting or running the executable. Linux `amd64` example:
+<a id="2-sign-in"></a>
 
-```bash
-curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.0-ex.2.1/semaphore-ex_2.20.0-ex.2.1_linux_amd64.tar.gz
-# Verify the archive against its signed checksum file before continuing.
-tar -xzf semaphore-ex_2.20.0-ex.2.1_linux_amd64.tar.gz
-./semaphore setup --config ./config.json
-./semaphore server --config ./config.json
+<a id="3-create-a-project"></a>
+
+<a id="4-understand-the-core-concepts"></a>
+
+## 2. Sign in and create a project
+
+1. Open [http://localhost:3000](http://localhost:3000).
+2. Sign in as `admin` using the password supplied above.
+3. Create a project named `Getting started`. Leave the demo-project option off.
+
+A project holds the repositories, keys, inventories, variables and templates used by its tasks.
+The first run below uses the local execution environment; that is the server unless your configuration selects a runner.
+Git, Python and Ansible must be available on that execution host. The EX server image supplies the tools used by this example.
+
+<a id="5-connect-the-repository"></a>
+
+<a id="review-the-playbook-in-git"></a>
+
+## 3. Prepare and connect your repository
+
+Create a Git repository in your own Git service, or use an existing automation repository.
+Add this file at its root as `get-started.yml`, then commit and push it to the branch you intend to use:
+
+```yaml
+- name: Verify Semaphore EX execution
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Verify the local Ansible connection
+      ansible.builtin.ping:
 ```
 
-For a local evaluation, choose SQLite, accept or set the database and playbook paths, enter the public URL, and create the first administrator when prompted.
+This module checks Ansible's execution connection and Python; it does not send an ICMP ping to an external host.
+The example requires no Galaxy roles or collections.
 
-Choose a `darwin` archive for macOS or a `.zip` for Windows. The Ansible walkthrough later in this guide still needs a Linux, macOS, WSL, container, or Linux runner execution environment with Ansible installed.
+In Semaphore EX, open **Repositories → New Repository**:
 
-### Kubernetes with Helm
+| Field | Value |
+|---|---|
+| Name | `Getting started` |
+| URL or path | Your repository's clone URL, such as `https://git.example.com/team/automation.git` |
+| Branch / Tag | The actual branch containing `get-started.yml` |
+| Access Key | A suitable [Key Store](Key-Store) credential, or `None` for a public repository |
 
-The upstream Helm chart defaults to the upstream image. Override its image repository and tag explicitly to run Semaphore EX; its `appVersion` does not select the EX version.
-Follow [Kubernetes installation](Kubernetes-Installation) to inspect chart values, configure persistence and secret references, and render the manifest before applying it.
+The example URL is a placeholder; replace it with your own reachable repository.
+Save the Repository. It is cloned or updated on the execution host when the task runs.
 
-Use the [local configuration guide](Configuration-File) for configuration examples and startup commands.
+<a id="6-add-an-ssh-key-for-a-remote-managed-host"></a>
 
-<details>
-<summary>Not sure which installation method to choose?</summary>
+<a id="7-create-the-ansible-inventory"></a>
 
-| Installation method | Choose it for | Detailed guide |
-| --- | --- | --- |
-| **Native package** | A supported Linux server | [Package manager installation](Package-Installation) |
-| **Docker Compose** | A quick isolated setup or container host | [Docker installation](Docker-Installation) |
-| **Binary archive** | macOS, Windows, FreeBSD, or Linux without a suitable package | [Binary installation](Binary-Installation) |
-| **Kubernetes with Helm** | An existing Kubernetes cluster | [Kubernetes installation](Kubernetes-Installation) |
+## 4. Create a local inventory
 
-The detailed guides cover production databases, services, secrets, storage, ingress, and upgrades.
-
-</details>
-
-For this Ansible walkthrough, `git --version` and `ansible-playbook --version` must work on the Semaphore server or runner. If either command is unavailable there, install [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html) before continuing.
-
-> **Production installation**
->
-> Before using Semaphore in production, review [Configuration](Configuration), [Security](Security), [Runners](Runners), [High availability](High-Availability), and [Upgrading](Upgrading).
-
-## 2. Sign in
-
-1. Open Semaphore in a browser. A local installation normally uses [http://localhost:3000](http://localhost:3000).
-2. Enter the administrator login and password created by `semaphore setup` or the Docker administrator variables.
-3. Select **Sign In**.
-
-![Semaphore sign-in screen](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/sign-in.jpg)
-
-Use the administrator account for the first setup because it can create projects and users. Regular users sign in on the same page after an administrator creates their account and grants project access. See [User management](Manage-Users).
-
-## 3. Create a project
-
-After you sign in to an empty Semaphore instance, the **New Project** page opens automatically. If projects already exist, open the project selector and select **New Project...**. Complete the form:
-
-| Field | What to enter |
-| --- | --- |
-| **Project Name** | A recognizable workspace name, for example `Production infrastructure` or your application name. |
-| **Max number of parallel tasks** | Optional. Limits simultaneous tasks in this project; leave it empty to use the server limit. |
-| **Telegram Chat ID** | Optional. Used when Telegram notifications are configured for the project. |
-| **Allow alerts for this project** | Optional. Enables configured project notifications. |
-Select **Create**.
-
-Do not select **Create Demo Project**: it adds sample resources, while this guide builds a clean project. When you create another project later, the same option appears as a **Demo** switch in the New Project dialog.
-
-![Empty New Project form with all available fields](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/new-project-empty.jpg)
-
-The new project opens with sections for **Task Templates**, **Workflows**, **Schedule**, **Inventory**, **Variable Groups**, **Key Store**, and **Repositories**. See [Projects](Projects) for project settings, team access, activity, and history.
-
-<details>
-<summary>Watch this step</summary>
-
-![Creating the first project on an empty Semaphore instance](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/create-first-project.gif)
-
-</details>
-
-## 4. Understand the core concepts
-
-The new project opens on an empty Dashboard. The sidebar is the main navigation for this project:
-
-![Clean Semaphore project interface before resources and tasks are added](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/after-sign-in.jpg)
-
-- **Dashboard** shows run history, statistics, activity, and project settings.
-- **Task Templates**, **Workflows**, and **Schedule** define what runs and when.
-- **Repositories**, **Inventory**, **Variable Groups**, and **Key Store** provide code, targets, variables, and credentials.
-- **Integrations**, **Team**, and **Runners** connect external systems, users, and execution hosts.
-
-The diagram shows how these resources produce a run:
-
-  ![How Semaphore resources and triggers become a task run](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/core-concepts.svg)
-
-A UI action, API request, or schedule can start a **Task Template** directly or start a **Workflow** that uses task templates. Semaphore creates a task run—shown as a **Task** in the UI—and sends it to the Semaphore server or an eligible remote runner. For Ansible, that execution host runs `ansible-playbook`; the Inventory lists the systems Ansible manages.
-
-| Concept | What it does |
-| --- | --- |
-| [**Project**](Projects) | An isolated workspace containing automation resources, permissions, and run history. |
-| [**Repository**](Repositories) | Points to the Git branch or tag containing the automation files used by a task. |
-| [**Key Store**](Key-Store) | Stores reusable SSH keys, login credentials, tokens, and Ansible Vault passwords outside Git and task input. |
-| [**Inventory**](Inventory) | Tells Ansible which hosts and groups to manage and which credentials to use. |
-| [**Variable Group**](Variable-Groups) | Stores reusable Ansible variables, environment variables, and secrets for one or more templates. |
-| [**Task Template**](Task-Templates) | Saves what to run: automation type, file, repository, inventory, variables, prompts, and execution options. |
-| [**Task (task run)**](Tasks) | One execution, with its own inputs, status, timestamps, log, details, and result. |
-| **Workflow** | Connects task templates into a multi-step path with success, failure, approval, and note branches. |
-| [**Schedule**](Schedules) | Starts a task template or workflow once or repeatedly from a cron expression. |
-| [**Runner**](Runners) | Runs queued tasks outside the main Semaphore server, for example in another network or security boundary. |
-
-## 5. Connect the repository
-
-A Repository connects Semaphore to automation stored in Git; Semaphore does not store the playbook itself. Connect your own repository, or use the public demo values below to follow the example exactly. [Integrations](Integrations) are a separate feature for starting automation from GitHub, GitLab, or another webhook source.
-
-1. Open **Repositories** and select **New Repository**.
-2. Enter your repository name, URL, branch, and credential. If you are following the public demo, use:
-
-   | Field | Value |
-   | --- | --- |
-   | **Name** | `Demo` |
-   | **URL or path** | `https://github.com/semaphoreui/semaphore-demo.git` |
-   | **Branch / Tag** | `main` |
-   | **Access Key** | `None` because this repository is public |
-
-3. Select **Create**.
-
-![Repository form filled with the public Semaphore demo repository](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/repository-settings.jpg)
-
-Your repository should now appear in the list. Semaphore clones or updates it on the execution host when a task starts, not when you create the Repository record. The screenshot shows the demo values used in this guide.
-
-![Connected Demo repository in the project repository list](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/connected-repository.jpg)
-
-For a private repository, select a suitable Key Store credential instead of `None`. See [Repositories](Repositories) for local paths, HTTPS, SSH, branches, credentials, and requirements files.
-
-## 6. Add an SSH key for a remote managed host
-
-This SSH credential lets Ansible connect from the Semaphore server or runner to a remote host in the Inventory. If you are following the `localhost` demo, no SSH key is needed; continue to step 7.
-
-The demo uses `localhost` with `ansible_connection=local`, so it does not open an SSH connection. When your own playbook manages a remote host, add its key:
-
-1. Add the public half of the key to `~/.ssh/authorized_keys` on the managed host.
-2. Open **Key Store** and select **New Key**.
-3. Enter a recognizable name, for example `Production hosts`, keep **Local** selected, and choose **SSH Key**.
-4. Enter the account Ansible should use on the host, for example `ubuntu` or `ec2-user`.
-5. Paste the complete private key, including its `BEGIN` and `END` lines, and add the passphrase when required.
-6. Select **Create**. In the next step, choose this key under **Inventory → User Credentials**.
-
-![New SSH Key form for the account used on managed hosts](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/add-managed-host-ssh-key.jpg)
-
-The screenshot contains a placeholder, not a working secret. Never publish a private key in documentation, screenshots, task arguments, or source control.
-
-Semaphore can store secrets locally or use external secret-storage integrations such as [HashiCorp Vault](Secrets-Hashicorp-Vault) and [Devolutions Server](Secrets-Devolutions-Server). See [Key Store](Key-Store) for all supported credential types and storage options.
-
-## 7. Create the Ansible inventory
-
-Every Ansible task needs an inventory. For a first local run, add a file such as `inventory.ini` to your repository:
+Open **Inventory → New Inventory**, name it `Local`, and choose a static Ansible inventory.
+Enter:
 
 ```ini
 [local]
 localhost ansible_connection=local
 ```
 
-Here, `localhost` means the execution host—the Semaphore server, container, or runner—not necessarily the computer where your browser is open. `ansible_connection=local` tells Ansible not to use SSH. The demo repository uses the equivalent file `invs/prod/hosts` with a group named `site`.
+No SSH credential is needed for this connection. Save the inventory.
+`localhost` means the task's execution host or job container, not your browser's computer.
+For later tasks that manage remote hosts, use [Inventory](Inventory) and the appropriate SSH credential instead.
 
-If you created `inventory.ini` in your own repository, commit and push it to the branch connected to Semaphore before continuing.
+<a id="8-add-a-variable-group-optional"></a>
 
-1. Open **Inventory** and select **New Inventory → Ansible Inventory**.
-2. Enter values that match your inventory. For example:
+<a id="9-create-the-ansible-task-template"></a>
 
-   | Field | Value |
-   | --- | --- |
-   | **Name** | `Local` (`Prod` in the demo) |
-   | **User Credentials** | `None` for `localhost`; use your host SSH credential for a remote inventory |
-   | **Type** | `File` |
-   | **Path to Inventory file** | `inventory.ini` (`invs/prod/hosts` in the demo) |
+<a id="configure-the-template"></a>
 
-3. Leave **Runner tag**, **Sudo Credentials**, and **Repository** empty, then select **Create**.
+## 5. Create the task template
 
-![Ansible file inventory configured with the demo repository values](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-inventory-settings.jpg)
+Open **Task Templates → New template → Ansible Playbook**.
+If Ansible is not offered, enable it under **New template → Applications** first.
+Keep the **Task** type selected and enter:
 
-Leaving **Repository** empty means Semaphore resolves this relative inventory path from the Repository selected in the Task Template. Select a Repository here only when the inventory lives elsewhere. For a remote host, use the SSH key from step 6 as **User Credentials**.
+| Field | Value |
+|---|---|
+| Name | `First EX task` |
+| Repository | `Getting started` |
+| Path to playbook file | `get-started.yml` |
+| Inventory | `Local` |
+| Variable Groups | Leave empty for this example |
+| Runner tag | Leave empty unless your deployment explicitly requires a runner |
 
-See [Inventory](Inventory) for static, file-based, and dynamic inventories.
+Enable **Skip Galaxy install** for this playbook and save the template.
+[Variable Groups](Variable-Groups), [survey variables](Survey-Variables) and [prompts](Prompts) can be added when your automation needs inputs.
 
-## 8. Add a Variable Group (optional)
+<a id="10-run-the-template-and-inspect-the-task"></a>
 
-A **Variable Group** is a reusable set of values that you can attach to one or more Task Templates. Use **Extra variables** for Ansible variables, **Environment variables** for values exported to the process, and **Secrets** for sensitive values that should be encrypted and masked. This keeps environment-specific configuration out of the playbook and avoids entering the same values in every template.
+<a id="log"></a>
 
-The first task works without a Variable Group. As an example, create one that sets `ansible_python_interpreter=auto_silent`; Ansible will still discover Python automatically but will not print its informational discovery warning.
+<a id="details-and-summary"></a>
 
-1. Open **Variable Groups** and select **New Group**.
-2. Set **Group Name** to a descriptive name, for example `Ansible defaults`.
-3. Under **Variables → Extra variables**, keep **Table** selected and select **+**.
-4. Enter:
+<a id="find-previous-runs"></a>
 
-   | Name | Type | Value |
-   | --- | --- | --- |
-   | `ansible_python_interpreter` | `String` | `auto_silent` |
+## 6. Run and verify
 
-5. Select **Save**.
+1. Open the template and select **Run**.
+2. Leave **Dry Run** and **Diff** off.
+3. Review the selected execution and start the task.
+4. Open **Log** and read the final `PLAY RECAP`.
 
-![Variable Group configured in the table editor](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/variable-group-table.jpg)
+The expected result for `localhost` is `unreachable=0` and `failed=0` with task status **Success**.
+**Details** records the Git revision, user and timing; **Summary** provides the available Ansible result breakdown.
+The template's task history retains each run separately.
 
-See [Variable Groups](Variable-Groups) for precedence rules and secret-storage options.
+| Failure | Check |
+|---|---|
+| Repository clone fails | URL, branch, credential and network access from the execution host |
+| `ansible-playbook: command not found` | Installed tools or selected executor image |
+| `UNREACHABLE` | Inventory connection and Python on the execution host |
+| Playbook not found | File path and committed branch |
+| Task waits without starting | Concurrency limits, runner selection and runner availability |
 
-## 9. Create the Ansible task template
+See [Tasks](Tasks), [Execution review](Execution-Review) and [Troubleshooting](Troubleshooting).
 
-### Review the playbook in Git
+<a id="verify-the-archive-against-its-signed-checksum-file-before-continuing"></a>
 
-If the repository you connected already contains an Ansible playbook, use it. Otherwise, add a small example such as `get-started.yml`:
+<a id="11-run-the-task-on-a-schedule"></a>
 
-```yaml
-- name: Verify Semaphore setup
-  hosts: all
-  gather_facts: false
-  tasks:
-    - name: Check the Ansible connection
-      ansible.builtin.ping:
-```
+<a id="what-to-try-next"></a>
 
-If you are following the demo, use its [`ping.yml`](https://github.com/semaphoreui/semaphore-demo/blob/main/ping.yml) instead. It targets the demo inventory's `site` group and runs the included `ping` role.
+## 7. Add automation
 
-The demo downloads that role from a Git submodule and sends one ICMP request to the demo's configured public target, so the execution host needs GitHub access and outbound ICMP. If ICMP is blocked, use the local `get-started.yml` example instead.
+After the manual run succeeds:
 
-![ping.yml in the connected GitHub repository](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/demo-playbook-github.jpg)
+- Add a [schedule](Schedules), checking its timezone and next run before saving.
+- Connect templates with [Workflows](Workflows).
+- Start tasks from [Integrations](Integrations) or the [API](API-Guide).
+- Add [remote runners](Runners) where execution needs another network or isolated environment.
 
-The screenshot shows the playbook in the public demo repository. Keeping automation in Git makes changes reviewable and lets Semaphore record the exact commit used for each run.
-
-If you created `get-started.yml` in your own repository, commit and push it to the branch connected to Semaphore before continuing.
-
-### Configure the template
-
-1. Open **Task Templates** and select **New template → Applications**.
-2. Enable **Ansible Playbook**, then return to **Task Templates**.
-3. Select **New template → Ansible Playbook**.
-4. Keep the **Task** tab selected. **Build** and **Deploy** are versioned CI/CD template types and are not needed for this independent run.
-5. Configure the template with values that match your files. For example:
-
-   | Field | Value | Why it matters |
-   | --- | --- | --- |
-   | **Name** | `Run first playbook` | Identifies the reusable template and its task history. |
-   | **Repository** | Your repository (`Demo` in the example) | Supplies the playbook and related files. |
-   | **Path to playbook file** | `get-started.yml` (`ping.yml` in the demo) | Resolves from the repository root. |
-   | **Inventory** | `Local` (`Prod` in the demo) | Supplies the local target for this first run. |
-   | **Variable Groups** | `Ansible defaults`, if created | Adds the optional reusable Ansible setting. |
-   | **Runner tag** | Leave empty | Uses local execution or the default runner, depending on server configuration. |
-
-6. Under **Ansible options**, enable **Skip Galaxy install** for the small playbook above or the public demo: neither needs Galaxy dependencies for this task. Leave it off when your own repository requires roles or collections from a `requirements.yml` file.
-7. Select **Create**.
-
-![Ansible task template with its repository, inventory, and Variable Group](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-task-template-settings.jpg)
-
-<details>
-<summary>Watch this step</summary>
-
-![Enabling Ansible and creating the first Ansible task template](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/create-ansible-template.gif)
-
-</details>
-
-Other useful fields include:
-
-- **Vaults** selects Key Store passwords for encrypted Ansible content.
-- **Limit**, **Tags**, and **Skip tags** narrow what the playbook runs.
-- **Prompts** allow a UI user, schedule, or API request to override enabled values for a specific run.
-- **Runner tag** controls where the task executes; it does not select an Ansible target.
-
-See [Ansible templates](Ansible) and [Task Templates](Task-Templates) for all fields and execution options.
-
-## 10. Run the template and inspect the task
-
-1. Open the Task Template you created and select **Run**.
-2. Add an optional message such as `First Semaphore run`.
-3. Leave **Dry Run** and **Diff** off, then select **Run**.
-
-![Clean New Task dialog for the Ansible playbook](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/run-ansible-task-clean.jpg)
-
-Semaphore queues the task, prepares the repository, applies the inventory and optional Variable Group, and runs the selected playbook. The status moves through **Waiting** and **Running** before finishing as **Success** or **Failed**.
-
-### Log
-
-**Log** is the source of truth for command output. Read the final `PLAY RECAP`, not only the green status badge.
-
-![Successful Ansible task log with ping output and PLAY RECAP](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-task-log-variable-group.jpg)
-
-The exact counters depend on your playbook. A successful first run should end with `unreachable=0` and `failed=0` for `localhost`. If the demo log shows `changed=1`, it means its shell-based ping step ran and reported a change; it is not an error.
-
-### Details and Summary
-
-| Tab | What to check |
-| --- | --- |
-| **Log** | Live execution phases, module output, errors, and the final `PLAY RECAP`. |
-| **Details** | Template type, Git commit, run message, author, timestamps, and duration. |
-| **Summary** | Host-level Ansible results and errors after completion, when the task-summary feature is available. |
-
-![Task Details with template, commit, and timing information](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-task-details.jpg)
-
-![Task Summary with OK and Not OK host counts](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-task-summary.jpg)
-
-If **Summary** is unavailable, verify the run in **Log**; `PLAY RECAP` remains the authoritative Ansible result.
-
-<details>
-<summary>Watch the run and result</summary>
-
-![Running the Ansible task and inspecting its log and details](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/run-and-inspect-task.gif)
-
-</details>
-
-### Find previous runs
-
-Close the task window to return to the template's **Tasks** tab. Every run has its own task number, status, user, start time, duration, and preserved log. **Dashboard → History** shows runs from every template in the project. See [Tasks](Tasks) and [Project history](Project-History) for more detail.
-
-![Ansible template history with successful task runs](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/ansible-template-history.jpg)
-
-If the task fails, use the last meaningful Log line to choose the next check:
-
-- A clone error points to the repository URL, branch, Access Key, or network access from the execution host.
-- `ansible-playbook: command not found` means Ansible is missing from the Semaphore server or selected runner.
-- `UNREACHABLE` points to inventory addressing, host credentials, SSH reachability, or host-key verification.
-- A failed Ansible step normally includes its task name, host, and module error immediately above `PLAY RECAP`.
-
-## 11. Run the task on a schedule
-
-After the task succeeds from the UI, you can run it automatically. For example, the cron expression `0 3 * * *` starts it every day at 03:00 in the timezone shown by Semaphore.
-
-1. Open **Schedule** and select **New Schedule → Cron**.
-2. Enter a descriptive name, for example `Nightly playbook`.
-3. Select the Task Template you want to run.
-4. Keep **Show cron format** enabled and enter a cron expression, for example `0 3 * * *`.
-5. Keep **Enabled** selected and choose **Save**.
-
-![Cron schedule configured to run the example task every day at 03:00](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/getting-started/create-cron-schedule.jpg)
-
-Semaphore shows the configured timezone and calculates the next run before you save. A scheduled run uses the same repository, inventory, Variable Groups, and execution settings as the template. If the template exposes prompts, the schedule can provide values for them. See [Schedules](Schedules) for cron syntax, timezone configuration, one-time runs, and scheduled parameters.
-
-After saving, verify that the schedule is **Enabled** and that **Next run** shows the expected time. Scheduled tasks appear in the template's **Tasks** tab and in **Dashboard → History**.
-
-## What to try next
-
-Once the first Ansible task succeeds:
-
-- Add the appropriate private credential in [Key Store](Key-Store) when your Repository requires authentication.
-- Build a **Workflow** when several templates need ordered success, failure, approval, or note paths.
-- Use [Integrations](Integrations) for authenticated webhook triggers from GitHub, GitLab, or another system.
-- Use the [API](API-Guide) to manage resources and start templates programmatically.
-- Add a [remote runner](Runners) when execution must happen in another network, operating system, or security boundary.
-
-For production, put Semaphore behind HTTPS, back up the database and access-key encryption secret together, configure centralized authentication, and review [Security](Security), [Logs](Logs), and [Upgrading](Upgrading).
+Before production use, configure TLS, back up the database and encryption keys together, and review [Security](Security), [Configuration](Configuration) and [Upgrading](Upgrading).

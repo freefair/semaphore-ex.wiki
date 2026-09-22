@@ -139,7 +139,7 @@ This is used as a filler for Repos that do not require authentication, like an O
 
 ## Secret Storages
 
-Semaphore UI supports different storages for secrets. You can choose the storage per-secret when creating or editing a secret.
+Semaphore EX supports different storages for secrets. You can choose the storage per-secret when creating or editing a secret.
 
 External storages are created on the **Storages** tab of the Key Store. Each storage has a name and a type; keys then reference the storage and the path of the secret inside it.
 

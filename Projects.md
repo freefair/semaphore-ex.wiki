@@ -1,6 +1,6 @@
 <a id="projects"></a>
 
-A project is the main unit of separation in Semaphore UI. Most execution resources are project-scoped: task templates, tasks, inventories, variable groups, repositories, integrations, schedules, and memberships. Global credentials and runners can be shared through explicit controls; workflows can reference approved template versions from another project.
+A project is the main unit of separation in Semaphore EX. Most execution resources are project-scoped: task templates, tasks, inventories, variable groups, repositories, integrations, schedules, and memberships. Global credentials and runners can be shared through explicit controls; workflows can reference approved template versions from another project.
 
 Projects are independent from one another, so you can use them to organize unrelated systems within a single Semaphore installation: different teams, infrastructures, environments, or applications.
 

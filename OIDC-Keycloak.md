@@ -30,20 +30,9 @@ https://semaphore.example.com/api/auth/oidc/keycloak/login
 Opening this URL starts the normal Authorization Code flow from Semaphore.
 
 <a id="related-github-issues"></a>
-
-## Related GitHub Issues
-
-* [#2308](https://github.com/semaphoreui/semaphore/issues/2308) — How to disable certificate validation for Keycloak server
-* [#2314](https://github.com/semaphoreui/semaphore/issues/2314) — Option to disable TLS verification
-* [#1496](https://github.com/semaphoreui/semaphore/issues/1496) — Log out from Keycloak session when logging out from Semaphore
-
-[Explore all Keycloak-related issues →](https://github.com/semaphoreui/semaphore/issues?q=is%3Aissue%20keycloak)
-
 <a id="related-github-discussions"></a>
 
-## Related GitHub Discussions
+## Troubleshooting and support
 
-* [#1745](https://github.com/semaphoreui/semaphore/discussions/1745) — Username differs from `preferred_username` in OpenID
-* [#1030](https://github.com/semaphoreui/semaphore/discussions/1030) &mdash; SAML support?
-
-[Explore all Keycloak-related discussions →](https://github.com/semaphoreui/semaphore/discussions?discussions_q=keycloak)
+Check the [EX OpenID Connect guide](OpenID-Connect) for callback paths, claims and supported flows.
+Report product problems in the [Semaphore EX issue tracker](https://github.com/freefair/semaphore-ex/issues), including your EX version and redacted configuration.

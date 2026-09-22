@@ -47,3 +47,11 @@ Validate internal page links and section anchors, JSON/YAML examples, and refere
 Use ordinary Markdown contents links rather than site-specific table-of-contents macros.
 Keep historical slice criteria recognizable as engineering records, and preserve existing inbound anchors when renaming a section.
 The sidebar is user-maintained; include new pages in Contents and relevant guides without reorganizing it unless explicitly requested.
+
+## Product identity
+
+Name the documented product **Semaphore EX**.
+Describe its origin as a full-featured fork of Semaphore UI with further development when that context helps.
+Installation instructions, tutorials, examples and support links use EX destinations or the reader's own infrastructure.
+Do not present the upstream product, demo, chart, download or support forum as the EX destination.
+Keep real technical identifiers, source-declared defaults and historical anchors exact; explain compatibility values rather than relabeling them as EX artifacts.

@@ -4,7 +4,7 @@
 >
 > High Availability is included in Semaphore EX and must be configured before use.
 
-Semaphore UI supports active-active high availability (HA) deployments where multiple instances run simultaneously behind a load balancer. Ready instances serve UI/API traffic and coordinate scheduled work. Surviving nodes recover ownership through fenced SQL leases; remote executions are retained or reconciled using runner evidence. A failed local process does not move its running subprocess to another server, and ambiguous remote execution can remain quarantined.
+Semaphore EX supports active-active high availability (HA) deployments where multiple instances run simultaneously behind a load balancer. Ready instances serve UI/API traffic and coordinate scheduled work. Surviving nodes recover ownership through fenced SQL leases; remote executions are retained or reconciled using runner evidence. A failed local process does not move its running subprocess to another server, and ambiguous remote execution can remain quarantined.
 
 <a id="architecture"></a>
 
@@ -14,7 +14,7 @@ A typical active-active deployment consists of the following components:
 
 **Load Balancer** — Users connect through a load balancer (e.g. NGINX, HAProxy, or a cloud load balancer). The load balancer distributes HTTP and WebSocket traffic across the available Semaphore nodes.
 
-**Semaphore Nodes** — Each node runs an identical instance of Semaphore UI. Any node can receive user requests, start automation jobs, process scheduled tasks, and send real-time updates. All nodes are equal — there is no primary or standby node.
+**Semaphore Nodes** — Each node runs an identical instance of Semaphore EX. Any node can receive user requests, start automation jobs, process scheduled tasks, and send real-time updates. All nodes are equal — there is no primary or standby node.
 
 **Shared Database** — All instances connect to a shared PostgreSQL or MySQL database. The database acts as the single source of truth for projects, templates, inventories, schedules, task history, user accounts, and RBAC configuration.
 

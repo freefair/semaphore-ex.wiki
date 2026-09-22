@@ -17,6 +17,5 @@
 }
 ```
 
-Discussion on GitHub: [#1663](https://github.com/semaphoreui/semaphore/discussions/1663).
-
-See also description in [authentik docs](https://integrations.goauthentik.io/infrastructure/semaphore/).
+Follow the [EX OpenID Connect guide](OpenID-Connect) for provider configuration and callback behavior.
+Report product problems in the [Semaphore EX issue tracker](https://github.com/freefair/semaphore-ex/issues).

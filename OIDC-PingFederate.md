@@ -26,5 +26,5 @@ Replace the placeholders with values from your PingFederate configuration:
 
 * `YOUR_CLIENT_ID` — the OIDC application client ID.
 * `/run/secrets/semaphore-oidc-pingfederate-client-secret` — a file containing the OIDC application client secret.
-* `YOUR_SEMAPHORE_HOST_AND_PORT` — the external Semaphore UI host and port.
+* `YOUR_SEMAPHORE_HOST_AND_PORT` — the external Semaphore EX host and port.
 * `YOUR_ENVIRONMENT_ID` — the environment identifier from your issuer URL.

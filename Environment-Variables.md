@@ -67,7 +67,7 @@ Notes:
 For runner deployments, the entire executor block can be set as a single JSON environment variable instead of individual keys:
 
 ```bash
-export SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"image":"semaphoreui/job:latest"}}'
+export SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"image":"registry.example.com/automation/job:approved"}}'
 ```
 
 This is equivalent to setting `runner.executor.type` and nested `runner.executor.docker.*` fields in the configuration file. See [Configuration options](Configuration) for all runner executor settings.

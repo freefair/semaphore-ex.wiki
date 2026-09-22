@@ -1,6 +1,6 @@
 <a id="teams"></a>
 
-In Semaphore UI, every project is associated with a **Team**. Only team members and admins can access the project. Each member of the team is assigned one of four built-in roles, which govern their level of access and the actions they can perform.
+In Semaphore EX, every project is associated with a **Team**. Only team members and admins can access the project. Each member of the team is assigned one of four built-in roles, which govern their level of access and the actions they can perform.
 
 Built-in roles can be extended with [custom roles](#extended-rbac-enterprise) that grant additional, fine-grained permissions on specific templates.
 
@@ -307,7 +307,7 @@ No. Managers can only add or remove users with **Task Runner** or **Guest** role
 
 ### 4. What happens if I remove all Owners by accident?
 
-Semaphore UI prevents the removal of an Owner if it would leave the project with no Owners at all. There must be at least one Owner at all times.
+Semaphore EX prevents the removal of an Owner if it would leave the project with no Owners at all. There must be at least one Owner at all times.
 
 <a id="5-can-guests-run-tasks"></a>
 

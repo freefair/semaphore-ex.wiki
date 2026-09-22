@@ -1,6 +1,6 @@
 <a id="ansible"></a>
 
-Using Semaphore UI you can run Ansible playbooks. To do this, you need to create an **Ansible Playbook** Template.
+Using Semaphore EX you can run Ansible playbooks. To do this, you need to create an **Ansible Playbook** Template.
 
 1. Go to **Task Templates** section, click on **New Template** and then **Ansible Playbook**.
 

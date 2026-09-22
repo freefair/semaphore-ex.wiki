@@ -78,58 +78,13 @@ On completion the command prints the database connection it used.
 
 ## Migration from BoltDB to SQLite/MySQL/PostgreSQL
 
-*Available in versions 2.17 and 2.18 only*
+Semaphore EX supports SQLite, MySQL/MariaDB and PostgreSQL; it cannot open BoltDB databases or import them through a `--from-boltdb` command.
+The container wrapper still recognizes a legacy `SEMAPHORE_MIGRATE_FROM_BOLTDB` setting, but its import command is not supported by the current EX binary.
+Do not enable that setting as an EX migration procedure.
 
-BoltDB was deprecated starting from version 2.16, and **support was removed in
-version 2.19**. The `--from-boltdb` flag and the `SEMAPHORE_MIGRATE_FROM_BOLTDB`
-environment variable no longer exist in 2.19+, and `semaphore setup` refuses to
-configure a BoltDB database.
-
-> **Warning**
->
-> If you still run on BoltDB, migrate **before** upgrading to 2.19 or later.
-> Install Semaphore **2.17 or 2.18**, perform the migration below, and only then
-> upgrade to a newer version.
-
-To migrate, first install Semaphore version 2.17 or 2.18, then configure the
-target database (SQLite, MySQL, or PostgreSQL) in your `config.json`. After
-that, run the following command to import all data from the old BoltDB file
-into the new database:
-
-```bash
-semaphore migrate --from-boltdb /path/to/boltdb/file --config /path/to/config.json
-```
-
-The command reads all projects, templates, inventories, repositories, keys,
-users, and task history from BoltDB and writes them into the database specified
-in the current Semaphore configuration. The original BoltDB file is not
-modified.
-
-Additional arguments (2.17 and 2.18 only):
-
-| Flag | Description |
-|------|-------------|
-| `--err-log-size <n>` | Maximum number of error lines displayed in the output. |
-| `--skip-task-output` | Do not import task outputs. |
-| `--merge-existing-users` | Reuse existing users matched by username instead of failing on conflict. |
-
-If you use the Semaphore UI Docker container, you can set the
-`SEMAPHORE_MIGRATE_FROM_BOLTDB` environment variable to automatically import the
-existing BoltDB database. The import runs only once, on the initial start of the
-container. The following historical example requires a verified upstream 2.18 image tag; replace the placeholder before use. The current Semaphore EX image cannot perform this BoltDB import:
-
-```bash
-docker run --name semaphore \
-  -p 3000:3000 \
-  -e SEMAPHORE_DB_DIALECT=sqlite \
-  -e SEMAPHORE_ADMIN=admin \
-  -e SEMAPHORE_ADMIN_PASSWORD=changeme \
-  -e SEMAPHORE_ADMIN_NAME="Admin" \
-  -e SEMAPHORE_MIGRATE_FROM_BOLTDB=/var/lib/semaphore/database.boltdb \
-  -e SEMAPHORE_ADMIN_EMAIL=admin@localhost \
-  -v semaphore_data:/var/lib/semaphore \
-  -d 'semaphoreui/semaphore:<verified-2.18-image-tag>'
-```
+If your source installation uses BoltDB, retain its working binary, configuration, encryption keys and a verified database backup.
+Convert the database to a supported SQL engine using a migration procedure compatible with that source installation before planning an EX upgrade.
+Review the converted data in an isolated environment and follow [Upgrading](Upgrading); the current EX migration command only handles the SQL schema.
 
 <a id="troubleshooting"></a>
 

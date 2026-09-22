@@ -1,6 +1,6 @@
 <a id="installation"></a>
 
-Choose how to install Semaphore based on where you plan to run it and how you
+Choose how to install Semaphore EX based on where you plan to run it and how you
 manage software. The guides below cover native packages, containers, standalone
 binaries, and Kubernetes, with a separate guide for cloud deployments.
 
@@ -14,7 +14,7 @@ binaries, and Kubernetes, with a separate guide for cloud deployments.
 | [Docker](Docker-Installation) | You want to run Semaphore in a container with Docker or Docker Compose. |
 | [Cloud](Cloud-Deployment) | You are deploying to a cloud platform and need guidance on managed services and infrastructure. |
 | [Binary file](Binary-Installation) | You want to install a precompiled binary and manage the process yourself. |
-| [Kubernetes (Helm chart)](Kubernetes-Installation) | You already run Kubernetes and want to manage the deployment with Helm. |
+| [Kubernetes](Kubernetes-Installation) | Deploy EX images using your cluster manifests or your own chart; this project does not publish an EX Helm chart. |
 
 <a id="installing-additional-python-packages"></a>
 

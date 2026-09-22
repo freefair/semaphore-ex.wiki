@@ -1,6 +1,6 @@
 <a id="runners"></a>
 
-Runners enable running tasks on a separate server from Semaphore UI.
+Runners enable running tasks on a separate server from Semaphore EX.
 
 Semaphore runners operate on the same principle as GitLab or GitHub Actions runners:
 
@@ -176,7 +176,7 @@ SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS=5
 | **1** (default) | Jobs are picked up within about one second; best for low-latency runs. |
 | **Higher** (e.g. 5–30) | Reduces HTTP traffic when you operate many runners against one server. Jobs may start slightly later. |
 
-The Runners page in the Semaphore UI exposes this under **Advanced options** when
+The Runners page in the Semaphore EX exposes this under **Advanced options** when
 generating setup snippets (config file, Docker, and environment-variable examples).
 
 Zero or negative intervals fall back to one second. A malformed integer environment value fails configuration parsing.

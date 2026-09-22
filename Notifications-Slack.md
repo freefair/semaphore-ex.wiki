@@ -50,7 +50,7 @@ Use `curl` to test:
 
 ```bash
 curl -X POST -H 'Content-type: application/json' \
---data '{"text":"Hello from Semaphore UI 🚀"}' \
+--data '{"text":"Hello from Semaphore EX 🚀"}' \
 https://hooks.slack.com/services/xxxxxxxxxxx/xxxxxxxxxxx/xxxxxxxxxxxxxxxxxxxxxxxx
 ```
 

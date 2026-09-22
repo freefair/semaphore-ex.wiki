@@ -4,7 +4,7 @@ You can run Semaphore in any cloud environment using the same supported installa
 
 - Virtual machines: install via package manager or binary, and run behind a reverse proxy such as NGINX. Use a managed database (e.g., Amazon RDS, Cloud SQL) for reliability.
 - Containers: deploy with Docker or Docker Compose on a VM or container service. See persistent volumes and environment configuration in the Docker guide.
-- Kubernetes: adapt the upstream Helm chart with an explicit Semaphore EX image override. See [Kubernetes installation](Kubernetes-Installation); configure persistent storage and the database for your environment.
+- Kubernetes: deploy the EX server and runner images through your own cluster manifests or Helm chart. See [Kubernetes installation](Kubernetes-Installation); configure persistent storage and the database for your environment.
 
 Essentials:
 
@@ -16,6 +16,6 @@ Essentials:
 Related guides:
 
 - [Docker](Docker-Installation)
-- [Kubernetes (Helm chart)](Kubernetes-Installation)
+- [Kubernetes](Kubernetes-Installation)
 - [Binary file](Binary-Installation)
 - [Security hardening](Security)

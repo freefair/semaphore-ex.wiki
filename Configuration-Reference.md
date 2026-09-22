@@ -287,8 +287,8 @@ Server-side switches first, then the keys a runner reads from its own configurat
 | `runner.executor.docker.host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | string | `""` | Docker daemon URL. Supports unix://, tcp:// and npipe:// schemes. When empty the standard environment (DOCKER_HOST) and the platform default socket are used. |
 | `runner.executor.docker.tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | boolean | `false` | Enables TLS certificate verification for tcp:// connections. |
 | `runner.executor.docker.cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | string | `""` | Directory holding ca.pem, cert.pem and key.pem for mutual TLS against a remote daemon. |
-| `runner.executor.docker.image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | string | `semaphoreui/job:latest` | Default image used for the build container of each task. |
-| `runner.executor.docker.helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | string | `semaphoreui/helper:latest` | Image used by the transient helper to populate the task bundle volume. Repository checkout stays on the trusted runner. |
+| `runner.executor.docker.image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | string | `semaphoreui/job:latest` | Source-declared compatibility default for the job container, not an EX-published image. Set a suitable image under your control. |
+| `runner.executor.docker.helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | string | `semaphoreui/helper:latest` | Source-declared compatibility default, not an EX-published image. Configure a suitable helper image to populate the task bundle volume. Repository checkout stays on the trusted runner. |
 | `runner.executor.docker.network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | string | `bridge` | Retained for backward-compatible parsing. The centrally delivered Docker execution policy owns the effective network and defaults to "none". |
 | `runner.executor.docker.pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | string | `if-not-present` | Controls image pulling: always, if-not-present or never. |
 | `runner.executor.docker.cpu_limit` | `SEMAPHORE_RUNNER_DOCKER_CPU_LIMIT` | number | `0` | Retained for backward-compatible parsing. The centrally delivered Docker execution policy owns effective CPU, memory, and PID limits. |
@@ -352,7 +352,7 @@ Where server, event, and task logs go, and the Prometheus endpoint. See [Logs](L
 | `syslog.enabled` | `SEMAPHORE_SYSLOG_ENABLED` | boolean | `false` | Enable or disable writing logs to the configured syslog server. |
 | `syslog.network` | `SEMAPHORE_SYSLOG_NETWORK` | string | `""` | Protocol used to connect to the Syslog server: `udp` or `tcp`. |
 | `syslog.address` | `SEMAPHORE_SYSLOG_ADDRESS` | string | `""` | Hostname and port of the Syslog server. Example: `localhost:514`. |
-| `syslog.tag` | `SEMAPHORE_SYSLOG_TAG` | string | `""` | The tag used to mark Semaphore UI records on the Syslog server. |
+| `syslog.tag` | `SEMAPHORE_SYSLOG_TAG` | string | `""` | The tag used to mark Semaphore EX records on the Syslog server. |
 | `syslog.format` | `SEMAPHORE_SYSLOG_FORMAT` | string | `""` | Format of the Syslog messages. Can be `rfc5424` or empty for default. |
 | `metrics.enabled` | `SEMAPHORE_METRICS_ENABLED` | boolean | `false` | Serve the Prometheus metrics endpoint. See [Metrics](Metrics). |
 | `metrics.username` | `SEMAPHORE_METRICS_USERNAME` | string | `""` | Required username for HTTP Basic Auth. An empty username or password makes the endpoint return 401; unauthenticated scraping is not supported. |

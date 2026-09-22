@@ -8,7 +8,7 @@
 
 ### How to fix
 
-[Getting 401 error code from Runner](https://github.com/semaphoreui/semaphore/discussions/1873?converting=1)
+Check the configured EX server URL, any reverse-proxy subpath, and the server/runner versions. A `404` is a route or proxy issue; a `401` is an authentication failure. Follow [Runner setup](Runners) and [registration](Project-Runner-Registration) for the matching configuration.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## Gathering Facts issue for localhost
 
-The issue can occur on Semaphore UI installed via [Snap](https://snapcraft.io/semaphore) or [Docker](https://hub.docker.com/r/semaphoreui/semaphore).
+For [EX containers](Docker-Installation), `localhost` refers to the execution container, not the host running Docker. Verify the inventory connection and Python inside that execution environment.
 
 ```
 4:10:16 PM
@@ -217,7 +217,7 @@ It will ask interactively for the password and should return code **0** and echo
 
 You also can read the following articles:
 * [ldapsearch: Invalid credentials (49)](https://serverfault.com/q/771549/443463)
-* [https://github.com/semaphoreui/semaphore/issues/906](https://github.com/semaphoreui/semaphore/issues/906)
+* [LDAP configuration in EX](LDAP)
 
 ---
 

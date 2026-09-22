@@ -2337,7 +2337,7 @@ example:
         type: null
     repositories:
         - git_branch: main
-          git_url: https://github.com/semaphoreui/semaphore-demo.git
+          git_url: https://git.example.com/team/automation.git
           name: Demo
           ssh_key: None
     templates:
@@ -3447,7 +3447,7 @@ properties:
         type: array
     executor_image:
         description: Container image used to run the task by the Docker and Kubernetes runner executors. Empty means the image configured on the runner is used.
-        example: semaphoreui/job:latest
+        example: registry.example.com/automation/job:approved
         type: string
     git_branch:
         example: main

@@ -1,5 +1,8 @@
 <a id="introduction"></a>
 
+Semaphore EX is a full-featured fork of Semaphore UI with further development.
+This manual describes Semaphore EX and its own builds, configuration and support paths.
+
 This section is for anyone meeting Semaphore for the first time, whether you will
 install it or only use it. It answers the questions that come before any procedure:
 what the product does, what a deployment is made of, what the words in the interface

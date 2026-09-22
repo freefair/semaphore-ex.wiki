@@ -5,8 +5,8 @@ Your personal settings live in the account menu at the bottom of the sidebar. Cl
 ![Account menu](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/user-menu.webp)
 
 | Item | Description |
-|---|---|ß
-| Version | The Semaphore UI version running on the server. |
+|---|---|
+| Version | The Semaphore EX version running on the server. |
 | **API Tokens** | Personal tokens for the [REST API](API-Guide). |
 | **Edit Account** | Your name, username, e-mail, alert preference, and password. |
 | **Sign Out** | Ends the session. |
