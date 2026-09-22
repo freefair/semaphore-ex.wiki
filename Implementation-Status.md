@@ -5,12 +5,12 @@
 This checklist records earlier delivery and verification work. It is not the current operator runbook: references below to rebases, documentation sites or former pipelines describe historical work.
 Use [Product capabilities](Product-Capabilities), [Product builds](Product-Builds), [Wiki maintenance](Editing-the-Wiki) and [Upstream maintenance](Upstream-Maintenance) for current behavior.
 
-- [ ] Managed task groups and Terraform graceful stop — v2.20.0-ex.2.1.1
+- [x] Managed task groups and Terraform graceful stop — [v2.20.0-ex.2.1.1](https://github.com/freefair/semaphore-ex/releases/tag/v2.20.0-ex.2.1.1)
   - [x] Project-owned groups, explicit grants and owner-scoped mutation permissions
   - [x] Template group selection, runner intersections and atomic HA admission
   - [x] Docker execution checks with two server nodes, real runners and delayed Terraform unlock
   - [x] Provider resource/data source, template bindings, import and lifecycle acceptance
-  - [ ] Complete final product gates and publish the signed release
+  - [x] Complete final product gates and publish the signed release
   - See [Task groups](Task-Groups) and [ADR 0023](ADR-0023-Task-Groups-and-Terraform-Shutdown).
 
 - [x] Maintenance — Effective feature-flag documentation
