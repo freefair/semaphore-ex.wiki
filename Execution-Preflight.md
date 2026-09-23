@@ -26,6 +26,8 @@ Placement candidates use stable reason codes such as `offline`, `capacity_exhaus
 
 Preview accepts the same bounded input body and requires the same project, template or workflow, and start permissions as the corresponding start route. Task preview also requires template read permission because its plan contains definition and reference metadata; a run-only caller receives the same not-found response as any other hidden template. Preview additionally requires read access to the `execution_preflight` capability. The unwired upstream compatibility implementation reports that capability as unavailable; it is not a supported product build.
 
+The task dialog requests its preview automatically after initial input loading and after input changes. It discards responses for older input states and disables Run until the current review is ready. A user Run action submits exactly that payload with the displayed review. A genuine stale-plan response still requires another explicit Run action. Workflow dialogs retain their existing two-step interaction.
+
 The UI sends the reviewed `fingerprint` and opaque `review_token` in these headers:
 
 ```text
@@ -39,7 +41,7 @@ Existing API clients may omit both headers. Their start remains compatible, whil
 
 The review token is not execution authority. Every start request passes the normal authorization middleware again and rebuilds the plan from current data. The stateless token is bound to the actor, project, intent, target definition, fingerprint, issue time, and expiry time. Its maximum lifetime is five minutes.
 
-Private component digests cover definition, input, reference, placement, permission, capability, and policy decisions. Value-derived digests are HMAC-blinded before entering the readable token envelope. A changed dependency returns HTTP `409` with `stale_execution_preflight`, a bounded list of stable change codes, and a fresh value-free plan. The UI displays that plan and requires confirmation again.
+Private component digests cover definition, input, reference, placement, permission, capability, and policy decisions. Runner liveness is represented by the effective online state at planning time, using the same timeout semantics as dispatch. Heartbeat timestamps are not review dependencies; refreshing an online runner heartbeat leaves the binding unchanged, while an offline transition, capacity change, or placement/policy change remains detectable. Value-derived digests are HMAC-blinded before entering the readable token envelope. A changed dependency returns HTTP `409` with `stale_execution_preflight`, a bounded list of stable change codes, and a fresh value-free plan. The UI displays that plan and requires confirmation again.
 
 After a reviewed task or workflow passes this check, the server persists the exact private, versioned execution snapshot that produced the accepted plan. Direct tasks hydrate from the task snapshot; workflow nodes carry their own snapshots so delayed nodes do not re-read mutable template, inventory, repository, or environment configuration. Snapshot fields are private database data and never enter API, audit, or token responses. Credential material is not copied into the snapshot: the pinned credential identities are resolved through the existing protected credential service at dispatch, preserving immediate rotation and revocation behavior.
 
@@ -52,3 +54,5 @@ The contract rejects or fails closed when a plan exceeds its fixed limits: 128 i
 ## Audit
 
 Preview and reviewed start are distinct audit actions. Audit records contain only target identity, intent, canonical fingerprint, bounded reason/change codes, candidate count, and selected runner identity. Review tokens, request bodies, command arguments, URLs, paths, webhooks, and credential or input values are excluded.
+
+Task-review refresh timing uses the server HTTP Date and review expiry, so browser clock skew cannot create a rapid retry loop. Background refresh keeps the prior review visible and disables Run until the new response is ready. See [ADR 0025](ADR-0025-Automatic-Task-Execution-Review).

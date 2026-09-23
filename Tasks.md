@@ -26,7 +26,7 @@ Both open the **New Task** dialog. Its content depends on the application and on
 
 ![New Task dialog for a Terraform template](https://raw.githubusercontent.com/wiki/freefair/semaphore-ex/static/assets/task-new-terraform.webp)
 
-Click **Run** (or **Build** / **Deploy**) to open the [execution review](Execution-Review), then choose **Confirm run** to enqueue the reviewed task. The review appears when execution preflight is enabled and may block execution or require a fresh confirmation if dependencies changed.
+The [execution review](Execution-Review) loads automatically below the inputs when execution preflight is enabled. It refreshes after input changes. Once the current review is ready and contains no denial, click **Run** (or **Build** / **Deploy**) once to enqueue the task. A genuine dependency change still displays a fresh review for another explicit confirmation; normal runner heartbeats do not invalidate the plan.
 
 <a id="queue-and-parallel-execution"></a>
 

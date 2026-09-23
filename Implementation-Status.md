@@ -192,7 +192,7 @@ Use [Product capabilities](Product-Capabilities), [Product builds](Product-Build
 - [x] 062 — Server-generated SSH keys
 - [x] 063 — Template search
 - [x] 064 — Per-schedule timezones
-- [x] 070 — Execution preflight
+- [x] 070 — Execution preflight. Task reviews load automatically and refresh after input changes; one Run action submits the displayed signed review. Runner heartbeat refreshes preserve unchanged online placement bindings.
 - [x] 071 — Deployment windows
 - [x] 072 — Policy guardrails
 - [x] 073 — Signed webhooks
