@@ -10,6 +10,7 @@ There is no Community artifact, commercial subscription provider, license activa
 - [Artifact Contract](#artifact-contract)
 - [Runtime Configuration](#runtime-configuration)
 - [Verification](#verification)
+- [Release Workflow](#release-workflow)
 - [HA Release Gate](#ha-release-gate)
 
 ## Module Selection
@@ -83,6 +84,28 @@ The `Full Product Build` workflow:
 
 Beta and release workflows use the same committed workspace and container definitions.
 They do not fetch a separate proprietary module and do not accept an edition selector.
+
+## Release Workflow
+
+Release tags verify successful `Dev` and `Full Product Build` push runs for the
+exact source commit on `develop`. The gate checks repository and workflow identity,
+commit, branch, event, the newest matching run, its current attempt, and every
+required job. Missing, pending or failed evidence blocks the release.
+
+The tag workflow reuses those results instead of repeating tests, reproducibility,
+browser smoke and HA checks. Signed packages, the server image and the runner image
+then build in parallel with the final version. Both images retain amd64 and arm64,
+SBOM, provenance and their independent inline caches.
+
+Versioned images are published first. A final job waits for packages and both
+images, then promotes their exact digests to `latest` without rebuilding. GitHub
+Releases remain drafts until artifact verification and publication. Beta tags do
+not change `latest`; manual Beta runs build signed diagnostic snapshots without
+publishing images or releases. A Beta dry run is optional, not a prerequisite for
+an ordinary release.
+
+Follow the repository [release runbook](https://github.com/freefair/semaphore-ex/blob/develop/maintenance/RELEASING.md).
+The rationale and trade-offs are recorded in [ADR 0026](ADR-0026-Release-CI-Reuse).
 
 ## HA Release Gate
 
