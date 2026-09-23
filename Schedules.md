@@ -11,6 +11,7 @@ Schedule changes made in the web interface or API refresh the scheduler immediat
 ## Timezone configuration
 
 By default, schedules use the globally configured timezone.
+The schedule form's timezone information alert can be dismissed; the same browser remembers that choice when the form is reopened.
 The default global timezone is UTC.
 Each schedule can select its own IANA timezone without changing other schedules.
 

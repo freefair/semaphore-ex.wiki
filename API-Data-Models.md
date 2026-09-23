@@ -1388,6 +1388,9 @@ type: object
 
 ## Integration
 
+`auth_method` accepts `hmac` for SHA-256 and `hmac-sha512` for SHA-512 in addition to the other [integration authentication modes](Integrations#hmac-authentication).
+SHA-512 requires `auth_secret_id` and a nonempty `auth_header`; the referenced login/password credential must resolve to a nonempty password before a delivery can start a task.
+
 ```yaml
 properties:
     auth_header:

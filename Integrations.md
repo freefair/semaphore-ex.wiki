@@ -12,11 +12,24 @@ Using integration, you can trigger a specific template by calling a special endp
 * GitHub Webhooks
 * Bitbucket Webhooks
 * Token
-* HMAC
+* HMAC (SHA-256)
+* HMAC (SHA-512)
 * Basic authentication
 * No authentication
 
 The alias represents a URL in the following format: `/api/integrations/<random_string>`. It accepts `GET`, `POST`, and `OPTIONS` requests.
+
+## HMAC authentication
+
+Select **HMAC** (`hmac`, SHA-256) or **HMAC (SHA-512)** (`hmac-sha512`) and set **Auth header** to the request header carrying the signature, for example `X-Signature`.
+Select a Key Store login/password credential; its password is the shared HMAC secret.
+The sender signs the exact request-body bytes and places the lowercase hexadecimal digest in that header without a `sha256=` or `sha512=` prefix.
+The GitHub and Bitbucket authentication modes keep their separate prefixed signature formats.
+
+SHA-512 requires a nonempty header name and a credential reference when the integration is saved.
+At delivery time, an absent credential, a credential of another type, or an empty password prevents task creation.
+Keep the shared secret outside request bodies and URLs.
+These integration signatures are separate from the versioned [Signed Webhooks](Signed-Webhooks) protocol used by workflow triggers and outbound deliveries.
 
 <a id="matchers"></a>
 

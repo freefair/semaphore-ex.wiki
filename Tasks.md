@@ -123,4 +123,7 @@ On the **Tasks** tab of a template every row has a **rerun** button. It opens th
 
 ## Log retention
 
+In the task log viewer, selecting and copying output text excludes the timestamp column.
+Timestamps remain visible and stored with the log records.
+
 Tasks and logs are kept forever by default. Use `max_tasks_per_template` to keep only the latest tasks of each template, see [History](Project-History#task-retention).

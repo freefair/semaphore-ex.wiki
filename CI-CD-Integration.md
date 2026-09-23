@@ -14,7 +14,7 @@ Template types **Build** and **Deploy**, artifact versioning, and the `semaphore
 
 There are two ways to trigger a task from GitHub Actions, GitLab CI, Jenkins, or any other system:
 
-- **Integrations**: a webhook URL per project that starts a template when the request matches. It supports GitHub signatures, tokens, and HMAC and can pass request fields to the task as variables. See [Integrations](Integrations).
+- **Integrations**: a webhook URL per project that starts a template when the request matches. It supports GitHub signatures, tokens, and HMAC with SHA-256 or SHA-512 and can pass request fields to the task as variables. See [Integrations](Integrations).
 - **REST API**: create a task with an API token:
 
 ```bash

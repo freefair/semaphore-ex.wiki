@@ -93,6 +93,13 @@ method can therefore compile while silently inheriting a placeholder. Review
 new exported methods explicitly and test their observable persistence behavior;
 interface conformance alone does not prove the Enhanced contract is implemented.
 
+### HMAC-SHA512 and cleanup migration
+
+The SHA-512 integration mode requires a configured signature header and a nonempty resolved login/password secret.
+Keep its fail-closed checks when merging authentication changes; invalid configuration must not start a task.
+Upstream migration `2.20.6` removes the obsolete event backup table and retains its intentionally empty rollback.
+See [ADR 0024](ADR-0024-Upstream-HMAC-and-Migration-Compatibility) for the merge decisions and verification contract.
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.
