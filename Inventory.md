@@ -12,6 +12,18 @@ The user credential is required, and is what Ansible uses to log into hosts for 
 It is required to have a user credential that is either a username with a login, or SSH configured in the Key Store to create an Inventory.
 Information about credentials can be found in the [Key Store](Key-Store) section of this site.
 
+## Viewing hosts
+
+Click an inventory name to open its details, or choose **View hosts** in the
+edit dialog. The page shows the last successfully resolved hosts and groups.
+**Refresh inventory** resolves it using a selected Ansible task template's
+execution context without running the playbook. Normal task runs also update
+membership automatically.
+
+The project **Hosts** view adds search, inventory grouping, and per-host task
+history with trigger information and access to task output. See [Hosts](Hosts)
+for freshness, permissions, executor support, and historical-data coverage.
+
 <a id="inventory-types"></a>
 
 ## Inventory types

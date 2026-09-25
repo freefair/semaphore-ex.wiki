@@ -57,6 +57,23 @@ export SEMAPHORE_FORWARDED_ENV_VARS='["AWS_ACCESS_KEY_ID","AWS_SECRET_ACCESS_KEY
 Notes:
 - Forwarding is explicit: only variables listed in `forwarded_env_vars` are inherited by app processes.
 - Secrets should be provided securely (for example via Docker/Kubernetes secrets) and then forwarded using `forwarded_env_vars`.
+- The same list supplies the child Git processes used for repository operations.
+
+### Corporate proxies
+
+A proxy configured only in the Semaphore EX service environment is not automatically forwarded to child Git or task processes.
+List the necessary names explicitly, including the bypass list for internal Git hosts:
+
+```yaml
+forwarded_env_vars:
+  - HTTP_PROXY
+  - HTTPS_PROXY
+  - NO_PROXY
+```
+
+Include lowercase names when those are the names used by your environment.
+For a TLS-intercepting proxy, forward the relevant CA bundle setting, such as `GIT_SSL_CAINFO` or `SSL_CERT_FILE`, instead of disabling certificate verification.
+This applies to package, Docker, and runner deployments alike.
 
 ---
 

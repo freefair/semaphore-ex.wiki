@@ -100,6 +100,18 @@ Keep its fail-closed checks when merging authentication changes; invalid configu
 Upstream migration `2.20.6` removes the obsolete event backup table and retains its intentionally empty rollback.
 See [ADR 0024](ADR-0024-Upstream-HMAC-and-Migration-Compatibility) for the merge decisions and verification contract.
 
+### Project host mappings and task SSH routing
+
+Preserve project host/URL credential mappings together with EX task-scoped SSH identity selection.
+Refresh mapped credentials after the SQL task-start claim and include their values in local and runner redaction.
+An incompatible explicit route fails preparation rather than silently changing the selected credential.
+Compose SSH configuration with OpenSSH's first-value-wins semantics: specific mapping blocks must be evaluated before generic task-agent defaults.
+Docker and Kubernetes require mappings inside the protected task bundle, with container-local identities and paths; constructor fields alone do not implement the behavior.
+See [ADR 0027](ADR-0027-Host-Credential-Mapping-Compatibility) and [Host config](Host-Config).
+
+The upstream host-config table belongs to canonical migration `2.20.7`.
+Keep inventory host snapshots separately in EX migration `2.20.5-ex1.5`.
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.

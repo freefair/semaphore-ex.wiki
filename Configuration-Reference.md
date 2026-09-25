@@ -235,7 +235,7 @@ Concurrency, retention, and the environment task processes run in.
 | `apps.<id>.path` | — | string | `""` | Executable path for this application on the execution host. The executable and its dependencies must be installed there. |
 | `apps.<id>.args` | — | array | `[]` | Array of command arguments supplied to this application. Use separate strings for separate arguments; keep secrets out of arguments. |
 | `env_vars` | `SEMAPHORE_ENV_VARS` | object | `{}` | JSON map which contains environment variables exposed to task runs. |
-| `forwarded_env_vars` | `SEMAPHORE_FORWARDED_ENV_VARS` | array | `[]` | JSON array of host environment variables which will be forwarded into task runs. |
+| `forwarded_env_vars` | `SEMAPHORE_FORWARDED_ENV_VARS` | array | `[]` | JSON array of host environment variable names forwarded into task runs and child Git processes. Proxy variables require explicit entries here or values in `env_vars`; include `NO_PROXY` for internal destinations. |
 | `process.user` | `SEMAPHORE_PROCESS_USER` | string | `""` | User under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
 | `process.uid` | `SEMAPHORE_PROCESS_UID` | integer | Unset; see description | ID of user under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
 | `process.chroot` | `SEMAPHORE_PROCESS_CHROOT` | string | `""` | Chroot directory for wrapped processes. |

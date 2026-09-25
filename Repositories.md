@@ -24,6 +24,18 @@ For remote Repositories that use SSH, you will need to use your SSH key in the *
 
 For Remote Repositories that do not have authentication, you can create a Key with the type of `None`.
 
+Project [Host config](Host-Config) mappings select additional credentials for SSH hosts or Git URL prefixes, including dependencies hosted separately from the main repository.
+Keep login/password values in the Key Store rather than writing them into repository URLs.
+The Git client percent-encodes credentials when constructing HTTPS authentication URLs; repository events and task messages use redacted URLs.
+
+### Bare-metal Git behind a proxy
+
+The service's proxy environment does not automatically reach Git subprocesses.
+List the required variable names in `forwarded_env_vars`, including `NO_PROXY` for internal destinations, or configure their values in `env_vars`.
+For example, `forwarded_env_vars: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY]` forwards those three variables from the service environment.
+Include lowercase variants only when your environment uses them.
+See [Configuration reference](Configuration-Reference).
+
 <a id="creating-a-new-repository"></a>
 
 ## Creating a New Repository
