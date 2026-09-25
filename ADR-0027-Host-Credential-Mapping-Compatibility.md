@@ -22,6 +22,7 @@ Container bundles include mapping keys while keeping them separate from task-rou
 Mapping keys do not consume the five-identity task-routing threshold or change inventory/repository fallback, including when a mapping shares the inventory key.
 Mapping destinations accept the same hostname syntax as the API.
 A Git URL prefix alone is not an explicit SSH route and does not create a credential conflict.
+Local mapping blocks explicitly permit their dedicated single-key agent before task fallback options are applied; container mappings select their bundled public-key identity.
 Keep private values out of normal API responses, events, task summaries, and the value-free mapping descriptors.
 Local, Docker, and Kubernetes execution must receive the same reviewed mapping behavior while retaining task-secret transport, executor-image selection, and SSH binding contracts.
 Container preparation removes only generated runner-local SSH arguments; operator-authored SSH options remain intact.
