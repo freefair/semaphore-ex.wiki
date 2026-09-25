@@ -15,7 +15,13 @@ Project host mappings add destinations and Git URL rewrites to the execution con
 An incompatible mapping for an explicitly routed task hostname fails preparation; neither credential silently replaces the other.
 Keep task-controlled SSH options and the configured host-key policy intact.
 
-Resolve current mapping credentials at dispatch, including remote-runner dispatch, and register their values with the task redactor before execution.
+Resolve current mapping credentials at dispatch, including remote-runner dispatch, and register passwords, private keys, and passphrases with the task redactor before execution.
+Public login names remain unchanged so redaction cannot corrupt structured inventory frames or host names.
+
+Container bundles include mapping keys while keeping them separate from task-routing identities.
+Mapping keys do not consume the five-identity task-routing threshold or change inventory/repository fallback, including when a mapping shares the inventory key.
+Mapping destinations accept the same hostname syntax as the API.
+A Git URL prefix alone is not an explicit SSH route and does not create a credential conflict.
 Keep private values out of normal API responses, events, task summaries, and the value-free mapping descriptors.
 Local, Docker, and Kubernetes execution must receive the same reviewed mapping behavior while retaining task-secret transport, executor-image selection, and SSH binding contracts.
 Container preparation removes only generated runner-local SSH arguments; operator-authored SSH options remain intact.

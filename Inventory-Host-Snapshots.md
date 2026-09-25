@@ -7,6 +7,10 @@ normal Ansible playbook run. Offer the same operation explicitly through a
 normal task with `params.inventory_refresh=true`, returning after resolution
 without executing the playbook.
 
+Refresh is discovery-only even when the selected template is a Build template.
+It receives no build version and never starts autorun deployment tasks after local or remote completion.
+Refresh tasks cannot be selected as deployment build sources. Build numbering and the deployment build selector skip refresh records, including older records carrying a version; paging preserves access to earlier real builds.
+
 ## Context and alternatives
 
 Inventory files, scripts, plugins, vaults, and template variables are evaluated
@@ -22,6 +26,8 @@ arguments and the playbook directory, captures raw output privately, and emits
 bounded host/group records. Vault prompt responses are converted to private
 temporary password files for inventory resolution; values are removed from the
 environment before the inventory subprocess and playbook run.
+
+The local resolver directory and script retain private permissions and are owned by the configured process user, allowing the Ansible subprocess to read them after changing user.
 
 ## Persistence and history
 
