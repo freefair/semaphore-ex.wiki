@@ -8,6 +8,16 @@ The **Keys** tab lists the credentials of the project with their type. The **Sto
 
 <a id="types"></a>
 
+## API Boolean values
+
+Access-key responses include `empty` and `synchronized` as explicit Boolean
+values. `false` is a value; it is not represented by an absent property.
+`empty` describes whether the material or source reference required by the key
+type is missing. It does not expose secret material or verify remote connectivity.
+Versions through `v2.20.0-ex.2.1.4` omit these fields when false; clients that also
+support those versions can apply the old default only for that compatibility case.
+See [ADR 0028](ADR-0028-Explicit-API-Booleans) for the response contract.
+
 ## Types
 
 <a id="1-ssh"></a>
