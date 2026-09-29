@@ -112,6 +112,12 @@ See [ADR 0027](ADR-0027-Host-Credential-Mapping-Compatibility) and [Host config]
 The upstream host-config table belongs to canonical migration `2.20.7`.
 Keep inventory host snapshots separately in EX migration `2.20.5-ex1.5`.
 
+### Workflow revision compatibility
+
+Preserve the EX version projection behind upstream revision endpoints. Public `revision_id` identifies an EX immutable version; nullable upstream graph-revision foreign keys reference a different table and remain internal. Runs continue to execute and authorize against their full EX snapshots. Keep the definition `revision` CAS token and adopt returned server IDs after saves.
+
+Canonical migration `2.20.8` belongs to upstream. Its post-apply hook does not attach EX runs to the upstream revision table; their immutable EX version IDs remain authoritative. Its reviewed rollback drops foreign keys before supporting indexes and uses table-qualified MySQL/MariaDB `DROP INDEX`. Preserve every existing EX migration identity and checksum. Both `/runs` and legacy `/run` start routes require the same execution review and workflow permissions. Keep the project deletion lock and active-run guard. See [ADR 0029](ADR-0029-Workflow-Revision-Compatibility).
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.

@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — Upstream workflow editor and revision compatibility
+  - [x] Adopt the canvas controls, quick-add, keyboard navigation and undo/redo while retaining EX authoring controls
+  - [x] Project revision reads onto immutable EX versions, retaining CAS, permissions and run snapshots
+  - [x] Preserve canonical migration 2.20.8 with independent EX history and portable rollback
+  - [x] Retain both workflow-start routes and protect active runs from project deletion
+  - See [ADR 0029](ADR-0029-Workflow-Revision-Compatibility) and [Workflow editor](Workflow-Editor-Validation).
+
 This checklist records earlier delivery and verification work. It is not the current operator runbook: references below to rebases, documentation sites or former pipelines describe historical work.
 Use [Product capabilities](Product-Capabilities), [Product builds](Product-Builds), [Wiki maintenance](Editing-the-Wiki) and [Upstream maintenance](Upstream-Maintenance) for current behavior.
 

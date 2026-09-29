@@ -32,7 +32,8 @@ downstream nodes are launched according to the edge conditions.
 1. Open your project and go to **Workflows**.
 2. Click **New Workflow**.
 3. In the graphical editor:
-   - Drag nodes from the palette onto the canvas.
+   - Drag nodes from the palette onto the canvas, or use quick-add.
+   - Use canvas zoom, fit, tidy-up, and undo/redo controls as needed.
    - Connect nodes by dragging from one node's output handle to another.
    - Click a node or edge to edit its properties in the side panel.
 4. Set a **name** (and optionally a **start version** for run versioning).
@@ -183,7 +184,7 @@ and [Execution review](Execution-Review).
 inspect their changes, or preview and confirm **Restore**. Restoration creates a
 new revision and retains the original history. Each run remains bound to its
 saved definition version. These definition versions are separate from the
-optional run version labels above.
+optional run version labels above. The run view labels the saved definition revision and keeps its frozen graph visible after later definition edits.
 
 ## Cross-project template references
 
@@ -211,3 +212,7 @@ Workflow templates and runs are available under
 [API documentation](API-Guide) for request and response schemas, including
 `delay` node fields (`delay_seconds`) and the stop endpoint
 (`POST …/runs/{run_id}/stop`).
+
+Start runs with `POST …/workflows/{workflow_id}/runs`. The previous `/run` path remains supported with the same permission and execution-review requirements. Revision read endpoints project the existing immutable version history; see [Editor and revision contracts](Workflow-Editor-Validation#revision-api-compatibility).
+
+A project with active workflow runs cannot be deleted. Stop those runs and wait for reconciliation to finish before deleting the project.

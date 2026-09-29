@@ -59,6 +59,12 @@ Create and update return `422 WORKFLOW_VALIDATION_FAILED` with located issues wh
 
 Create, validate, and update accept workflow definition bodies up to 8 MiB. Larger requests are rejected before JSON decoding with HTTP `413` and code `WORKFLOW_DEFINITION_TOO_LARGE`; the 200-node and 1,000-edge semantic limits remain a separate validation boundary.
 
+## Canvas interactions
+
+Use the palette or the canvas quick-add control to insert nodes. The canvas provides zoom, fit, tidy-up, and keyboard navigation. Undo and redo apply to graph edits; saving, discarding, reloading, or restoring a definition starts a new editing history. Leaving with unsaved changes requires confirmation.
+
+Expression edges retain their expressions and labels when moved, reconnected, or saved. EX node properties remain available in the side panel, including artifacts, parameters, approval policies, and pinned cross-project references.
+
 ## Editor lifecycle
 
 The editor keeps the last loaded or saved definition as its baseline. **Discard** restores that baseline, including layout. **Validate** calls the authoritative validation endpoint. **Save** first validates, then replaces the local graph with the server response so temporary IDs and the new revision are adopted. A revision conflict leaves the local graph untouched and exposes an explicit action to reload the current server definition.
@@ -80,3 +86,9 @@ History reads require workflow visibility. Restore requires edit permission and
 also administer permission when the restored access or approval policy changes.
 A version message is optional and limited to 512 bytes. A restore revalidates
 current references and permissions; it does not rewrite existing runs.
+
+## Revision API compatibility
+
+`GET /workflows/{workflow_id}/revisions` lists immutable definition revisions, newest first, using the existing bounded `count` and `before` pagination contract. `GET /workflows/{workflow_id}/revisions/{revision_id}` returns a readable historical definition. The public revision ID is the immutable EX version ID, not the ordinal version number or the physical upstream graph-revision ID.
+
+Semaphore EX retains all saved revisions. `has_runs` indicates whether a run references that exact version. Both endpoints enforce current workflow visibility and historical-definition access through the existing version service. See [ADR 0029](ADR-0029-Workflow-Revision-Compatibility).
