@@ -118,6 +118,14 @@ Preserve the EX version projection behind upstream revision endpoints. Public `r
 
 Canonical migration `2.20.8` belongs to upstream. Its post-apply hook does not attach EX runs to the upstream revision table; their immutable EX version IDs remain authoritative. Its reviewed rollback drops foreign keys before supporting indexes and uses table-qualified MySQL/MariaDB `DROP INDEX`. Preserve every existing EX migration identity and checksum. Both `/runs` and legacy `/run` start routes require the same execution review and workflow permissions. Keep the project deletion lock and active-run guard. See [ADR 0029](ADR-0029-Workflow-Revision-Compatibility).
 
+### Audit logging and TLS export
+
+Keep canonical upstream migration `2.20.9` and the columnar audit event schema. Integrate recording around EX authentication, permission and durable mutation boundaries. The selected Enhanced exporter must send configured TLS Syslog events, resume SQL cursors, and stop when HA ownership is lost; a compiling null exporter is not implemented delivery. Keep the signed webhook's separate schema and transactional outbox. New destinations start at the current sequence before `audit.lifecycle/start`. See [ADR 0030](ADR-0030-Audit-Logging-Compatibility) and [Audit log](Audit-Log).
+
+### SQLite transaction entry
+
+Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.

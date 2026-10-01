@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Upstream audit logging and TLS Syslog compatibility
+  - [x] Preserve canonical migration 2.20.9 and independent EX history
+  - [x] Record authentication, identity and role-definition events through active EX handlers while preserving MFA, permissions and CAS
+  - [x] Deliver the canonical envelope over verified TLS with durable cursors and bounded HA lease handling
+  - [x] Preserve the existing signed webhook stream independently
+  - [x] Correct SQLite WAL transaction entry for atomic task status and notification writes
+  - See [Audit log](Audit-Log), [ADR 0030](ADR-0030-Audit-Logging-Compatibility) and [ADR 0031](ADR-0031-SQLite-Write-Transactions).
+
 - [x] Maintenance — Upstream workflow editor and revision compatibility
   - [x] Adopt the canvas controls, quick-add, keyboard navigation and undo/redo while retaining EX authoring controls
   - [x] Project revision reads onto immutable EX versions, retaining CAS, permissions and run snapshots

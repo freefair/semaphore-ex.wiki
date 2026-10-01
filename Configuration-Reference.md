@@ -45,6 +45,7 @@ Map members inherit the parent environment variable as a JSON object, not indivi
 - [Logging and metrics](#logging-and-metrics)
 - [Teams and invitations](#teams-and-invitations)
 - [High availability](#high-availability)
+- [Audit log](#audit-log)
 - [Debugging](#debugging)
 
 ## Database
@@ -396,6 +397,21 @@ Running several nodes against one database. See [High availability](High-Availab
 | `ha.redis.user` | `SEMAPHORE_HA_REDIS_USER` | string | `""` | Username for the Redis server. |
 | `ha.redis.tls` | `SEMAPHORE_HA_REDIS_TLS` | boolean | `false` | Enable TLS for the Redis connection. |
 | `ha.redis.tls_skip_verify` | `SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | boolean | `false` | Skip TLS certificate verification for the Redis connection. |
+
+## Audit log
+
+[Audit logging](Audit-Log) records authentication and identity events in SQL, with optional TLS Syslog export. It is separate from the administrator-managed signed audit webhook.
+
+| Option | Environment variable | Type | Default | Description |
+|---|---|---|---|---|
+| `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | boolean | `false` | Enable recording and any configured audit Syslog exporter. |
+| `audit.instance_id` | `SEMAPHORE_AUDIT_INSTANCE_ID` | string | `""` | Required when enabled: 1–255 printable ASCII characters without spaces. |
+| `audit.trusted_proxy_cidrs` | `SEMAPHORE_AUDIT_TRUSTED_PROXY_CIDRS` | array of strings | `[]` | Proxy networks whose forwarding headers may supply the audit client IP. |
+| `audit.syslog.id` | `SEMAPHORE_AUDIT_SYSLOG_ID` | string | `""` | Stable destination identifier; retain it to resume the existing SQL cursor. |
+| `audit.syslog.address` | `SEMAPHORE_AUDIT_SYSLOG_ADDRESS` | string | `""` | TLS receiver host and port. Required with a destination ID. |
+| `audit.syslog.timeout` | `SEMAPHORE_AUDIT_SYSLOG_TIMEOUT` | string | `10s` | Bound connecting and writing to the receiver. |
+| `audit.syslog.ca_file` | `SEMAPHORE_AUDIT_SYSLOG_CA_FILE` | string | `""` | Optional PEM CA file added to system trust. |
+| `audit.syslog.server_name` | `SEMAPHORE_AUDIT_SYSLOG_SERVER_NAME` | string | `""` | Optional certificate-name override; otherwise use the receiver hostname. |
 
 ## Debugging
 

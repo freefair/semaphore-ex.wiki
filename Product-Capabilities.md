@@ -26,7 +26,7 @@ These guides describe the published `develop` implementation; consult release no
 | Authorization | [Project membership and custom roles](Teams), [global/template roles](Global-Template-Roles), workflow-specific permissions and approval roles |
 | Admission policy | [Deployment windows](Deployment-Windows), [policy guardrails](Policy-Guardrails), [reviewed execution](Execution-Review) and project/runner concurrency controls |
 | Notifications | [Task email/chat alerts](Notifications), [governance and durable delivery](Notification-Governance), [PagerDuty](Notifications-PagerDuty), [Opsgenie](Notifications-Opsgenie) and [ServiceNow](Notifications-ServiceNow) |
-| Audit and observability | [Structured logs](Logs), [debug filtering](Debug-Log-Filtering), [Prometheus metrics](Metrics), [audit export](Audit-Webhook-Export) and [signed webhooks](Signed-Webhooks) |
+| Audit and observability | [Structured logs](Logs), [debug filtering](Debug-Log-Filtering), [Prometheus metrics](Metrics), [SQL audit and TLS Syslog](Audit-Log), [signed audit webhook export](Audit-Webhook-Export) and [signed webhooks](Signed-Webhooks) |
 | Terraform state | [Encrypted HTTP state versions, alias credentials and durable backend locks](Terraform-State-Backend); task CLI limitations are documented separately in the execution guide |
 | High availability | [Multiple server nodes, cluster status, coordinated ownership, recovery and operator runbooks](High-Availability) with shared SQL and Redis |
 | Operations | [Backup-aware upgrades](Upgrading), [encryption key rotation](Security-Encryption), [configuration reference](Configuration-Reference), [CLI](CLI-Commands) and [reproducible product builds](Product-Builds) |

@@ -55,6 +55,7 @@
 - [Snap (deprecated)](Snap-Installation)
 - [Installation](Installation)
 - [Manually installing Semaphore](Manual-Installation)
+- [Audit log and TLS Syslog](Audit-Log)
 - [Logs](Logs)
 - [Metrics](Metrics)
 - [DingTalk](Notifications-DingTalk)

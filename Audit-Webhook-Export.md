@@ -1,6 +1,6 @@
 <a id="audit-webhook-export"></a>
 
-Audit webhook export sends a versioned, allowlisted audit stream from an Enhanced Edition installation to an administrator-controlled HTTPS receiver.
+Audit webhook export sends a versioned, allowlisted audit stream from a Semaphore EX installation to an administrator-controlled HTTPS receiver.
 It uses a transactional outbox so a persisted audit event is never separated from its delivery record.
 
 - [Delivery Architecture](#delivery-architecture)
@@ -10,6 +10,8 @@ It uses a transactional outbox so a persisted audit event is never separated fro
 - [Administration UI](#administration-ui)
 - [Metrics](#metrics)
 - [Verification](#verification)
+
+The [SQL audit log and TLS Syslog exporter](Audit-Log) is a separate stream. Its `audit.enabled` switch does not configure this webhook, and the two streams retain different schemas and event coverage.
 
 ## Delivery Architecture
 
