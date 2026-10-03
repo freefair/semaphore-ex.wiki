@@ -119,6 +119,23 @@ To avoid reinstalling on every run, Semaphore stores a checksum of each requirem
 
 **Skip Galaxy install** can be exposed in the task run form by enabling the checkbox of the same name under **Prompts** at the bottom of the section. When a prompt is enabled, the value chosen at run time overrides the template default.
 
+#### Private Git dependencies
+
+Roles and collections with Git sources can reuse the repository access key during Galaxy installation.
+For an HTTPS repository with a login/password key, Semaphore EX authenticates dependency URLs on the same scheme, host and port.
+The dependency path may differ from the main repository path.
+Keep credentials in the Key Store; requirements files contain ordinary credential-free URLs.
+
+Project [Host config](Host-Config) mappings remain available for other destinations or more specific URL prefixes.
+Repository and mapping rewrites are combined, and Git selects the longest matching prefix.
+SSH dependencies retain the task's selected identities and host-key checking policy.
+If authentication fails, Git fails without opening a terminal credential prompt unless task configuration explicitly overrides that behavior.
+
+The same credential routing applies to local and remote execution and to Docker/Kubernetes Galaxy bootstrap.
+Container repository rewrites are scoped to dependency installation and are not added to the normal playbook environment.
+Task output masks repository passwords, tokens and their URL-encoded forms.
+Use HTTPS or SSH for private dependencies; existing HTTP repository compatibility remains unchanged and does not provide encrypted transport.
+
 <a id="galaxy-extra-args"></a>
 
 #### Extra Galaxy arguments

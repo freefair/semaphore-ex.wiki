@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — Private Galaxy dependency authentication
+  - [x] Reuse repository credentials alongside project host mappings
+  - [x] Preserve task-scoped SSH selection and quoted host-policy paths
+  - [x] Apply the shared authentication policy to container dependency bootstrap
+  - [x] Mask repository secrets and URL-encoded forms at the task-log boundary
+  - See [Ansible requirements](Ansible#galaxy-requirements) and [ADR 0032](ADR-0032-Galaxy-Credential-Compatibility).
+
 - [x] Maintenance — Upstream audit logging and TLS Syslog compatibility
   - [x] Preserve canonical migration 2.20.9 and independent EX history
   - [x] Record authentication, identity and role-definition events through active EX handlers while preserving MFA, permissions and CAS

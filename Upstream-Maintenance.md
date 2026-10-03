@@ -112,6 +112,19 @@ See [ADR 0027](ADR-0027-Host-Credential-Mapping-Compatibility) and [Host config]
 The upstream host-config table belongs to canonical migration `2.20.7`.
 Keep inventory host snapshots separately in EX migration `2.20.5-ex1.5`.
 
+### Private Galaxy dependency authentication
+
+Keep repository Git authentication during Galaxy installation alongside project host mappings and EX task-scoped SSH selection.
+Repository HTTP(S) rewrites match the exact scheme, host and port; merge all `GIT_CONFIG_PARAMETERS` entries so a mapping does not erase the repository rule.
+Preserve quoted SSH configuration paths and configured host-key policies.
+
+Local and remote runners use the same installation path.
+Container bootstrap has a separate execution path and must consume the shared rewrite policy from a mode-0600 credential file used only for dependency installation.
+The normal playbook environment must not inherit the repository-wide rewrite.
+Register repository secret values and their URL-encoded forms at both local and remote log boundaries before commands execute.
+Tests using real Git must isolate credential helpers; cached fixture credentials can invalidate an unauthenticated control.
+See [ADR 0032](ADR-0032-Galaxy-Credential-Compatibility) and [Ansible requirements](Ansible#galaxy-requirements).
+
 ### Workflow revision compatibility
 
 Preserve the EX version projection behind upstream revision endpoints. Public `revision_id` identifies an EX immutable version; nullable upstream graph-revision foreign keys reference a different table and remain internal. Runs continue to execute and authorize against their full EX snapshots. Keep the definition `revision` CAS token and adopt returned server IDs after saves.
