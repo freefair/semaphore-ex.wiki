@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — Resource, task and runner audit compatibility
+  - [x] Record active EX resource and task paths with trusted actor and trigger provenance
+  - [x] Preserve preflight/admission policy, conditional HA transitions and graceful-stop evidence
+  - [x] Delete secret storages and dependent credentials atomically
+  - [x] Carry task/workflow identity through local, remote and container execution
+  - See [Audit log](Audit-Log), [task environment](Environment-Variables#task-and-workflow-identity), and [ADR 0033](ADR-0033-Resource-and-Task-Audit-Compatibility).
+
 - [x] Maintenance — Private Galaxy dependency authentication
   - [x] Reuse repository credentials alongside project host mappings
   - [x] Preserve task-scoped SSH selection and quoted host-policy paths

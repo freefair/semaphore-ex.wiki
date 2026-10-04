@@ -96,3 +96,17 @@ This is equivalent to setting `runner.executor.type` and nested `runner.executor
 ## Secret environment variables in Variable Groups
 
 In addition to global environment variables, you can define per-project secrets in Variable Groups. Secret keys are masked in the UI and logs. See `User Guide → Variable Groups` for usage and Terraform integration with `TF_VAR_*` variables.
+
+## Task and workflow identity
+
+Semaphore EX supplies these variables to task commands for every app, including Ansible and Terraform:
+
+| Variable | Value |
+|---|---|
+| `SEMAPHORE_PROJECT_ID` | The project that owns the task. |
+| `SEMAPHORE_TASK_ID` | The current task ID. |
+| `SEMAPHORE_WORKFLOW_RUN_ID` | The workflow run ID, when the task belongs to a workflow. |
+| `SEMAPHORE_WORKFLOW_ID` | The workflow template ID resolved from that run. |
+| `SEMAPHORE_WORKFLOW_URL` | The run page URL, when workflow identity and `web_host` are available. |
+
+The same identity accompanies local and remote execution and the protected Docker/Kubernetes task bundle. Cross-project template execution retains the consuming task's project and workflow identity. These values identify the task; they do not grant API access or replace permission checks. The process preparing execution uses its configured `web_host` to build the run URL; remote runners therefore also need a usable `web_host` when their task commands require this variable.

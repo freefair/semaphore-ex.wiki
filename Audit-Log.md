@@ -1,4 +1,4 @@
-Semaphore EX can record authentication and account activity in SQL and send it to a Syslog receiver over verified TLS. Recording is disabled by default. This feature is included in the product and has no license requirement.
+Semaphore EX can record authentication, account, resource and task activity in SQL and send it to a Syslog receiver over verified TLS. Recording is disabled by default. This feature is included in the product and has no license requirement.
 
 The [signed audit webhook](Audit-Webhook-Export) is a separate stream with its existing administration API, event schema and delivery history. Enabling `audit.enabled` does not enable or replace that webhook.
 
@@ -16,7 +16,30 @@ audit:
 
 Events contain a stable event ID, SQL sequence, database timestamp, actor, outcome, target and allowlisted metadata. Token values are represented by fingerprints. Failed login names and account names may contain personal data. Request bodies, passwords, secret values and task output are not event fields.
 
-Recording covers the integrated authentication, MFA enrollment/completion, user, API-token, external-identity, project-membership, global and project role-definition, and template-permission handlers, settings changes, and server startup. Managed LDAP failures and explicit LDAP/OIDC links use the same new event stream without changing their existing signed-webhook records. Coverage is distinct from the EX webhook event catalog; this stream is not a complete history of every resource mutation. CLI database commands do not pass through HTTP audit middleware.
+Recording covers authentication and MFA, users and API tokens, external identities, project membership and role definitions, template permissions, project resources and backup operations, environments and credentials, configured secret-storage operations, task execution and runner lifecycle. Settings changes and server startup are recorded too. Managed LDAP failures and explicit LDAP/OIDC links retain their existing signed-webhook records as well.
+
+### Task and runner events
+
+Task creation records its server-derived trigger: API, schedule, integration, autorun or workflow. Approval requests and decisions, stop requests, task completions and task-history deletion have distinct actions. Runner events cover administration, registration and unregistration, invalid registration tokens, and rejected status reports.
+
+For a completion event, `metadata.result` contains the persisted task status. `metadata.end_reason` identifies a server timeout or lost runner when available. A stop request is separate from completion: tasks requiring executor shutdown evidence remain stopping until their lifecycle confirms termination. The initiating user and the component or runner completing the task are separate identities. Completion reasons may be absent after HA hydration; this optional metadata is not a durable cause history. A queued task stopped before execution may have no completion event.
+
+Task arguments, variables, output, runner tags, repository URLs, host-config URLs and integration aliases are not audit fields. During an HA rolling upgrade, a node running older code may omit newly introduced events.
+
+### Partial resource operations
+
+Some operations persist a resource before a later step fails. Their events describe the saved result with `metadata.partial=true` and a bounded reason:
+
+| Reason | Persisted operation and incomplete step |
+|---|---|
+| `secret_failed` | An environment was saved or deleted, but a secret operation failed. |
+| `inventory_failed` | A template was created, but its generated inventory was not. |
+| `restore_failed` | A project was created from backup, but restoring its contents did not finish. |
+| `setup_failed` | A project was created, but its setup did not finish. |
+
+These events can accompany an HTTP error because the request completed only partly. Denied or stale operations are not successful resource mutations.
+
+Coverage remains distinct from the EX signed-webhook catalog and is not a complete history of every mutation. Direct CLI database commands bypass HTTP recording; workflow lifecycle, scheduled background secret sync, cache operations and other unintegrated paths must not be assumed to emit an event merely because related API operations do. See [the integration contract](ADR-0033-Resource-and-Task-Audit-Compatibility).
 
 ## Reverse proxies
 
