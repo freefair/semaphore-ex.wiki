@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — HEC audit export and repository browse compatibility
+  - [x] Deliver canonical audit events over verified HTTPS HEC with durable destination cursors and HA ownership
+  - [x] Preserve Syslog alongside HEC and reject conflicting destination IDs
+  - [x] Recover incomplete repository checkouts with serialized, cancellable browse access
+  - [x] Redact repository and host-mapping credentials in debug output
+  - See [Audit log](Audit-Log), [Repositories](Repositories), and [ADR 0034](ADR-0034-HEC-and-Repository-Compatibility).
+
 - [x] Maintenance — Resource, task and runner audit compatibility
   - [x] Record active EX resource and task paths with trusted actor and trigger provenance
   - [x] Preserve preflight/admission policy, conditional HA transitions and graceful-stop evidence

@@ -135,6 +135,18 @@ Canonical migration `2.20.8` belongs to upstream. Its post-apply hook does not a
 
 Keep canonical upstream migration `2.20.9` and the columnar audit event schema. Integrate recording around EX authentication, permission and durable mutation boundaries. The selected Enhanced exporter must send configured TLS Syslog events, resume SQL cursors, and stop when HA ownership is lost; a compiling null exporter is not implemented delivery. Keep the signed webhook's separate schema and transactional outbox. New destinations start at the current sequence before `audit.lifecycle/start`. See [ADR 0030](ADR-0030-Audit-Logging-Compatibility) and [Audit log](Audit-Log).
 
+### HEC export and repository debug output
+
+Keep HEC functional in the selected Enhanced exporter when merging audit configuration changes.
+Preserve distinct destination IDs, durable per-destination cursors, HA ownership, HTTPS validation, bounded requests and redirect rejection.
+A failed or unacknowledged HEC delivery must remain pending.
+Syslog and the EX signed webhook remain independent channels.
+
+Retain upstream repository checkout validation and per-checkout browse serialization.
+Process debug output is a credential boundary: register repository and project-mapping values before child output can reach it.
+Keep the shared task executor's lifecycle and SSH behavior intact.
+See [ADR 0034](ADR-0034-HEC-and-Repository-Compatibility).
+
 ### Resource and task audit integration
 
 Preserve task audit recording at the active EX creation and persisted lifecycle boundaries, including preflight, automatic admission and workflow starts. Keep trusted actor/trigger provenance separate from caller-supplied task fields. SQL status changes and assignment-generation fences remain authoritative; a stop request does not prove process termination. Resource audit hooks must follow the selected Enhanced handler and custom role-permission mask, with partial-success metadata when a later step fails.

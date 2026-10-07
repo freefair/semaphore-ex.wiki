@@ -41,7 +41,7 @@ The default column describes an omitted setting, not the current value on an exi
 |---|---|---|---|
 | `tls.enabled` | `SEMAPHORE_TLS_ENABLED` | `false` | [HTTPS](Security-Network): enable the server TLS listener; configure certificate and key. |
 | `ha.enabled` | `SEMAPHORE_HA_ENABLED` | `false` | [High availability](High-Availability): enable cluster coordination. |
-| `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | `false` | [Audit log](Audit-Log): record SQL events and start a configured TLS Syslog exporter; requires an instance ID. |
+| `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | `false` | [Audit log](Audit-Log): record SQL events and start configured TLS Syslog and HTTPS HEC exporters; requires an instance ID. |
 | `metrics.enabled` | `SEMAPHORE_METRICS_ENABLED` | `false` | [Metrics](Metrics): expose the Prometheus endpoint. |
 | `jwt.enabled` | `SEMAPHORE_JWT_ENABLED` | `false` | [Task JWTs](Task-JWTs): publish JWKS and permit issuance for templates that also enable JWTs. |
 | `ldap_enable` | `SEMAPHORE_LDAP_ENABLE` | `false` | [LDAP](LDAP): enable the legacy flat LDAP configuration; database-managed providers have separate lifecycle controls. |

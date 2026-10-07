@@ -400,11 +400,11 @@ Running several nodes against one database. See [High availability](High-Availab
 
 ## Audit log
 
-[Audit logging](Audit-Log) records authentication and identity events in SQL, with optional TLS Syslog export. It is separate from the administrator-managed signed audit webhook.
+[Audit logging](Audit-Log) records authentication and identity events in SQL, with optional TLS Syslog and HTTPS HEC export. It is separate from the administrator-managed signed audit webhook.
 
 | Option | Environment variable | Type | Default | Description |
 |---|---|---|---|---|
-| `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | boolean | `false` | Enable recording and any configured audit Syslog exporter. |
+| `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | boolean | `false` | Enable recording and configured audit exporters. |
 | `audit.instance_id` | `SEMAPHORE_AUDIT_INSTANCE_ID` | string | `""` | Required when enabled: 1–255 printable ASCII characters without spaces. |
 | `audit.trusted_proxy_cidrs` | `SEMAPHORE_AUDIT_TRUSTED_PROXY_CIDRS` | array of strings | `[]` | Proxy networks whose forwarding headers may supply the audit client IP. |
 | `audit.syslog.id` | `SEMAPHORE_AUDIT_SYSLOG_ID` | string | `""` | Stable destination identifier; retain it to resume the existing SQL cursor. |
@@ -412,6 +412,16 @@ Running several nodes against one database. See [High availability](High-Availab
 | `audit.syslog.timeout` | `SEMAPHORE_AUDIT_SYSLOG_TIMEOUT` | string | `10s` | Bound connecting and writing to the receiver. |
 | `audit.syslog.ca_file` | `SEMAPHORE_AUDIT_SYSLOG_CA_FILE` | string | `""` | Optional PEM CA file added to system trust. |
 | `audit.syslog.server_name` | `SEMAPHORE_AUDIT_SYSLOG_SERVER_NAME` | string | `""` | Optional certificate-name override; otherwise use the receiver hostname. |
+
+| `audit.splunk_hec.id` | `SEMAPHORE_AUDIT_SPLUNK_HEC_ID` | string | `""` | Stable destination ID, distinct from Syslog. Retain it when the URL changes. |
+| `audit.splunk_hec.url` | `SEMAPHORE_AUDIT_SPLUNK_HEC_URL` | string | `""` | Full HTTPS HEC event endpoint. |
+| `audit.splunk_hec.token` | `SEMAPHORE_AUDIT_SPLUNK_HEC_TOKEN` | string | `""` | Required sensitive HEC token; provide through the environment or secret injection. |
+| `audit.splunk_hec.index` | `SEMAPHORE_AUDIT_SPLUNK_HEC_INDEX` | string | `""` | Optional target index; empty uses the token's default index. |
+| `audit.splunk_hec.source` | `SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCE` | string | `semaphore` | HEC source metadata. |
+| `audit.splunk_hec.sourcetype` | `SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCETYPE` | string | `semaphore:audit` | HEC sourcetype metadata. |
+| `audit.splunk_hec.timeout` | `SEMAPHORE_AUDIT_SPLUNK_HEC_TIMEOUT` | string | `10s` | Bound one request and its response. |
+| `audit.splunk_hec.ca_file` | `SEMAPHORE_AUDIT_SPLUNK_HEC_CA_FILE` | string | `""` | Optional PEM CA bundle added to system trust. |
+| `audit.splunk_hec.server_name` | `SEMAPHORE_AUDIT_SPLUNK_HEC_SERVER_NAME` | string | `""` | Optional verified certificate-name override. |
 
 ## Debugging
 

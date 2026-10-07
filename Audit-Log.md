@@ -1,4 +1,4 @@
-Semaphore EX can record authentication, account, resource and task activity in SQL and send it to a Syslog receiver over verified TLS. Recording is disabled by default. This feature is included in the product and has no license requirement.
+Semaphore EX can record authentication, account, resource and task activity in SQL and send it to Syslog or HEC receivers over verified TLS. Recording is disabled by default. This feature is included in the product and has no license requirement.
 
 The [signed audit webhook](Audit-Webhook-Export) is a separate stream with its existing administration API, event schema and delivery history. Enabling `audit.enabled` does not enable or replace that webhook.
 
@@ -53,7 +53,7 @@ audit:
     - 192.0.2.0/24
 ```
 
-Replace the documentation network with your proxy network. Do not trust arbitrary client networks. This setting controls the new audit stream; it does not change the signed webhook's peer-address contract.
+Replace the documentation network with your proxy network. Do not trust arbitrary client networks. IPv4-mapped IPv6 networks such as `::ffff:192.0.2.0/120` are normalized to the equivalent IPv4 prefix; mapped prefixes shorter than `/96` are rejected. This setting controls the new audit stream; it does not change the signed webhook's peer-address contract.
 
 ## TLS Syslog export
 
@@ -76,6 +76,46 @@ Keep the destination ID when changing its address or certificate: SQL remembers 
 Delivery uses RFC 5424 Syslog with RFC 5425 octet-counted TLS framing and the canonical audit JSON envelope as its message body. The message's hostname is the event's node ID, or its instance ID when no node ID is present; the message ID is its event code. Deduplicate retries using `event_id` and order records using `seq`.
 
 After restart, export resumes from the SQL cursor. Receiver failures leave pending rows for retry. HA nodes coordinate one exporter per destination; loss of coordination pauses delivery. A successful network write is not an application acknowledgement from the receiver: undetected transport loss remains possible, and retries or failover may produce duplicates.
+
+## HTTPS HEC export
+
+Semaphore EX can send the canonical audit stream to a Splunk HTTP Event Collector receiver.
+One HEC destination and one Syslog destination can run together, using different destination IDs.
+
+```yaml
+audit:
+  enabled: true
+  instance_id: production-eu
+  splunk_hec:
+    id: security-hec
+    url: https://splunk.example.com:8088/services/collector/event
+    index: security
+    ca_file: /etc/semaphore/siem-ca.pem
+```
+
+Provide the token through `SEMAPHORE_AUDIT_SPLUNK_HEC_TOKEN` using your deployment's secret injection.
+The destination requires an ID, HTTPS URL and nonempty token.
+Use the full event endpoint, with no URL userinfo or fragment.
+The optional CA bundle extends system trust; certificate verification remains enabled.
+If an HTTPS proxy uses a private CA, include its CA in the same trust bundle or system roots.
+The proxy certificate is verified against the proxy hostname; `server_name` applies to the HEC receiver inside the tunnel.
+Standard `HTTPS_PROXY` and `NO_PROXY` settings apply.
+Redirects are rejected so the token cannot be forwarded to another endpoint.
+
+Each HEC envelope contains the canonical audit JSON in `event`, its timestamp in `time`, and the node ID or instance ID in `host`.
+The defaults for `source` and `sourcetype` are `semaphore` and `semaphore:audit`.
+Keep the destination ID when changing the URL so delivery resumes from the same SQL cursor; a new ID starts with new events.
+
+Requests contain up to 100 events.
+An HTTP 2xx response acknowledges a batch only when its bounded body contains a valid HEC JSON response with `code: 0`.
+Empty, oversized or malformed responses, nonzero codes and failed transfers leave the batch pending.
+Failed deliveries remain pending and are retried, including HTTP 4xx responses.
+HA ownership and SQL cursor updates remain independent for each destination.
+A receiver acknowledgement does not prove that the event has been indexed or durably stored: deduplicate retries with `event_id` and retain `seq` for ordering.
+Leave Splunk indexer acknowledgement disabled; this exporter does not poll acknowledgement channels.
+
+For setup details, see the [HEC configuration reference](Configuration-Reference#audit-log) and [Splunk's HEC examples](https://help.splunk.com/en/splunk-enterprise/get-data-in/collect-http-event-data/http-event-collector-examples).
+The implementation contract is recorded in [ADR 0034](ADR-0034-HEC-and-Repository-Compatibility).
 
 ## Verification and operations
 

@@ -36,6 +36,17 @@ For example, `forwarded_env_vars: [HTTP_PROXY, HTTPS_PROXY, NO_PROXY]` forwards 
 Include lowercase variants only when your environment uses them.
 See [Configuration reference](Configuration-Reference).
 
+## Repository browsing and recovery
+
+Playbook browsing caches a checkout for each repository and requested branch.
+Concurrent browse requests for the same checkout are serialized so an incomplete clone is not removed by a second browser request.
+An interrupted clone without Git metadata is replaced by a fresh checkout; a failed pull can also trigger a fresh clone.
+Keep server temporary directories local to each HA node.
+
+When debug logging is enabled, repository operations include a repository prefix in the server log.
+Repository and project-mapping credential values, including HTTP URL passwords and token-only userinfo, are redacted before command output is logged.
+See [the compatibility contract](ADR-0034-HEC-and-Repository-Compatibility).
+
 <a id="creating-a-new-repository"></a>
 
 ## Creating a New Repository
