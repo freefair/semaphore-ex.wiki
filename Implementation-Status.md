@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — Audit retention and repository path suggestions
+  - [x] Preserve canonical migration `2.20.10` and database-clock retention with explicit unexported-event deletion semantics
+  - [x] Expose real Enhanced Syslog/HEC backlog and failed-send metrics through the shared registry
+  - [x] Preserve manual template paths and confined application-specific file/directory suggestions
+  - See [Audit log](Audit-Log), [Task templates](Task-Templates), and [ADR 0035](ADR-0035-Retention-and-Repository-Picker-Compatibility).
+
 - [x] Maintenance — HEC audit export and repository browse compatibility
   - [x] Deliver canonical audit events over verified HTTPS HEC with durable destination cursors and HA ownership
   - [x] Preserve Syslog alongside HEC and reject conflicting destination IDs

@@ -147,6 +147,12 @@ Process debug output is a credential boundary: register repository and project-m
 Keep the shared task executor's lifecycle and SSH behavior intact.
 See [ADR 0034](ADR-0034-HEC-and-Repository-Compatibility).
 
+### Retention and repository path suggestions
+
+Keep canonical upstream migration `2.20.10`, the database-clock cutoff and per-row retention predicate. Retention is optional and intentionally independent of export cursors; preserve its disabled default and document deletion of unexported events. The Enhanced audit factory receives the shared metrics registry and exposes both Syslog and HEC backlog/error collectors. Preserve authenticated metrics access and bounded destination labels.
+
+The template path field accepts manually typed values outside the capped suggestion list. Directory applications list one level at a time; `os.Root` confines directory traversal to the repository. Remote access decrypts keys after permission checks, while local listings do not need an unused remote key. See [ADR 0035](ADR-0035-Retention-and-Repository-Picker-Compatibility).
+
 ### Resource and task audit integration
 
 Preserve task audit recording at the active EX creation and persisted lifecycle boundaries, including preflight, automatic admission and workflow starts. Keep trusted actor/trigger provenance separate from caller-supplied task fields. SQL status changes and assignment-generation fences remain authoritative; a stop request does not prove process termination. Resource audit hooks must follow the selected Enhanced handler and custom role-permission mask, with partial-success metadata when a later step fails.

@@ -121,8 +121,44 @@ The implementation contract is recorded in [ADR 0034](ADR-0034-HEC-and-Repositor
 
 After restart, check the receiver for `event_code: audit.lifecycle`, `action: start`, and your destination ID in `metadata.destinations`. Then perform a login and inspect the corresponding authentication event. A failed MFA challenge must not be recorded as a successful login.
 
-Events are stored in `audit_event`; `audit_event_sequence` owns sequence allocation and `audit_export_state` holds delivery cursors. These tables are created by upstream migration `2.20.9`, independently of EX migration history. Normal database backups include them. This feature has no event browser or automatic retention policy; account for storage growth.
+Events are stored in `audit_event`; `audit_event_sequence` owns sequence allocation and `audit_export_state` holds delivery cursors. These tables are created by upstream migration `2.20.9`, independently of EX migration history. Normal database backups include them. There is no event browser. Retention is disabled by default, so account for storage growth unless you configure it.
 
 An audit persistence failure is reported in the server log without changing the primary action's result. Recording is therefore best effort at the action boundary; SQL atomicity protects the stored event and its sequence, not the preceding domain mutation.
 
 See [all audit configuration keys](Configuration-Reference#audit-log), [feature controls](Feature-Flags), and [the integration decision](ADR-0030-Audit-Logging-Compatibility).
+
+
+## Retention
+
+Set `audit.retention_days` or `SEMAPHORE_AUDIT_RETENTION_DAYS` to a positive number of days to delete older SQL audit events. The default `0` keeps every event; negative values are rejected when audit recording is enabled.
+
+```yaml
+audit:
+  enabled: true
+  instance_id: production-eu
+  retention_days: 365
+```
+
+Retention runs at startup and then approximately hourly, with jitter between HA nodes. Use the same setting on every node. The database clock determines the cutoff, and every deleted row must be older than it. Deletion proceeds in bounded sequence ranges under a ten-minute pass deadline. A later pass continues remaining work. Upstream migration `2.20.10` adds the timestamp index without changing EX migration identities.
+
+Retention deletes old events even when Syslog or HEC has not exported them. Choose a period longer than the longest receiver outage you need to survive. Deletion cannot be reversed by changing the setting. A pass that deletes rows records `audit.retention/delete` with the number deleted and the completed sequence boundary. This retention policy does not delete the independent EX signed-webhook outbox.
+
+## Export metrics
+
+Enable the authenticated [metrics endpoint](Metrics) to scrape the selected Syslog and HEC exporters:
+
+| Metric | Meaning |
+|---|---|
+| `semaphore_audit_export_pending_events` | SQL events after the destination's durable cursor |
+| `semaphore_audit_export_oldest_pending_seconds` | Age of the oldest pending event; zero when the destination is caught up |
+| `semaphore_audit_export_errors_total` | Failed send attempts observed by this server process |
+
+Backlog gauges refresh at most once every 15 seconds per destination and server; failed queries use the same interval. This avoids rescanning the entire backlog for each delivery batch. Failed-send counters update when a send fails.
+
+Each series has a `destination` label containing the configured destination ID. Keep IDs stable and free of confidential data. Error counters reset when a process restarts; sum their increases across HA nodes. Lease contention and normal shutdown are not failed sends. Pending-event gauges describe retained SQL rows, so retention can reduce a backlog without successful delivery.
+
+```promql
+sum by (destination) (increase(semaphore_audit_export_errors_total[15m]))
+```
+
+The sync contract is documented in [ADR 0035](ADR-0035-Retention-and-Repository-Picker-Compatibility).

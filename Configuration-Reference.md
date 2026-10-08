@@ -407,6 +407,7 @@ Running several nodes against one database. See [High availability](High-Availab
 | `audit.enabled` | `SEMAPHORE_AUDIT_ENABLED` | boolean | `false` | Enable recording and configured audit exporters. |
 | `audit.instance_id` | `SEMAPHORE_AUDIT_INSTANCE_ID` | string | `""` | Required when enabled: 1–255 printable ASCII characters without spaces. |
 | `audit.trusted_proxy_cidrs` | `SEMAPHORE_AUDIT_TRUSTED_PROXY_CIDRS` | array of strings | `[]` | Proxy networks whose forwarding headers may supply the audit client IP. |
+| `audit.retention_days` | `SEMAPHORE_AUDIT_RETENTION_DAYS` | integer | `0` | Keep all events at 0; a positive value deletes older SQL audit events at startup and approximately hourly, including events not yet exported. Use the same value on all HA nodes. |
 | `audit.syslog.id` | `SEMAPHORE_AUDIT_SYSLOG_ID` | string | `""` | Stable destination identifier; retain it to resume the existing SQL cursor. |
 | `audit.syslog.address` | `SEMAPHORE_AUDIT_SYSLOG_ADDRESS` | string | `""` | TLS receiver host and port. Required with a destination ID. |
 | `audit.syslog.timeout` | `SEMAPHORE_AUDIT_SYSLOG_TIMEOUT` | string | `10s` | Bound connecting and writing to the receiver. |

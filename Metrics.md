@@ -96,6 +96,9 @@ Histogram families include the standard `_bucket`, `_sum` and `_count` series.
 | `semaphore_enhanced_dependency_latency_seconds` | Dependency latency histogram by `dependency` |
 | `semaphore_enhanced_queue_depth` | Current observed depth by allowlisted `queue` |
 | `semaphore_enhanced_dropped_records_total` | Dropped observability records by `sink`, `reason` |
+| `semaphore_audit_export_pending_events` | Retained SQL audit events after each `destination` cursor |
+| `semaphore_audit_export_oldest_pending_seconds` | Oldest pending audit event age by `destination` |
+| `semaphore_audit_export_errors_total` | Failed Syslog/HEC send attempts by `destination`, counted per server process |
 | `semaphore_audit_webhook_oldest_queued_age_seconds` | Age of the oldest queued audit delivery |
 | `semaphore_audit_webhook_attempts_total` | Audit delivery attempts |
 | `semaphore_audit_webhook_successes_total` | Successful audit deliveries |
@@ -124,3 +127,5 @@ Docker resource gauges hold the latest received sample for a fixed role; they ar
 Dependency health is an observed/initialized value, not a continuous external probe.
 
 Use [audit delivery history](Audit-Webhook-Export), [Docker diagnostics](Docker-Executor#observability) and [Kubernetes diagnostics](Kubernetes-Executor#restart-reconciliation-and-garbage-collection) to investigate the associated state.
+
+See [audit export metrics](Audit-Log#export-metrics) for HA aggregation and retention semantics. Destination labels are configured IDs; keep them free of secrets.

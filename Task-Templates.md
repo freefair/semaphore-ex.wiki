@@ -186,3 +186,12 @@ When a project runner uses the **Docker** or **Kubernetes** executor, each task 
 - Isolated images for security-sensitive templates without changing the runner-wide default
 
 See [Runner configuration](Configuration) for default image settings and [Project runners](Project-Runners) for executor setup.
+
+
+## Repository path suggestions
+
+The template path field accepts a manually typed path, including one absent from suggestions. Refresh suggestions after selecting a repository and branch. Suggestions follow the template application: Ansible offers YAML playbooks, Bash `.sh`, Python `.py`, and PowerShell `.ps1`. Custom applications may select any file.
+
+Terraform, OpenTofu, Terragrunt and Pulumi offer directories. Use `.` for the repository root, or type a path ending in `/` to list its next level. Each suggestion list contains at most 30 entries; a missing suggestion does not make a manually entered path invalid. Hidden tooling directories are excluded, and directory traversal stays within the repository. Ansible also excludes its conventional roles, variable and template directories.
+
+Repository access uses the existing project permissions and configured credentials. Local repository listings do not require decrypting an unused remote credential.
