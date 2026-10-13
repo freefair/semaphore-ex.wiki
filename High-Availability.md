@@ -88,6 +88,7 @@ SQL history is retained for seven days after its last server-timed heartbeat, th
 A node is Ready only if its SQL registration and live Redis heartbeat are both present, it uses the current cluster protocol and schema, it advertises the `cluster-dashboard` capability, and it is not draining.
 Expired heartbeats appear as Stale.
 Schema, protocol, or capability mismatches appear as Incompatible and cannot be Ready.
+The schema identity includes both the upstream and EX migration heads. EX migration `2.20.11-ex1.2` provides storage for the complete identity; migrations must finish before a node registers. See [the migration decision](ADR-Independent-Migration-Histories#ha-schema-identity-storage).
 Draining is an operator-controlled durable state that also prevents readiness.
 
 The existing dashboard table shows node identity, state, last heartbeat, start time, version context, aggregate health counts, Redis diagnostics, and the separate live-event transport state.

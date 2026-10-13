@@ -29,3 +29,23 @@ Tests cover independent histories, exact dependency order, numeric suffix sortin
 A shared numeric tail continues to couple the histories. Running every upstream migration before every EX migration loses the required ordering around individual upstream changes. Both are rejected.
 
 See [Upstream Maintenance](Upstream-Maintenance) for integration and verification rules.
+
+## HA schema identity storage
+
+The cluster registry persists the complete `upstream/<head>;ex/<head>` identity.
+Both heads participate in exact compatibility checks; the value must not be
+truncated or shortened to fit a database column. Two-digit upstream versions
+already make this identity exceed the original 32-character storage limit.
+
+EX migration `2.20.11-ex1.2` widens `cluster__node.schema_version` to text on
+PostgreSQL and MySQL/MariaDB. SQLite already preserves strings beyond a declared
+`varchar` length. The historical table-creation migration remains immutable.
+There is no index on this field and the value is generated from the migration
+registries, so an arbitrary replacement length adds no useful contract.
+
+Rollback retains the wider physical storage. Narrowing to 32 characters would
+reject or truncate valid recorded identities, while older code can read text
+without changing its exact comparison. A full rollback past the table-creation
+migration still removes the table in dependency order. Reapplication is
+idempotent. The database matrix verifies complete identity round trips rather
+than relying on SQLite's permissive length handling alone.
