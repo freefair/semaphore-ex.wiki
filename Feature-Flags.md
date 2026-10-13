@@ -11,12 +11,13 @@ Feature availability and feature enablement are separate. An included feature ca
 
 ## Reported feature flags
 
-`GET /api/info` returns these eleven fields in `features` for the current Semaphore EX implementation.
+`GET /api/info` returns these twelve fields in `features` for the current Semaphore EX implementation.
 They describe included functionality and are not editable configuration keys or environment variables.
 `true` does not mean the feature is configured or active on the instance.
 
 | Flag | Reported value | Feature and effective control |
 |---|---|---|
+| `audit_log_filters` | `true` | [Audit browser filters and CSV/JSONL export](Audit-Log#browse-and-export-events): built-in administrator access to retained canonical events. |
 | `project_runners` | `true` | [Project runners](Project-Runners): registration, runner enabled state and project permissions. |
 | `terraform_backend` | `true` | [Terraform HTTP state backend](Terraform-State-Backend): state aliases, credentials and permissions. |
 | `task_summary` | `true` | [Task summaries](Tasks#task-window): results from supported task execution. |

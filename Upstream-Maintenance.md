@@ -153,6 +153,16 @@ Keep canonical upstream migration `2.20.10`, the database-clock cutoff and per-r
 
 The template path field accepts manually typed values outside the capped suggestion list. Directory applications list one level at a time; `os.Root` confines directory traversal to the repository. Remote access decrypts keys after permission checks, while local listings do not need an unused remote key. See [ADR 0035](ADR-0035-Retention-and-Repository-Picker-Compatibility).
 
+### Audit browser, filters and downloads
+
+Keep the admin-only audit read middleware, same-origin browser checks and explicit `can_read_audit_log` user field.
+Preserve upstream cursor paging, retry/error states, detailed event cards and responsive layout.
+The selected Enhanced audit controller implements filtering and CSV/JSONL export; the root null controller remains unselected compatibility scaffolding.
+Neither the controller nor its factory receives a subscription service, and the selected UI contains no upgrade notice or edition gate.
+Keep SQL-bound filter values, cancellation, download safety and observable filter/export tests when the seam changes.
+Canonical migration `2.20.11` remains upstream-owned, including reversible filter and timestamp indexes.
+See [ADR 0036](ADR-0036-Audit-Browser-Compatibility) and [Audit log](Audit-Log).
+
 ### Resource and task audit integration
 
 Preserve task audit recording at the active EX creation and persisted lifecycle boundaries, including preflight, automatic admission and workflow starts. Keep trusted actor/trigger provenance separate from caller-supplied task fields. SQL status changes and assignment-generation fences remain authoritative; a stop request does not prove process termination. Resource audit hooks must follow the selected Enhanced handler and custom role-permission mask, with partial-success metadata when a later step fails.
@@ -379,3 +389,19 @@ are separate work unless they break the selected build or are explicitly include
 
 Retain verification evidence. Remove only this run's generated artifacts, and delete
 recovery branches or restored stashes only with explicit cleanup authorization.
+
+### Workflow public outputs and edge inputs
+
+Keep public task outputs separate from declared, possibly sensitive EX artifacts.
+Exclude `semaphore_workflow_outputs` from the public collector and validate runner output before publishing terminal success.
+Preserve runner generations, task redaction, container isolation and the existing structured artifact callback.
+
+Persist edge mappings through definition SQL, canonical fingerprints, immutable versions and run presentation.
+Default `by_name` fields remain omitted from the fingerprint to preserve historical versions; explicit empty mappings remain meaningful.
+Use the frozen destination survey and canonical graph order for deterministic, permission-aware resolution.
+Unresolved public inputs fail through fenced workflow-node persistence rather than an unfenced synthetic task insert.
+
+Upstream subsequently changed migration `2.20.10` to add edge mapping columns.
+The shipped EX copy remains immutable; `2.20.11-ex1.1` supplies these columns through the independent EX namespace.
+Review future upstream schema changes for duplicate additions rather than rewriting this history.
+See [ADR 0037](ADR-0037-Workflow-Output-Compatibility).

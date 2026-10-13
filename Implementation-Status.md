@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — Audit browser, filters and downloads
+  - [x] Preserve canonical upstream migration `2.20.11` and independent EX identities
+  - [x] Browse retained events with administrator access, cursor paging and included filters
+  - [x] Download complete CSV/JSONL envelopes with explicit resource bounds and safe failure behavior
+  - [x] Preserve the legacy EX audit endpoint and its delegated permissions at the existing path
+  - See [Audit log](Audit-Log) and [ADR 0036](ADR-0036-Audit-Browser-Compatibility).
+
 - [x] Maintenance — Audit retention and repository path suggestions
   - [x] Preserve canonical migration `2.20.10` and database-clock retention with explicit unexported-event deletion semantics
   - [x] Expose real Enhanced Syslog/HEC backlog and failed-send metrics through the shared registry

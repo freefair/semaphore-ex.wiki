@@ -12,6 +12,7 @@ SQL stores the run-scoped value and provenance, while workflow definitions and u
 - [Sensitive Values](#sensitive-values)
 - [Run Metadata API and UI](#run-metadata-api-and-ui)
 - [Persistence and Retry Semantics](#persistence-and-retry-semantics)
+- [Public Task Outputs and Edge Inputs](#public-task-outputs-and-edge-inputs)
 
 ## Definition Contract
 
@@ -158,3 +159,53 @@ Retry capture replaces artifacts only for the exact task attempt being handled.
 Input resolution selects only the producer task and attempt attached to the same workflow run.
 Artifacts from another project, run, node, task, or attempt cannot satisfy a reference.
 Binary files, downloads, retention policies, and garbage collection use the separate [workflow file artifact contract](Workflow-File-Artifacts).
+
+## Public Task Outputs and Edge Inputs
+
+Public task outputs provide a separate, non-secret data path alongside declared EX artifacts.
+A workflow task can write a flat JSON object to the path in `SEMAPHORE_OUTPUTS_FILE`:
+
+```bash
+printf '%s\n' '{"image_tag":"1.4.2","region":"eu"}' > "$SEMAPHORE_OUTPUTS_FILE"
+```
+
+The task process writes output names and values, not the internal storage envelope.
+The file must be a regular file containing a JSON object, with at most 100 values, 32 KiB per compact JSON value, and 256 KiB for the complete document.
+Names use the workflow output-name contract; invalid files fail the producer instead of passing partial data downstream.
+Missing or empty files produce no outputs.
+
+Ansible publishes public values through run-level `ansible.builtin.set_stats` with `per_host: false`.
+Terraform-family tasks also capture non-sensitive outputs from `output -json`; sensitive, invalid, oversized, or excess outputs are skipped with bounded reasons.
+Container execution allows up to 4 MiB of private raw Terraform JSON before filtering. The public document still has the 256 KiB limit above.
+If raw capture exceeds its bound or fails, the task reports that capture was unavailable without logging raw values; successful Terraform execution keeps its original result.
+Task images need no Python interpreter for this capture and transfer; Kubernetes uses its configured helper image for the private reader.
+Docker task images that publish outputs must provide `tar` as well as the existing shell tools. Alpine and BusyBox images include it. Ordinary Terraform tasks outside workflows do not invoke output capture.
+A value written explicitly to the output file wins over a Terraform value with the same name.
+Output values are captured only on successful execution.
+The resulting task presentation uses a `values` object and optional `skipped` reasons.
+Do not write secrets to this public channel.
+The reserved `semaphore_workflow_outputs` statistic remains exclusive to the typed, encrypted EX channel described above and is excluded from public outputs.
+
+On a connection into a local task node, matching output names feed non-secret survey variables by default.
+Enable **Map inputs explicitly** on the connection to map a different output key to a survey variable.
+An empty explicit mapping list passes no values.
+The edge retains its existing EX condition expression and label.
+
+The destination uses the template frozen into the workflow run, including its survey types and defaults.
+Only selected predecessor paths contribute values.
+Approvals and delays pass predecessor outputs through; they do not create outputs themselves.
+A declared EX artifact alias retains precedence over the public channel.
+Explicit edge mappings outrank matching-name mappings, followed by the established task values and survey defaults.
+Equal-priority contributions follow canonical graph order so version restore does not change the winner.
+
+Required public inputs that cannot be resolved fail the workflow node before execution, allowing its failure path to proceed.
+No task process starts and no synthetic task row is created.
+The node reason and origin logs identify the input without including its value.
+Cross-project templates keep their owner-controlled input boundary; edge mappings do not inject public values into them.
+
+Task details show captured public outputs and skipped-output reasons.
+Workflow run cards show output counts, while the connection editor suggests keys from a finished run of the exact current immutable version.
+Keys remain manually editable when no matching run exists.
+The typed EX artifact metadata and sensitive-value redaction remain available independently.
+
+See [ADR 0037](ADR-0037-Workflow-Output-Compatibility) for the migration, fingerprint and HA compatibility decisions.

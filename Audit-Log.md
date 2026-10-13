@@ -41,6 +41,39 @@ These events can accompany an HTTP error because the request completed only part
 
 Coverage remains distinct from the EX signed-webhook catalog and is not a complete history of every mutation. Direct CLI database commands bypass HTTP recording; workflow lifecycle, scheduled background secret sync, cache operations and other unintegrated paths must not be assumed to emit an event merely because related API operations do. See [the integration contract](ADR-0033-Resource-and-Task-Audit-Compatibility).
 
+## Browse and export events
+
+Administrators open **Audit log** from the user menu.
+The latest events appear first, with up to 50 events per page.
+Use **Older**, **Newer**, and **Latest** to move through the retained log.
+Click a row to inspect its timestamp, actor, target, project, source, identifiers and metadata, or copy its canonical JSON envelope.
+An unknown or unavailable project name appears as its numeric project ID.
+
+Filter by period, user, one or more event kinds, result, project, source IP, or the object selected in an event card.
+Clicking an actor, IP, project or object in the card applies the corresponding filter.
+Period inputs use the browser's local time zone; the complete selected end minute is included.
+**Clear filters** returns to the complete log.
+A failed load displays an error with **Retry** rather than claiming that no events exist.
+
+**Export** downloads matching events as CSV or JSON Lines.
+Filters and export are included in Semaphore EX without a subscription.
+A download contains at most 10,000 matching events; a larger result returns HTTP 413 before any file is sent.
+Narrow the period or other filters and retry.
+JSON Lines retains each complete canonical envelope; CSV includes an `event_json` column alongside searchable columns.
+CSV presentation cells escape spreadsheet formula prefixes.
+Each successful server-side export records `audit.log/export`; this records the completed server write, not proof that the browser saved the file.
+Reading the global log requires the built-in administrator flag; project administration and delegated roles alone do not grant this new global endpoint.
+API requests use `GET /api/audit-log/events` and `GET /api/audit-log/events/export?format=csv` or `format=jsonl`.
+Anonymous requests are rejected, and cross-site or same-site cross-origin browser requests cannot read the log.
+
+The existing `GET /api/audit/events` endpoint remains a separate legacy EX event stream with its existing delegated `read_global_audit` permission and array response.
+The new screen and downloads read `audit_event`; they do not combine the older `event` table or signed-webhook outbox.
+Workflow, governance and other actions recorded only in those older streams are therefore absent from this screen.
+
+Recording and browsing remain separate: turning recording off does not erase retained events.
+Upstream migration `2.20.11` adds filter indexes and replaces the timestamp index with a timestamp/sequence index, leaving EX migration history unchanged.
+See [the audit browser compatibility decision](ADR-0036-Audit-Browser-Compatibility).
+
 ## Reverse proxies
 
 By default, source IP is the direct peer. To accept forwarded addresses from an actual reverse proxy, add only its trusted networks:
@@ -121,7 +154,7 @@ The implementation contract is recorded in [ADR 0034](ADR-0034-HEC-and-Repositor
 
 After restart, check the receiver for `event_code: audit.lifecycle`, `action: start`, and your destination ID in `metadata.destinations`. Then perform a login and inspect the corresponding authentication event. A failed MFA challenge must not be recorded as a successful login.
 
-Events are stored in `audit_event`; `audit_event_sequence` owns sequence allocation and `audit_export_state` holds delivery cursors. These tables are created by upstream migration `2.20.9`, independently of EX migration history. Normal database backups include them. There is no event browser. Retention is disabled by default, so account for storage growth unless you configure it.
+Events are stored in `audit_event`; `audit_event_sequence` owns sequence allocation and `audit_export_state` holds delivery cursors. These tables are created by upstream migration `2.20.9`, independently of EX migration history. Normal database backups include them. Administrators can browse the retained events from **Audit log** in the user menu. Retention is disabled by default, so account for storage growth unless you configure it.
 
 An audit persistence failure is reported in the server log without changing the primary action's result. Recording is therefore best effort at the action boundary; SQL atomicity protects the stored event and its sequence, not the preceding domain mutation.
 

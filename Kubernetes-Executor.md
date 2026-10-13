@@ -19,7 +19,7 @@ The Secret is mounted read-only into a fixed init container. The init container 
 
 The workload Pod uses the configured dedicated service account with `automountServiceAccountToken: false`. It therefore has no Kubernetes API credential. This account is separate from the identity used by the runner process to call the Kubernetes API.
 
-Both containers run with the administrator-owned restricted profile: fixed non-root UID/GID, no privilege escalation, a read-only root filesystem, all Linux capabilities dropped, and `RuntimeDefault` seccomp. CPU, memory, and ephemeral-storage requests and limits are mandatory policy values. The writable bundle and workspace `emptyDir` volumes have a policy-bounded size.
+All containers run with the administrator-owned restricted profile: fixed non-root UID/GID, no privilege escalation, a read-only root filesystem, all Linux capabilities dropped, and `RuntimeDefault` seccomp. CPU, memory, and ephemeral-storage requests and limits are mandatory policy values. The writable bundle and workspace `emptyDir` volumes have a policy-bounded size.
 
 ## Administrator Policy
 
@@ -68,6 +68,22 @@ Cancellation requests foreground Job deletion and wait for the exact Job UID and
 
 Interactive Terraform confirmation is not supported by this first executor slice. Kubernetes Terraform tasks must use plan-only or auto-approve mode; other supported task applications use the normal bootstrap and run stages.
 
+### Workflow outputs
+
+Workflow Jobs add an output helper using the already configured immutable helper image.
+The helper mounts the task workspace read-only and has a separate control volume inaccessible to the task container.
+The runner waits for API-confirmed termination of the exact main task container before retrieving bounded output data through the helper.
+The reader rejects symlinks and non-regular files; the server validates the public document again before committing it with task success.
+Output values do not travel through task logs.
+
+After a validated transfer, the runner acknowledges the helper through its private control path and waits for the normal Job result.
+Cancellation and active deadlines still terminate the Job.
+The extra helper retains the restricted security profile and uses a small resource envelope: CPU request/limit 10m/50m, memory 16/64 MiB, and ephemeral storage 8/32 MiB.
+Each value is capped by the corresponding administrator policy value. These requests still add to the task Pod; include that overhead in namespace quotas.
+The runner control-plane identity needs namespaced `create` access to `pods/exec` for this transfer.
+Before creating any workflow task resources, the runner checks that permission with a SelfSubjectAccessReview. A missing permission prevents execution, so a task cannot apply changes and only then fail on output retrieval.
+The task service account remains without an API token or added permission.
+
 ## Task Diagnostics
 
 The existing task runner-attempt panel shows only the bounded stored projection:
@@ -114,6 +130,9 @@ rules:
     resources: ["pods/log"]
     verbs: ["get"]
   - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+  - apiGroups: [""]
     resources: ["secrets"]
     verbs: ["create", "get", "list", "delete"]
   - apiGroups: ["networking.k8s.io"]
@@ -121,7 +140,7 @@ rules:
     verbs: ["create", "get", "list", "delete"]
 ```
 
-Bind this Role to the runner process identity. Do not bind it to the `service_account` configured for task Pods. The executor needs no cluster-scoped permission, ConfigMap access, `pods/exec`, `pods/attach`, `pods/portforward`, Secret watch, RBAC mutation, or service-account token mutation.
+Bind this Role to the runner process identity. Do not bind it to the `service_account` configured for task Pods. The executor needs no cluster-scoped permission, ConfigMap access, `pods/attach`, `pods/portforward`, Secret watch, RBAC mutation, or service-account token mutation.
 
 ## Verification
 
