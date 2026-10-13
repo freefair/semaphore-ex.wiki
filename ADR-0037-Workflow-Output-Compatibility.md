@@ -39,6 +39,30 @@ Keep Ansible inputs as data: temporary YAML marks strings unsafe, and secret ext
 Task identity, credential redaction, container isolation and runner-generation fencing remain authoritative integration boundaries.
 Persist outputs before terminal success becomes visible to workflow progression.
 
+### Concurrent runner completion
+
+Persist terminal status and validated public outputs in the same conditional SQL
+write, guarded by runner identity and assignment generation. Validate outputs
+without persistent effects before that write and record report logs only after
+acceptance. A separate guard that rewrites unchanged data is unsuitable:
+MySQL's default affected-row semantics report zero for that update even when the
+assignment matches. Use the terminal write itself as the fence instead of
+changing global connection options. A competing valid status
+change for that same assignment is not proof that the runner has become stale.
+Refresh and retry a bounded number of such conflicts, recomputing cancellation
+and confirmation semantics from the authoritative state. A stopping task cannot
+be turned into success by an older completion report, and non-success outcomes
+do not publish success outputs.
+
+Revoked or replaced assignments remain rejected. If valid conditional conflicts
+exhaust the immediate retries, return HTTP 503 so the runner retains
+its terminal report. A successful response must not make the runner discard a
+completion solely because a valid SQL status change raced with it. Progress
+batches retain their existing at-least-once log delivery: retrying a failed batch
+can repeat log records for earlier jobs already processed in that batch.
+Deterministic interleaving tests cover
+persisted status and outputs as well as the runner response.
+
 ### Container completion boundary
 
 Use a fixed Docker exec stage to transfer only the private output files before container cleanup.
