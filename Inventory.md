@@ -35,6 +35,12 @@ for freshness, permissions, executor support, and historical-data coverage.
 | `file` | Path to an inventory file. A relative path points into the repository of the template, an absolute path to a file on the server. Optionally select a separate **Inventory repository** if the file lives in another Git repository. |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Not an Ansible inventory: a workspace for [Terraform/OpenTofu](Terraform-Workspaces) and [Terragrunt](Terragrunt) templates. |
 
+Only a `file` inventory keeps an inventory repository association. Changing to
+another type clears that association when saving, in both the editor and API.
+Static inventories are materialized separately for each task so one task's cleanup
+cannot remove another task's inventory. Container tasks receive the same content
+inside their private bundle.
+
 <a id="creating-an-inventory"></a>
 
 ## Creating an Inventory

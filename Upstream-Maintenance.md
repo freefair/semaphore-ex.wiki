@@ -169,6 +169,19 @@ Preserve task audit recording at the active EX creation and persisted lifecycle 
 
 The task's workflow template ID is resolved from its project-scoped run. Carry identity variables through shared local/container preparation and remote task payloads. See [ADR 0033](ADR-0033-Resource-and-Task-Audit-Compatibility).
 
+### Inventory isolation and Ansible data types
+
+Repository browsing uses shallow scratch clones; task checkouts retain full history.
+Preserve EX redaction, cancellable browse locks and task SSH routing around these
+Git operations. Static inventory files are task-scoped. Static type takes precedence
+over a legacy repository association in both container bundle creation and command
+path rewriting; the destination is `inventory/hosts`.
+
+Ansible extra-variable strings stay double-quoted. Only template-capable strings
+carry `!unsafe`, including Jinja delimiters and leading `#jinja2:` headers. Verify
+with the real Ansible loader as well as the Go tests, retaining Vault transport for
+secret values. See [ADR 0040](ADR-0040-Inventory-and-Ansible-Compatibility).
+
 ### SQLite transaction entry
 
 Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).
@@ -285,6 +298,14 @@ branches. Both published histories remain intact. Rebases and force-pushes are
 exceptions requiring a separate explicit request. Older personal skill instructions
 that prescribe rebasing do not override this repository policy.
 
+The `semaphore-ex-full-sync` automation runs with standing explicit autonomous
+authorization. A full-sync-and-push request covers assessment, compatible fixes,
+reviews, local disposable QA fixtures, verification, related Wiki updates, commits,
+ordinary publication, and in-scope CI repair. Preserve this authority across resume
+and later scheduled runs until revoked; repeat approval only for an action outside
+that authority or an explicit tool-level requirement. Assessment-only requests stay
+read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
+
 1. Verify the repository, worktrees, remotes, and branch names. Preserve unrelated
    tracked and untracked work; review unpublished commits before including them.
 2. Run the repository-owned assessment and retain its output:
@@ -315,7 +336,7 @@ that prescribe rebasing do not override this repository policy.
 10. Run focused verification for conflict resolutions and the complete retained
     gate runner. Inspect the resulting diff against both pre-merge parents before
     committing the merge and any separate compatibility changes.
-11. Obtain publication approval, verify the recorded origin tip again, push
+11. Apply the existing publication authorization, verify the recorded origin tip again, push
     normally, read back the exact remote SHA, and wait for the required workflows.
 
 The merge preview never chooses a semantic resolution. Avoid blanket side selection,
@@ -373,8 +394,9 @@ repository for the ownership table and integration rules.
 
 Fetch `origin` again immediately before pushing. Require its branch tip to match
 the assessment's recorded tip. If it advanced, incorporate the new work and repeat
-relevant verification before proceeding. Obtain publication approval for the concrete
-reviewed result. Push the merged history normally:
+relevant verification before proceeding. A full-sync-and-push request and the scheduled
+automation already authorize publication. If publication was not requested, obtain
+approval for the concrete reviewed result. Push the merged history normally:
 
 ```bash
 git push origin develop:develop
@@ -405,3 +427,12 @@ Upstream subsequently changed migration `2.20.10` to add edge mapping columns.
 The shipped EX copy remains immutable; `2.20.11-ex1.1` supplies these columns through the independent EX namespace.
 Review future upstream schema changes for duplicate additions rather than rewriting this history.
 See [ADR 0037](ADR-0037-Workflow-Output-Compatibility).
+
+### Monorepo checkout policy
+
+Keep shipped upstream `2.20.11` unchanged. Upstream's later `monorepo` column belongs to
+EX compatibility delta `2.20.11-ex1.3`; do not replace the ledger's historical checksums.
+Preserve single-branch execution, policy-sensitive preflight fingerprints, safe template
+response projection and legacy backup round trips. Protect shared checkouts through local
+execution or container bundle copying, retaining cancellation and cleanup behavior.
+See [ADR 0038](ADR-0038-Monorepo-Compatibility).

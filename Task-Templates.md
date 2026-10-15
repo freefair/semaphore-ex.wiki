@@ -75,7 +75,7 @@ Users with the required template creation or edit permissions (including built-i
 | **Description** | Optional text shown under the name. |
 | **App** | Application to run. |
 | **Repository** | Repository with the playbook or script, see [Repositories](Repositories). |
-| **Branch** | Git branch to check out. Empty means the branch configured in the repository. |
+| **Branch** | Git branch to check out. Empty means the branch configured in the repository. Shared-checkout repositories always use their repository branch. |
 | **Playbook / Script filename** | Path to the file relative to the repository root. For Terraform apps: the subdirectory with the configuration. |
 | **Different working directory** | Run the tool from another directory of the repository. |
 | **Inventory** | Ansible inventory, or a workspace for Terraform apps. |
@@ -195,3 +195,19 @@ The template path field accepts a manually typed path, including one absent from
 Terraform, OpenTofu, Terragrunt and Pulumi offer directories. Use `.` for the repository root, or type a path ending in `/` to list its next level. Each suggestion list contains at most 30 entries; a missing suggestion does not make a manually entered path invalid. Hidden tooling directories are excluded, and directory traversal stays within the repository. Ansible also excludes its conventional roles, variable and template directories.
 
 Repository access uses the existing project permissions and configured credentials. Local repository listings do not require decrypting an unused remote credential.
+
+## Branch overrides with a shared checkout
+
+For a repository with **Single checkout for all templates** enabled, the repository
+branch indicator is read-only and task branch overrides are disabled. The Run dialog
+uses the template's safe repository policy field; it does not require permission to
+read repository details. An authorized execution preview becomes stale if the repository's
+sharing policy changes before submission.
+
+A template saved while sharing is active clears its inactive branch override settings.
+Repository settings and runtime branch enforcement remain authoritative for direct API
+calls and older stored templates. See [Repositories](Repositories#shared-checkout-for-large-repositories).
+
+Direct template API writes must explicitly clear `git_branch` and set
+`allow_override_branch_in_task` to false while the repository is shared; otherwise
+validation rejects the write. The form performs this normalization on save.

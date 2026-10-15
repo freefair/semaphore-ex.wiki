@@ -35,7 +35,7 @@ The maintenance gate freezes ownership metadata as well as SQL checksums; its hi
 Migration `2.20.11-ex1.1` adds the later upstream edge input columns as an append-only compatibility delta after the current upstream schema head.
 Future upstream migrations affecting these columns require a fresh semantic review to avoid duplicate schema additions.
 
-Keep Ansible inputs as data: temporary YAML marks strings unsafe, and secret extra variables use a per-task Vault envelope.
+Keep Ansible inputs as data: temporary YAML marks template-capable strings unsafe, and secret extra variables use a per-task Vault envelope. [ADR 0040](ADR-0040-Inventory-and-Ansible-Compatibility) refines the tagging rule to preserve ordinary scalar string types.
 Task identity, credential redaction, container isolation and runner-generation fencing remain authoritative integration boundaries.
 Persist outputs before terminal success becomes visible to workflow progression.
 
@@ -87,7 +87,7 @@ Runner identities need namespaced `create` on `pods/exec`; a SelfSubjectAccessRe
 The helper uses a small fixed resource envelope, capped by each corresponding policy value. It adds bounded Pod overhead rather than duplicating the full task resource request.
 
 Ansible extra-variable files are copied into the existing private task bundle and their generated host paths are remapped.
-Open values retain unsafe YAML tags; secret values retain their per-task Vault encryption.
+Template-capable open values retain unsafe YAML tags; secret values retain their per-task Vault encryption.
 The Vault password uses a protected bundle credential file because container execution cannot reuse the host prompt session.
 It does not enter task arguments or logs.
 

@@ -1626,7 +1626,12 @@ properties:
     project_id:
         type: integer
     repository_id:
+        description: Repository holding the inventory file; null for other inventory types.
         type: integer
+        x-nullable: true
+    template_id:
+        type: integer
+        x-nullable: true
     ssh_key_id:
         type: integer
     type:
@@ -1659,6 +1664,7 @@ properties:
         minimum: 1
         type: integer
     repository_id:
+        description: Repository holding a file inventory; discarded for other inventory types.
         minimum: 1
         type: integer
     ssh_key_id:

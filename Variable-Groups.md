@@ -6,6 +6,11 @@ Variable Groups store reusable extra variables, environment variables, and secre
 
 Variable groups are optional in the built-in template forms. A template can select multiple groups; later groups override earlier values with the same name.
 
+Ansible receives extra variables through temporary YAML files. Strings stay strings,
+including values such as `2026.08`, `00123`, or `true`. Values containing Jinja2
+delimiters or a leading `#jinja2:` header carry an `!unsafe` tag and remain literal
+data. Secret variables travel in a separate per-task Ansible Vault envelope.
+
 <a id="create-a-variable-group"></a>
 
 ## Create a variable group

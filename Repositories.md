@@ -14,6 +14,35 @@ Semaphore understands Repositories that are:
 
 All Task Templates require a Repository in order to run.
 
+The playbook and directory picker uses a separate shallow checkout of the selected
+branch to reduce download size. Task execution checkouts retain complete history;
+this browsing optimization does not change task branch or commit selection.
+
+## Shared checkout for large repositories
+
+Enable **Single checkout for all templates** when keeping a separate copy of a large
+Git repository for every template would consume too much disk space. The option is off
+by default. The API field is `monorepo`.
+
+Templates using a shared checkout run on the branch configured on the repository.
+They cannot set their own branch or enable task branch/commit overrides. Existing branch
+settings from before the option was enabled are ignored while sharing is active.
+
+Local tasks sharing the same checkout execute serially so another template cannot change
+source files during a run. A local task awaiting manual confirmation retains this
+lease, and waiting tasks occupy worker slots. Confirm or cancel that task to release
+the checkout; use separate per-template checkouts when these waits must be independent. Container tasks keep the checkout protected while creating
+their private bundle and then execute independently in isolated workspaces. Keep temporary
+directories local to each HA node and runner; the option does not provide shared-filesystem
+coordination between separate processes.
+
+The checkout remains a working directory shared by these templates, so task scripts must
+not leave generated files or local source edits there for another template to consume.
+Ansible home directories for roles and collections remain separate per template.
+
+Project backups and database-to-database imports preserve the option and any inactive legacy template branch settings.
+See [the compatibility decision](ADR-0038-Monorepo-Compatibility).
+
 <a id="authentication"></a>
 
 ## Authentication

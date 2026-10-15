@@ -157,7 +157,8 @@ Survey variables are passed differently depending on the template type and the *
 
 ### Ansible templates
 
-Survey variables are passed as Ansible extra variables using the `--extra-vars` flag.
+Survey variables are passed as Ansible extra variables through temporary YAML files
+referenced by `--extra-vars @<file>`.
 
 **Example**: If you define a survey variable named `app_version`:
 
@@ -171,9 +172,15 @@ Survey variables are passed as Ansible extra variables using the `--extra-vars` 
 
 When running the task, the user enters "2.5.0" in the survey form, and Ansible receives it as:
 
-```bash
-ansible-playbook playbook.yml --extra-vars '{"app_version":"2.5.0"}'
+```yaml
+app_version: "2.5.0"
 ```
+
+String answers remain strings even when they look like numbers, booleans, or dates.
+Values with Jinja2 delimiters (`{{`, `{%`, `{#`) or a leading `#jinja2:` header
+also carry `!unsafe`, so Ansible treats their expressions as literal data.
+Secret answers use a separate Ansible Vault envelope with a per-task key; their
+values do not appear in process arguments or plaintext extra-variable files.
 
 <a id="terraformopentofu-templates"></a>
 
