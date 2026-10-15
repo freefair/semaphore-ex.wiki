@@ -204,6 +204,11 @@ uses the template's safe repository policy field; it does not require permission
 read repository details. An authorized execution preview becomes stale if the repository's
 sharing policy changes before submission.
 
+Template-scoped readers can open the template list and detail without repository
+collection access. Repository names remain unavailable without that permission.
+Inventory, environment and view reads retain their existing project-member rules;
+scoped runners can use the inventory overrides enabled by their template.
+
 A template saved while sharing is active clears its inactive branch override settings.
 Repository settings and runtime branch enforcement remain authoritative for direct API
 calls and older stored templates. See [Repositories](Repositories#shared-checkout-for-large-repositories).

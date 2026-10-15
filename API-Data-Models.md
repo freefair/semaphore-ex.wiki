@@ -1640,6 +1640,8 @@ properties:
             - static-yaml
             - file
             - terraform-workspace
+            - tofu-workspace
+            - terragrunt-workspace
         type: string
 type: object
 ```
@@ -1676,6 +1678,8 @@ properties:
             - static-yaml
             - file
             - terraform-workspace
+            - tofu-workspace
+            - terragrunt-workspace
         type: string
 type: object
 ```
@@ -2679,6 +2683,9 @@ properties:
         type: string
     id:
         type: integer
+    monorepo:
+        description: Share one Git checkout between templates; local filesystem paths normalize this option to false. Templates cannot override the shared repository branch or commit.
+        type: boolean
     name:
         example: Test
         type: string
@@ -2703,6 +2710,9 @@ properties:
         type: string
     id:
         type: integer
+    monorepo:
+        description: Share one Git checkout between templates; local filesystem paths normalize this option to false. Templates cannot override the shared repository branch or commit.
+        type: boolean
     name:
         example: Test
         type: string

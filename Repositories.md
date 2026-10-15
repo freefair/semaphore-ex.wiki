@@ -24,9 +24,16 @@ Enable **Single checkout for all templates** when keeping a separate copy of a l
 Git repository for every template would consume too much disk space. The option is off
 by default. The API field is `monorepo`.
 
+Local filesystem paths do not use this option: the editor clears it when selecting
+a local path, and the API stores and returns the option as false. Older backups
+and execution snapshots receive the same normalization. A `file://` Git repository
+is cloned and can use a shared checkout.
+
 Templates using a shared checkout run on the branch configured on the repository.
 They cannot set their own branch or enable task branch/commit overrides. Existing branch
 settings from before the option was enabled are ignored while sharing is active.
+The server also removes these inactive overrides and requested commits from jobs
+sent to older runners that do not recognize the shared-checkout field.
 
 Local tasks sharing the same checkout execute serially so another template cannot change
 source files during a run. A local task awaiting manual confirmation retains this

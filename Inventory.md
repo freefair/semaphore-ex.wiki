@@ -37,6 +37,9 @@ for freshness, permissions, executor support, and historical-data coverage.
 
 Only a `file` inventory keeps an inventory repository association. Changing to
 another type clears that association when saving, in both the editor and API.
+Execution also ignores inactive repository references in older records and reviewed
+task snapshots. Their unused repository credentials are neither resolved nor sent
+to runners; file inventories retain their normal repository and credential checks.
 Static inventories are materialized separately for each task so one task's cleanup
 cannot remove another task's inventory. Container tasks receive the same content
 inside their private bundle.

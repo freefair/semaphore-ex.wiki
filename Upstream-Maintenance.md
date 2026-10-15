@@ -182,6 +182,21 @@ carry `!unsafe`, including Jinja delimiters and leading `#jinja2:` headers. Veri
 with the real Ansible loader as well as the Go tests, retaining Vault transport for
 secret values. See [ADR 0040](ADR-0040-Inventory-and-Ansible-Compatibility).
 
+### Scoped execution and repository boundaries
+
+Template-scoped readers and runners can use authorized templates without reading
+the repository collection. Preserve that endpoint's explicit resource-view guard
+and the existing project-member read rules for inventory, environment and views.
+Keep template-enabled inventory overrides usable for scoped runners.
+
+Only file inventories resolve separate repository credentials. Preserve execution
+copy normalization for historical snapshots, preflight, automatic guardrails and
+runner transport. Shared-checkout jobs clear legacy branch and commit overrides
+before reaching older runners. Local filesystem repositories cannot enable the
+Git shared-checkout option. Intentional preparation cancellation retains confirmed
+termination checks without a generic launch-failure message.
+See [ADR 0041](ADR-0041-Scoped-Execution-and-Repository-Boundaries).
+
 ### SQLite transaction entry
 
 Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).
