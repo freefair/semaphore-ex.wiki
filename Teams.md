@@ -1,6 +1,6 @@
 <a id="teams"></a>
 
-In Semaphore EX, every project is associated with a **Team**. Only team members and admins can access the project. Each member of the team is assigned one of four built-in roles, which govern their level of access and the actions they can perform.
+In Semaphore EX, every project is associated with a **Team**. Only team members and admins can access the project. Each member has one or more built-in or custom roles. Project permissions combine the grants of those roles; an explicit template deny still takes precedence.
 
 Built-in roles can be extended with [custom roles](#extended-rbac-enterprise) that grant additional, fine-grained permissions on specific templates.
 
@@ -16,7 +16,7 @@ The **Team** section of a project has two tabs: **Members** with users and their
 
 ## Built-in roles
 
-Every team member has exactly one of these four roles:
+The four built-in roles are:
 
 - **Owner**
 - **Manager**
@@ -36,7 +36,7 @@ Below are detailed descriptions of each role and its permissions.
   A project can have multiple Owners, ensuring there is more than one person with full privileges.
 
 - **Restrictions on self-removal**<br />
-  An Owner cannot remove themselves if they are the only Owner of the project. This prevents the project from being left without an Owner.
+  Removing or demoting a member cannot leave the project without an effective administrator. This includes administrative custom roles and applies even to requests from a system administrator.
 
 - **Managing other owners**<br />
   Owners can manage (including remove or change roles of) all team members, including other Owners.
@@ -49,7 +49,7 @@ Below are detailed descriptions of each role and its permissions.
 
 - Managers **cannot**:
   - Remove the project.
-  - Remove or change the roles of Owners.
+  - Manage project members or roles unless another assigned role grants `project.members.manage`.
 
 - **Typical use case:** Assign the Manager role to senior team members who need extensive access but don't require the authority to delete the project or manage Owners.
 
@@ -91,7 +91,7 @@ With Extended RBAC, custom roles can grant individual project-wide permissions. 
 
 ### Custom roles
 
-A custom role is a named set of permissions that supplements a member's built-in project role. Every team member keeps their built-in role. Custom roles add permissions to it.
+A custom role is a named set of permissions. A member can hold a custom project role on its own or together with other roles.
 
 Custom roles are available at two scopes:
 
@@ -129,7 +129,7 @@ On the instance-wide list of roles, select **New Role**.
 
 #### Project role
 
-Project roles are available only in the project where they are created. Project Owners and Managers can create them.
+Project roles are available only in the project where they are created. Members with `project.members.manage`, including Owners, can create them. Manager alone does not include this permission.
 
 1. Open the project and go to **Team** > **Roles**.
 2. Select **New Role**.
@@ -210,8 +210,8 @@ To grant the same role access to additional templates, repeat these steps for ea
 After creating and configuring a project role, assign it to the required team member:
 
 1. Open the project and go to **Team**.
-2. Expand **Roles** next to the required user.
-3. Select the custom role.
+2. Select the role field next to the required member.
+3. Select one or more roles. Each selection is saved in order; stale changes are rejected rather than overwriting another administrator.
 
 Assign global roles from the existing global **Users** dialog. Global assignments are separate from project membership.
 
@@ -241,6 +241,15 @@ OIDC reconciliation replaces only assignments owned by the same provider and map
 Manual grants, LDAP-managed grants, and grants owned by another OIDC provider remain untouched.
 If the configured claim is absent, the provider's `group_claim_missing_policy` decides whether existing managed access is preserved or cleared.
 
+### Delete an assigned role
+
+Deleting an assigned role first shows its affected members, projects, and template grants.
+**Delete with assignments** explicitly removes the manual references together with the role.
+A member with another role remains in the project; a member with no remaining role is removed.
+The final effective project or global administrator remains protected.
+Directory-owned roles must be reconciled through their mapping instead.
+Global-role deletion refuses project membership references, so global role administration cannot silently remove project access.
+
 <a id="not-currently-supported"></a>
 
 ### Not currently supported
@@ -253,13 +262,16 @@ If the configured claim is absent, the provider's `group_claim_missing_policy` d
 
 ## Managing team members
 
-- **Inviting new members:** **Owners** and **Managers** can invite new users to join the team and assign them an initial role.
+Project membership changes require **Manage project members and roles**.
+An Owner has that permission; a custom role can delegate it explicitly.
+A Manager role alone does not grant membership administration.
 
-- **Changing roles:** Owners can always change the roles of any team member. Managers can change the roles of **Task Runners** and **Guests**, but **not** other Managers or Owners.
+- **Add members:** Choose a user and an initial role. Email invitations offer the built-in roles supported by that workflow.
+- **Change roles:** Select one or more roles in the member's role field. Empty role sets are rejected; use member removal instead.
+- **Concurrent edits:** Changes carry the observed membership revision. A stale edit is rejected and the authoritative membership is reloaded.
+- **Remove members:** A permitted administrator may remove a membership only if another effective project administrator remains.
+- **Directory-managed grants:** LDAP/OIDC reconciliation owns its grants. Manual changes do not silently replace those grants.
 
-- **Removing members:** Owners and Managers can remove team members with lower roles.
-  - An Owner can remove anyone (including other Owners), but cannot remove themselves if they are the sole Owner.
-  - A Manager can remove **Task Runners** and **Guests**, but **not** other Managers or Owners.
 
 ---
 
@@ -301,13 +313,13 @@ Only **Owners** can delete a project.
 
 ### 3. Can Managers add or remove other Managers?
 
-No. Managers can only add or remove users with **Task Runner** or **Guest** roles. To manage Owners or other Managers, you must be an Owner.
+A Manager role alone cannot manage members. Membership changes require an Owner role or an explicit custom grant of **Manage project members and roles**.
 
 <a id="4-what-happens-if-i-remove-all-owners-by-accident"></a>
 
 ### 4. What happens if I remove all Owners by accident?
 
-Semaphore EX prevents the removal of an Owner if it would leave the project with no Owners at all. There must be at least one Owner at all times.
+Semaphore EX prevents a change that would remove the last effective project administrator. An administrative custom role can satisfy this invariant; a system administrator does not bypass it.
 
 <a id="5-can-guests-run-tasks"></a>
 
@@ -319,7 +331,7 @@ No. Guests have read‐only access and cannot trigger or manage tasks. A [custom
 
 ### 6. Do custom roles replace the built-in roles?
 
-No. Custom roles extend the built-in roles with additional project and template-level permissions. Every team member still has exactly one built-in role.
+A member can hold built-in roles, custom roles, or both. Project grants combine across those roles. Explicit template denies remain authoritative.
 
 <a id="7-is-extended-rbac-available-in-the-community-edition"></a>
 

@@ -1,6 +1,6 @@
 <a id="global-and-template-roles"></a>
 
-Enhanced Edition separates instance-wide delegation from project membership and supports explicit per-template allow and deny overrides.
+Semaphore EX separates instance-wide delegation from project membership and supports explicit per-template allow and deny overrides.
 The unwired upstream compatibility implementation retains shared models and routes. It is not a supported product edition.
 
 - [Typed Permission Scopes](#typed-permission-scopes)
@@ -44,6 +44,8 @@ Authorization evaluates a request in a fixed order:
 An ownership or capability denial can therefore revoke an otherwise allowed action.
 An unknown permission fails closed.
 
+Project grants are combined across all current member roles. For a template, any applicable explicit deny overrides grants and allows from every other assigned role. Removing or replacing a role updates the plural assignment relation and its legacy membership projection atomically; a revoked role does not remain effective through an older API or workflow caller.
+
 Template inheritance is explicit:
 
 | Template action | Inherited project permission |
@@ -61,17 +63,17 @@ Each template action stores one of three states for a role:
 
 The effective-permission response contains one decision per catalog permission.
 Each decision includes only the deciding scope, role, effect, or constraint.
-It never returns unrelated role assignments.
+It never returns unrelated role assignments. When several roles contribute, the response reports the combined decision and its project or template scope without attributing it to an arbitrary first role.
 
 ## Persistence and Concurrency
 
-Migration `2.20.30` adds a global permission mask to roles, a separate global-role assignment table, and revisioned template allow and deny masks.
+EX migration `2.20.1-ex1.29` adds a global permission mask to roles, a separate global-role assignment table, and revisioned template allow and deny masks.
 Global assignments are independent of project membership.
 
 Role, assignment, and template-override mutations use compare-and-swap revisions.
 Stale mutations return a conflict instead of overwriting the winning change.
-A global role cannot be deleted while it is assigned.
-A global role also cannot be deleted while a project membership resolves through it.
+Normal global-role deletion refuses assigned roles and returns their impact. An explicit force request may remove ordinary global assignments and template grants atomically, while preserving an effective global administrator.
+A global role still cannot be force-deleted while a project membership or directory mapping resolves through it. Those references must be removed through their owning administration path first.
 Reducing `project.members.manage` on a reusable global role is rejected unless every affected project retains an independent effective administrator.
 
 The migration preserves the legacy project and template permission columns for upstream compatibility.

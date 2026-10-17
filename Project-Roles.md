@@ -1,6 +1,6 @@
 <a id="custom-project-roles"></a>
 
-Enhanced Edition lets a project administrator define a project-scoped role, assign it to a project member, and enforce that role at the backend API boundary.
+Semaphore EX lets a project administrator define project-scoped roles, assign one or more to a project member, and enforce their combined permissions at the backend API boundary.
 The unwired upstream compatibility implementation retains shared interfaces and built-in roles. It is not a supported product edition.
 
 - [Permission Contract](#permission-contract)
@@ -45,7 +45,8 @@ Clients continue sending the built-in slugs `owner`, `manager`, `task_runner`, a
 
 ## Persistence and Concurrency
 
-Migration `2.20.29` adds an immutable `role_id` and revision to project roles, plus `role_id` and revision to project memberships.
+EX migration `2.20.1-ex1.28` adds immutable `role_id` and revision fields to project roles and memberships.
+The adapted upstream migration `2.20.12` adds the plural assignment relation while retaining those identities and revisions.
 Existing project-role slugs are copied into `role_id`, existing custom-role assignments are linked within their project, and project custom roles receive the explicit view permission.
 The legacy slug remains an internal compatibility key and is not editable through the custom-role UI.
 
@@ -55,9 +56,11 @@ A role from another project therefore behaves as absent rather than becoming ass
 
 Role and membership updates use compare-and-swap revisions.
 Exactly one concurrent writer can advance a revision; stale updates return a conflict and do not overwrite the winning value.
-A role cannot be deleted while any membership references it.
+Normal deletion refuses an assigned role.
+An explicit force request removes manual assignments and template grants transactionally, updates surviving membership projections and revisions, and refuses directory-protected references or removal of the last effective administrator.
 
-The reverse migration removes the additive identity and revision columns, clears only the view bit added to project custom roles, and retains the legacy role and membership rows.
+Rollback of `2.20.12` refuses multiple-role or directory-provenance state that the previous layout cannot represent.
+A representable singleton membership retains its immutable identity through rollback and re-upgrade. Built-in template grants return to canonical slug references without losing their allow or deny masks. Migration preflight refuses unknown or out-of-scope legacy references before modifying schema; correct those invalid references before upgrading.
 
 ## HTTP Contract
 
@@ -97,7 +100,7 @@ Update includes the immutable ID and current revision:
 }
 ```
 
-Assignment uses the built-in slug or immutable custom-role ID in `role` and includes the current membership revision:
+Single-role assignment accepts the built-in slug or immutable custom-role ID in `role` and includes the current membership revision:
 
 ```json
 {
@@ -106,9 +109,21 @@ Assignment uses the built-in slug or immutable custom-role ID in `role` and incl
 }
 ```
 
+Multiple-role assignment sends `roles` instead of `role`, with the observed membership revision:
+
+```json
+{
+  "roles": ["task_runner", "deployment-reviewer"],
+  "revision": 3
+}
+```
+
+The role set must contain at least one valid role.
+Use role slugs returned by the assignable-role endpoint; ambiguous or out-of-scope references fail.
+The response contains a `roles` array; the singular compatibility field is populated only for a single role.
 Member responses expose `role_id`, `revision`, and `effective_permissions` in addition to the existing role field.
-The role field contains the immutable role ID for a custom assignment.
-The current-member role response additionally exposes `role_name`, which contains the custom role display name while preserving the immutable ID in `role`.
+The singular role field contains the immutable role ID for one custom assignment and is empty for multiple assignments.
+The current-member role response additionally exposes `role_name` for one role while preserving its compatibility identity in `role`.
 
 | Status | Stable code or meaning |
 |---:|---|
@@ -125,7 +140,7 @@ Repository mutations continue requiring `project.resources.manage`, so a resourc
 A role without the view bit receives `403` for the list route as well.
 
 Membership mutation checks the resulting effective permissions inside the same serialized SQL boundary.
-Removing, deleting, or demoting the final member with `project.members.manage` returns `LAST_PROJECT_ADMINISTRATOR`.
+Removing, deleting, or demoting the final member with `project.members.manage` returns `LAST_PROJECT_ADMINISTRATOR`, including when a system administrator makes the request.
 The invariant recognizes both the Owner built-in role and custom administrative roles.
 
 Role create, update, delete, assignment, member add, and member removal pass through the Enhanced project audit middleware.
@@ -136,13 +151,15 @@ The existing event log remains active for project membership mutations.
 
 The implementation reuses the existing Roles and Team pages.
 The Roles page reads the permission catalog, uses immutable IDs for edit and delete actions, sends revisions, and shows a permission-denied state for direct navigation without member-management access.
-The Team page uses the same built-in and custom role selector and displays the effective permission chips next to each assignment.
+The Team page selects multiple built-in or custom roles as chips and displays their combined project permissions. Rapid edits are queued with revision protection.
 The Roles tab and repository navigation are hidden when the corresponding backend permission is absent.
 
 No new navigation hierarchy, settings page, or alternate role editor is introduced.
 This keeps the shared UI close to upstream while making backend enforcement authoritative.
 
 Global delegation and per-template inherit, allow, and deny evaluation are documented separately in [Global and Template Roles](Global-Template-Roles).
+
+See [ADR 0042](ADR-0042-Multiple-Role-Compatibility) for the upstream migration adaptation and retained EX contracts.
 
 ## Verification
 

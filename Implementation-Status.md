@@ -2,6 +2,13 @@
 
 ## Delivery history
 
+- [x] Maintenance — Multiple project-role compatibility
+  - [x] Assign multiple project roles with revision checks and atomic last-administrator protection
+  - [x] Preserve immutable identities, directory ownership, workflow role references and template deny precedence
+  - [x] Retain canonical migrations `2.20.12` and `2.20.13` with additive EX-compatible schema and guarded rollback
+  - [x] Preview role deletion impact and retain canonical audit metadata
+  - See [Teams](Teams), [Project roles](Project-Roles), and [ADR 0042](ADR-0042-Multiple-Role-Compatibility).
+
 - [x] Maintenance — Audit browser, filters and downloads
   - [x] Preserve canonical upstream migration `2.20.11` and independent EX identities
   - [x] Browse retained events with administrator access, cursor paging and included filters

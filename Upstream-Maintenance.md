@@ -451,3 +451,14 @@ Preserve single-branch execution, policy-sensitive preflight fingerprints, safe 
 response projection and legacy backup round trips. Protect shared checkouts through local
 execution or container bundle copying, retaining cancellation and cleanup behavior.
 See [ADR 0038](ADR-0038-Monorepo-Compatibility).
+
+### Multiple project roles
+
+Canonical upstream `2.20.12` uses an EX adaptation that retains immutable role IDs, membership revisions, and directory provenance while adding plural assignments.
+Canonical `2.20.13` remains upstream-owned.
+Keep every previously shipped migration unchanged.
+Project grants combine across current roles; template denies apply after all grants and overrides are combined.
+Workflow identity excludes global-role references while preserving valid project roles in the same membership.
+Membership and role deletion retain the last effective administrator even for system administrator actors.
+Force deletion has explicit impact confirmation and protects directory ownership and project/global scope boundaries.
+See [ADR 0042](ADR-0042-Multiple-Role-Compatibility) for the retained legacy-slug contract and rollback safeguards.

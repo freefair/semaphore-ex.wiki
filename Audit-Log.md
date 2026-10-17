@@ -18,6 +18,12 @@ Events contain a stable event ID, SQL sequence, database timestamp, actor, outco
 
 Recording covers authentication and MFA, users and API tokens, external identities, project membership and role definitions, template permissions, project resources and backup operations, environments and credentials, configured secret-storage operations, task execution and runner lifecycle. Settings changes and server startup are recorded too. Managed LDAP failures and explicit LDAP/OIDC links retain their existing signed-webhook records as well.
 
+### Multiple-role events
+
+Membership events carry role references in `metadata.roles`. Role-change events use `metadata.old_roles` and `metadata.new_roles`; each reference includes the immutable ID and the slug at the time of the event. Historical events keep their original metadata, and `owner_self_change` remains a recognized historical reason alongside `last_owner`.
+
+Role create and update events record the persisted slug. A successful force deletion records one canonical role-delete event with its actual `metadata.impact`: affected member assignments, projects and template grants. Global impact includes direct global-role assignments. This bulk event does not synthesize separate per-member events from a non-transactional snapshot.
+
 ### Task and runner events
 
 Task creation records its server-derived trigger: API, schedule, integration, autorun or workflow. Approval requests and decisions, stop requests, task completions and task-history deletion have distinct actions. Runner events cover administration, registration and unregistration, invalid registration tokens, and rejected status reports.

@@ -53,7 +53,7 @@ Two levels exist and they are independent.
 **Server level.** An administrator manages users, global runners, and server settings.
 Being a server administrator does not by itself grant membership in a project.
 
-**Project level.** Each member holds one role in each project:
+**Project level.** Each member holds one or more roles in each project. Project grants combine across those roles; explicit template denies remain authoritative:
 
 | Role | May |
 |---|---|
