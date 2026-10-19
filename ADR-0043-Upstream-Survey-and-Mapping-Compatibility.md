@@ -78,7 +78,11 @@ so versions saved before survey support keep their original fingerprints.
 Repository list/get projections read survey data from the matching immutable
 revision without creating versions or projecting service-owned version IDs.
 The established definition service retains responsibility for version identity
-and baseline initialization.
+and baseline initialization. Public workflow definition responses normalize absent
+survey declarations to an empty array, including immutable revision views. This
+wire projection does not rewrite persisted snapshots or their fingerprints. API
+integration fixtures declare every survey answer they send; unknown answers
+remain invalid in production.
 
 The database exporter remaps custom role identities before restoring a mapping.
 Mapping impact counts come from the authoritative OIDC configuration, including
