@@ -160,3 +160,31 @@ Run buttons collect declared parameter values and configurable node overrides, t
 The existing run view adds one compact expansion panel for effective values, sources, node overrides, and redacted credential references.
 
 These controls use the existing workflow editor, start dialog, and run view. The backend remains authoritative for parameter validation and allowed overrides.
+
+## Workflow surveys
+
+Workflow surveys are separate from typed `parameters`. In the editor, declare
+survey fields and bind selected fields to a task node's existing survey variables.
+The launch dialog collects answers; the run view displays the saved answers.
+A workflow field is delivered only to nodes with an explicit binding. Unbound
+fields do not become task environment variables.
+
+Definitions use `survey_vars`; task nodes use `survey_inputs`, with `var` naming
+the destination task-template field and `workflow_var` naming the workflow field.
+Run requests supply answers in `environment` alongside `parameters` and
+`node_overrides`. Supported survey types are string, text, integer, enumeration
+and multiple selection. Defaults, required fields, types and allowed choices are
+validated before a run is created. Unknown answer names are rejected.
+
+Survey declarations and bindings are part of the immutable definition version.
+Answers are frozen into the run. Later definition edits cannot change a queued
+node's survey inputs. Changing answers after execution review requires a new
+review; the confirmation token is bound to those answers. The review lists input
+names and presence, without exposing answer values.
+
+Surveys contain non-secret values. Secret survey fields and bindings to secret
+task fields are rejected; use the existing approved credential-reference
+parameters for secrets. Survey bindings are restricted to local task nodes.
+Cross-project templates retain their existing grant and input contracts.
+Bindings are applied before incoming edge values, so an edge targeting the same
+task field keeps its established precedence.

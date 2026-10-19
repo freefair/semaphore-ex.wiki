@@ -216,3 +216,11 @@ Workflow templates and runs are available under
 Start runs with `POST …/workflows/{workflow_id}/runs`. The previous `/run` path remains supported with the same permission and execution-review requirements. Revision read endpoints project the existing immutable version history; see [Editor and revision contracts](Workflow-Editor-Validation#revision-api-compatibility).
 
 A project with active workflow runs cannot be deleted. Stop those runs and wait for reconciliation to finish before deleting the project.
+
+## Workflow survey fields
+
+Add non-secret survey fields in the editor and bind them to selected task-node
+survey fields. The run dialog collects required answers before execution review;
+the run view shows the frozen answers. Definitions, bindings and answers retain
+version and run boundaries. See [Workflow surveys](Workflow-Parameters-Overrides#workflow-surveys)
+for types, explicit bindings, API fields and credential restrictions.

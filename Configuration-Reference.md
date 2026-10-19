@@ -176,6 +176,7 @@ How users sign in. See [Authentication](Authentication) for the provider-side se
 | `oidc_providers.<id>.name_claim` | — | string | `preferred_username` | Claim containing the display name. Default: `preferred_username`. |
 | `oidc_providers.<id>.email_claim` | — | string | `email` | Claim containing the email address. Default: `email`. |
 | `oidc_providers.<id>.group_claim_path` | — | string | `""` | Selects the bounded OIDC claim path used for role mapping. |
+| `oidc_providers.<id>.groups_claim` | — | string | `""` | Upstream-compatible alias of `group_claim_path`, with the same bounded validation. Conflicting declarations are rejected. |
 | `oidc_providers.<id>.group_claim_case_insensitive` | — | boolean | `false` | Lowercases mapped group values before matching. It defaults to false. |
 | `oidc_providers.<id>.group_claim_missing_policy` | — | string | `preserve` | Behavior when the configured group claim is absent: `preserve` retains existing mapped roles; `clear` removes mapped roles. Default: `preserve`. |
 | `oidc_providers.<id>.order` | — | integer | `0` | Numeric order of this provider on the login page. |
@@ -269,7 +270,8 @@ Server-side switches first, then the keys a runner reads from its own configurat
 | `runner.tags` | `SEMAPHORE_RUNNER_TAGS` | array | `[]` | JSON array of runner tags. |
 | `runner.max_parallel_tasks` | `SEMAPHORE_RUNNER_MAX_PARALLEL_TASKS` | integer | `9999` | Max number of parallel tasks for the runner. Default: 9999. |
 | `runner.project_id` | `SEMAPHORE_RUNNER_PROJECT_ID` | integer | Unset; see description | Restrict the runner to a single project. |
-| `runner.check_interval_seconds` | `SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS` | integer | `1` | How often the runner polls the server for new jobs. Plain int, not time.Duration, for env-binding simplicity. |
+| `runner.check_interval_seconds` | `SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS` | integer | `5` | How often the runner polls the server for new jobs. Plain int, not time.Duration, for env-binding simplicity. |
+| `runner.connection.timeout_seconds` | `SEMAPHORE_RUNNER_CONNECTION_TIMEOUT_SECONDS` | integer | `3` | Separate TCP connect, TLS handshake, response-header and response-body budgets in seconds. Request upload has no overall deadline. Invalid ranges use the default. |
 | `runner.connection.server_ca_cert_file` | `SEMAPHORE_RUNNER_SERVER_CA_CERT_FILE` | string | `""` | PEM bundle used to verify the Semaphore server's certificate, in addition to the system trust store. Set this when the server uses a self-signed or internal-CA cert. |
 | `runner.connection.skip_tls_verify` | `SEMAPHORE_RUNNER_SKIP_TLS_VERIFY` | boolean | `false` | Disables server certificate verification entirely. This is insecure (vulnerable to MITM) — use only for testing. |
 | `runner.executor` | `SEMAPHORE_RUNNER_EXECUTOR` | object | `{}` | The whole executor block as one JSON value, for deployments that configure the runner entirely through environment variables. Equivalent to setting the nested `runner.executor.*` keys. |

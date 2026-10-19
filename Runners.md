@@ -99,7 +99,9 @@ web_host: https://semaphore.example.org
 runner:
   token_file: /var/lib/semaphore/runner-token
   enabled: true
-  check_interval_seconds: 1
+  check_interval_seconds: 5
+  connection:
+    timeout_seconds: 3
   executor:
     type: local
 ```
@@ -154,8 +156,7 @@ See [Installing Additional Python Dependencies](Docker-Installation#installing-a
 
 ### Poll interval (`check_interval_seconds`)
 
-Each runner polls the Semaphore server on a fixed interval for new jobs and to
-report task progress. Configure it in the runner configuration file:
+Each runner polls the Semaphore server on a fixed interval for new jobs. Configure it in the runner configuration file:
 
 ```json
 {
@@ -173,13 +174,28 @@ SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS=5
 
 | Value | Effect |
 |-------|--------|
-| **1** (default) | Jobs are picked up within about one second; best for low-latency runs. |
+| **5** (default) | Poll for new jobs every five seconds. |
 | **Higher** (e.g. 5–30) | Reduces HTTP traffic when you operate many runners against one server. Jobs may start slightly later. |
 
 The Runners page in the Semaphore EX exposes this under **Advanced options** when
 generating setup snippets (config file, Docker, and environment-variable examples).
 
-Zero or negative intervals fall back to one second. A malformed integer environment value fails configuration parsing.
+Zero, negative or overflowing intervals fall back to five seconds. A malformed integer environment value fails configuration parsing.
+
+Task progress uses a separate one-second cadence and also serves as the runner heartbeat.
+
+### Connection timeout (`connection.timeout_seconds`)
+
+The runner applies a three-second default budget separately to TCP connection,
+TLS handshake, waiting for response headers, and reading the response body.
+Set `runner.connection.timeout_seconds` or
+`SEMAPHORE_RUNNER_CONNECTION_TIMEOUT_SECONDS` to change that budget. Zero,
+negative and overflowing values use the default. Request uploads have no overall
+deadline, so large task-log batches can complete on slow links. A server that
+stalls its reply no longer holds the polling loop indefinitely.
+
+Configured CA verification, redirect rejection, runner authentication and HA
+assignment fencing remain enforced independently of these deadlines.
 
 <a id="runner-tags-pro"></a>
 

@@ -49,3 +49,35 @@ There is no administrative apply endpoint. Preview is diagnostic; role changes o
 Migration `v2.20.32` creates provider-scoped mapping state, mappings, managed-assignment ownership, and redacted reconciliation history. Project membership stores the managed-assignment reference needed to distinguish OIDC ownership from manual and LDAP ownership.
 
 The shared contracts are exported from `pro_interfaces/oidc.go` and `pro_interfaces/oidc_group_mapping.go`. The enhanced module supplies the service implementation through the existing edition seam; community supplies an unavailable stub. The existing OIDC provider configuration and login gate remain otherwise unchanged.
+
+## Roles-page compatibility mappings
+
+Administrators can also create project mappings from the **Mappings** tab of the
+Roles page. Choose a configured OIDC provider, its group value, a project and a
+role. These mappings use the same provider-owned EX assignment authority as the
+advanced mapping editor; they do not create a second set of effective grants.
+The simple view lists mappings created through that view. The advanced API can
+inspect the underlying provider-scoped mappings.
+
+The provider setting `groups_claim` is an alias for `group_claim_path`. If both
+are supplied, they must identify the same claim path. The same bounded claim
+parsing, normalization, missing-claim policy and last-administrator protection
+apply to both entry points.
+
+The administrator-only compatibility endpoints are `GET /api/role_mappings`, `POST /api/role_mappings` and `DELETE /api/role_mappings/{mapping_id}`. Creation accepts
+`provider`, `group`, `project_id` and the project role slug in `role`. The service
+resolves the role to its immutable project-scoped identity. Mapping deletion
+atomically revokes grants owned by that exact provider and mapping, while keeping
+manual, LDAP and other-provider grants. A protected last-administrator grant
+prevents the deletion.
+
+Project Teams responses separate manual `roles` from `mapped_roles`, which show
+provider and group provenance. OIDC-managed memberships remain read-only
+in Teams. Change the provider group or mapping to change those grants. Password
+login does not revoke grants owned by an OIDC provider.
+
+Mappings remain visible after their provider is removed from configuration. The
+list marks a missing, ambiguous or invalid group-claim configuration explicitly.
+An administrator can remove such a mapping and its owned grants through the same
+protected deletion path. Creating a new mapping requires a valid configured
+provider.

@@ -201,3 +201,13 @@ sum by (destination) (increase(semaphore_audit_export_errors_total[15m]))
 ```
 
 The sync contract is documented in [ADR 0035](ADR-0035-Retention-and-Repository-Picker-Compatibility).
+
+## OIDC mapping administration
+
+The Roles-page mapping editor records `iam.role_mapping/create` and
+`iam.role_mapping/delete` with the acting administrator, project, provider,
+group and immutable role reference. Successful mapping deletion also records
+`iam.mapped_role/remove` for revoked assignments with cause `mapping_deleted`.
+Protected-administrator and ownership conflicts leave the mapping and grants
+unchanged. Existing advanced OIDC mapping and login reconciliation retain their
+provider-scoped audit and redacted reconciliation history.

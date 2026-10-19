@@ -462,3 +462,18 @@ Workflow identity excludes global-role references while preserving valid project
 Membership and role deletion retain the last effective administrator even for system administrator actors.
 Force deletion has explicit impact confirmation and protects directory ownership and project/global scope boundaries.
 See [ADR 0042](ADR-0042-Multiple-Role-Compatibility) for the retained legacy-slug contract and rollback safeguards.
+
+### Workflow survey and role-mapping seams
+
+Survey declarations and node bindings must survive immutable definition versions,
+list/get projections, direct store import/restore, and run snapshots. Exercise
+required multiple selection, default validation, actual task dispatch and stale
+execution-review tokens rather than relying only on dialog rendering.
+
+Upstream role-mapping entry points must use the existing EX OIDC reconciliation
+and ownership authority. Test scoped role resolution, provider-owned revocation,
+manual-grant preservation and protected administrators through the selected
+Enhanced module. Incoming canonical `2.20.14` uses immutable EX string role IDs;
+virtual built-in roles are validated by the service. Published `2.20.13` remains
+unchanged; its later survey columns belong to `2.20.13-ex1.1`.
+See [ADR 0043](ADR-0043-Upstream-Survey-and-Mapping-Compatibility).

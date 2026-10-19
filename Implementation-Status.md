@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Workflow surveys and OIDC mapping compatibility
+  - [x] Preserve survey definitions and bindings in immutable versions and answers in run snapshots
+  - [x] Bind execution review to answers, reject secret/cross-project survey bindings and retain existing typed parameters
+  - [x] Adapt administrator mappings to the existing OIDC ownership authority with atomic revocation and protected administrators
+  - [x] Keep published migrations immutable and add the anchored EX survey delta
+  - [x] Adopt phased runner timeouts and the five-second job polling default
+  - See [Workflow surveys](Workflow-Parameters-Overrides#workflow-surveys), [OIDC mappings](OIDC-Group-Mapping), and [ADR 0043](ADR-0043-Upstream-Survey-and-Mapping-Compatibility).
+
 - [x] Maintenance — Multiple project-role compatibility
   - [x] Assign multiple project roles with revision checks and atomic last-administrator protection
   - [x] Preserve immutable identities, directory ownership, workflow role references and template deny precedence

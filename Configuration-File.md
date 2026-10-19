@@ -87,7 +87,9 @@ runner:
   enabled: true
   tags: [linux, ansible]
   max_parallel_tasks: 4
-  check_interval_seconds: 1
+  check_interval_seconds: 5
+  connection:
+    timeout_seconds: 3
   token_file: /var/lib/semaphore/runner-token
   executor:
     type: local

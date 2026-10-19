@@ -230,6 +230,14 @@ Nested groups are supported to the configured depth, including cyclic directory 
 
 ### Assign roles from OIDC groups
 
+The instance **Roles → Mappings** tab provides a project-focused mapping editor.
+Mapped roles appear as locked chips in **Team**, with provider and group provenance.
+Those OIDC-managed memberships cannot be changed or removed through Team; use
+the identity-provider group or mapping instead. Deleting a mapping revokes its
+owned grants atomically unless it would remove the final effective administrator.
+See [OIDC group mapping](OIDC-Group-Mapping#roles-page-compatibility-mappings).
+
+
 Enhanced administrators can map one configured OIDC group-claim value to an explicit global role or project role from the existing enhanced panel in **System Information**.
 The provider must define `group_claim_path`; matching remains case-sensitive unless `group_claim_case_insensitive` is enabled for that provider.
 
