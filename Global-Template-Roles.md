@@ -22,6 +22,11 @@ Callers never infer scope from a string prefix, and numeric permission bits are 
 | Global | `global.roles.manage` | `2` | Manage global roles and assignments |
 | Global | `global.system.manage` | `4` | Manage global system settings |
 | Global | `global.audit.read` | `8` | Read the global audit log |
+| Global | `global.credentials.metadata.manage` | `16` | Manage global credential metadata |
+| Global | `global.credentials.rotate` | `32` | Rotate global credentials |
+| Global | `global.credentials.grant` | `64` | Manage global credential grants |
+| Global | `global.policy_guardrails.manage` | `128` | Manage global policy guardrails |
+| Global | `global.policy_guardrails.rollback` | `256` | Roll back global policy guardrails |
 | Template | `template.read` | `1` | Read one template |
 | Template | `template.run` | `2` | Run one template |
 | Template | `template.edit` | `4` | Edit one template |
@@ -29,6 +34,7 @@ Callers never infer scope from a string prefix, and numeric permission bits are 
 
 Global, project, and template masks use distinct Go types.
 The same numeric bit in two scopes does not grant access across those scopes.
+`global.system.manage` grants the explicitly delegated EX system operations, including options and cache. Application and global-runner administration, cluster operations, diagnostics and executor-policy controls retain their built-in administrator requirement.
 In particular, project administration alone grants no global permission.
 
 ## Evaluation Contract
@@ -123,6 +129,10 @@ Built-in administrators satisfy the global permission middleware through the bre
 | Explain effective global permissions | `GET /api/users/{user_id}/global-permissions` |
 | Explain current template permissions | `GET /api/project/{project_id}/templates/{template_id}/permissions/effective` |
 
+The `/api/global-roles` routes are aliases of the canonical `/api/roles` contract. Role IDs are strings; `permissions` is the legacy project mask and `global_permissions` is the independent instance mask. Updates return the revised role with HTTP 200. Ordinary deletion returns HTTP 204, while `force=true` returns an impact object with HTTP 200. Both deletion modes require the current revision.
+
+The shared role list retains the read-only built-in project roles alongside stored global roles. A built-in project role is not an assignable instance-wide grant.
+
 Template lists omit entries the current user cannot read.
 Direct template detail, run, edit, and delete paths enforce their independent effective template permission.
 Stopping a template's tasks requires template Run, and template inventory mutations require template Edit.
@@ -140,7 +150,9 @@ The shared UI reuses existing surfaces:
 - **Users** assigns global roles and shows effective global provenance in the existing user dialog.
 - A template's existing **Permissions** tab edits inherit, allow, and deny states and shows the current user's effective provenance.
 
-No new page or navigation hierarchy is introduced.
+The upstream `/users/roles` address redirects to the existing **Roles** page. Creating a user keeps the user dialog open and selects **Global roles** when the editor can manage role assignments. The **Security** tab remains available for password, TOTP and linked-account controls according to the configured authentication methods.
+
+No second role-management page or role store is introduced. See [ADR 0044](ADR-0044-Global-Role-and-Workflow-Integration-Compatibility).
 
 ## Verification
 

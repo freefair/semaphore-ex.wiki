@@ -169,5 +169,7 @@ The existing workflow view adds one capability-gated toolbar action and mounts o
 The dialog owns trigger CRUD, one-time credential or signing-secret reveal, signing rotation, test input, safe replay history, and its responsive table/card rendering.
 Trigger management stays inside the existing workflow view.
 
+[Project integrations](Integrations#template-and-workflow-targets) can also target a workflow through the existing alias, matcher and extractor interface. They use a persisted responsible user and the same EX workflow admission and execution authority. They do not replace workflow trigger credentials or inherit another project owner when their responsible user loses access.
+
 The backend remains authoritative for capability and permission enforcement.
 The UI gate only keeps unavailable actions out of the normal interface and does not replace server-side checks.

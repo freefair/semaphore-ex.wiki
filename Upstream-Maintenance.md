@@ -236,6 +236,16 @@ Feature API calls must use the current replaceable-module signature.
 Collection and singleton `PUT` routes do not have a trailing object ID and must not be forced through item-route ID injection.
 Multi-step full-product state machines are identified by exact path families in `tools/dreddhooks`; Dredd parses their OpenAPI contracts while focused Go integration tests own their stateful execution coverage.
 
+### Global Roles and Workflow Integrations
+
+EX keeps one role authority with immutable string IDs, distinct project and global permission masks, revision checks, directory provenance and last-administrator protection. The `/global-roles` alias follows the same EX contract as `/roles`; it does not expose the upstream integer-role wire format. Both routes share schema definitions and executable fixtures. Delegated system-management permission applies only to explicitly scoped routes; diagnostics and executor-policy administration retain their built-in administrator boundary.
+
+Workflow integrations bind the authenticated creator or updater as their execution principal. Every delivery reloads that user and passes through current workflow authorization, capability and execution-policy checks. Preserve integration provenance on the workflow run and root task. Backup restore clears the principal and requires an authorized save before execution; it never substitutes a project owner.
+
+Published migration `2.20.14` remains immutable. The anchored EX `2.20.14-ex1.1` migration adds workflow targets and provenance, while canonical `2.20.16` is an explicit compatibility bridge over the existing EX role tables. SQLite foreign-key suspension belongs to the actual EX table-rebuild step; preserve child rows and test forward and rollback paths on every supported database.
+
+See [ADR 0044](ADR-0044-Global-Role-and-Workflow-Integration-Compatibility), [Global and template roles](Global-Template-Roles) and [Integrations](Integrations).
+
 ### HA Task and Dependency Recovery
 
 SQL remains authoritative for runner assignments; each node's `TaskStateStore` is only a process-local cache.

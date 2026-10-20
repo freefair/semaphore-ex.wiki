@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Global roles and workflow integration compatibility
+  - [x] Preserve one EX role authority, immutable IDs, revision checks and protected administrator boundaries
+  - [x] Align canonical and alias role APIs with the EX wire contract and full permission catalog
+  - [x] Bind workflow integrations to the authenticated editor and recheck that principal on every delivery
+  - [x] Preserve target and run provenance while clearing restored execution authority
+  - [x] Keep published migration `2.20.14` immutable and verify the anchored EX delta on supported databases
+  - See [Global and template roles](Global-Template-Roles), [Integrations](Integrations), and [ADR 0044](ADR-0044-Global-Role-and-Workflow-Integration-Compatibility).
+
 - [x] Maintenance — Workflow surveys and OIDC mapping compatibility
   - [x] Preserve survey definitions and bindings in immutable versions and answers in run snapshots
   - [x] Bind execution review to answers, reject secret/cross-project survey bindings and retain existing typed parameters
