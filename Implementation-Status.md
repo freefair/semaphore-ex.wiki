@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Integration branches and project entry permissions
+  - [x] Apply the reserved template webhook branch parameter through existing EX validation and admission
+  - [x] Preserve workflow survey semantics and shared-checkout policy
+  - [x] Hide project creation and restore controls without permission and return HTTP 403 for denied writes
+  - [x] Keep the login form within desktop and mobile viewports
+  - [x] Adopt the upstream server-image password-hash library replacement
+  - See [Integrations](Integrations), [Projects](Projects), and [ADR 0045](ADR-0045-Integration-Branch-and-Project-Access-Compatibility).
+
 - [x] Maintenance — Global roles and workflow integration compatibility
   - [x] Preserve one EX role authority, immutable IDs, revision checks and protected administrator boundaries
   - [x] Align canonical and alias role APIs with the EX wire contract and full permission catalog

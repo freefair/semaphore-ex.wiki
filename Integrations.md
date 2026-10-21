@@ -64,6 +64,16 @@ With an extractor, you can take data from the request header or body (JSON field
 * **Environment**: the value is added to the task's environment variables, overriding a variable of the same name from the variable group.
 * **Task parameter**: the value becomes a task parameter, for example a survey variable or a prompt.
 
+For template integrations, the task parameter `git_branch` is reserved for the task Git branch.
+Enable the template’s **Branch** prompt (`allow_override_branch_in_task`) to accept this override.
+Leading and trailing whitespace and a leading `refs/heads/` prefix are removed; for example, `refs/heads/feature/example` selects `feature/example`.
+The parameter is removed from application-specific task parameters even when branch overrides are disabled.
+Blank and non-string values leave the existing integration branch unchanged.
+This convention selects branches, not tags; it does not convert `refs/tags/` payloads to a branch.
+Normal task validation and admission still apply; an invalid branch prevents task creation even though the webhook may return HTTP 204.
+Repositories using shared checkout keep their configured repository branch.
+Workflow integrations continue to treat extractor values as workflow survey answers; this template-only convention does not override workflow node branches.
+
 <a id="task-parameters"></a>
 
 ## Task parameters

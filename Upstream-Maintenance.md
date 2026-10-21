@@ -487,3 +487,11 @@ Enhanced module. Incoming canonical `2.20.14` uses immutable EX string role IDs;
 virtual built-in roles are validated by the service. Published `2.20.13` remains
 unchanged; its later survey columns belong to `2.20.13-ex1.1`.
 See [ADR 0043](ADR-0043-Upstream-Survey-and-Mapping-Compatibility).
+
+### Integration branch and project entry permissions
+
+Keep the reserved template integration `git_branch` parameter ahead of the existing EX admission call.
+Apply it only when branch prompting is enabled, remove it from app-specific parameters, and retain branch validation and shared-checkout policy.
+Workflow extractors retain survey semantics and current-principal authorization.
+Project create/restore navigation and entry forms use `can_create_project`; denied API writes return 403 with the existing audit denial.
+See [ADR 0045](ADR-0045-Integration-Branch-and-Project-Access-Compatibility).

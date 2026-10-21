@@ -47,6 +47,12 @@ Project creation is available to administrators. Regular users can create projec
 
 The user who creates a project becomes its **Owner**.
 
+The same permission controls project restore.
+Without it, **New Project** and **Restore project** are hidden from navigation.
+For users without project memberships, opening a project entry route shows the no-projects screen with the signed-in account instead of an unusable form.
+A user without project memberships can ask an administrator for access.
+The API independently rejects unauthorized create and restore requests with HTTP 403.
+
 <a id="switching-between-projects"></a>
 
 ## Switching between projects
