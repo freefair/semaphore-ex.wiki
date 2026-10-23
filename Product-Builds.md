@@ -62,6 +62,18 @@ Each output directory contains:
 Release containers expose the same source identity through OCI labels.
 `io.semaphore.edition` remains the constant value `enhanced` for compatibility; it is not a configurable build argument.
 
+### CycloneDX release reports
+
+GoReleaser also produces `semaphore-ex_<version>_<os>_<arch>.cdx.json` for each release executable.
+These CycloneDX 1.6 reports describe the linked Go modules and embedded build settings, record the release version, and include executable hashes.
+They are covered by the release checksum manifest.
+The existing SPDX report includes production npm dependencies; the per-executable CycloneDX reports do not replace it or the human-readable `THIRD-PARTY-LICENSES.md` license workflow.
+Module identities normally retain upstream Go import paths, and local workspace modules may report `(devel)`.
+Local path replacements appear under their effective path, such as `./pro`, rather than the requested `community-pro` module name; their generated package URLs are not canonical registry identifiers.
+Use the Semaphore EX release tag and executable hashes to identify the actual source; inferred upstream VCS URLs are not fork provenance.
+Both package workflows install the pinned CycloneDX generator, as does `task deps`.
+See [ADR 0046](ADR-0046-Release-SBOM-Compatibility) for the local-module compatibility decision.
+
 ## Runtime Configuration
 
 Feature inclusion and feature enablement are separate concerns.

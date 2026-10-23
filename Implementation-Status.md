@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — Release binary SBOM compatibility
+  - [x] Generate a CycloneDX report for each release executable with the actual linked modules, build settings and hashes
+  - [x] Install the pinned generator in both package workflows
+  - [x] Preserve the existing Go and npm SPDX inventory and human-readable license workflow
+  - See [Product builds](Product-Builds#cyclonedx-release-reports) and [ADR 0046](ADR-0046-Release-SBOM-Compatibility).
+
 - [x] Maintenance — Integration branches and project entry permissions
   - [x] Apply the reserved template webhook branch parameter through existing EX validation and admission
   - [x] Preserve workflow survey semantics and shared-checkout policy

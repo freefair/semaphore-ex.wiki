@@ -495,3 +495,11 @@ Apply it only when branch prompting is enabled, remove it from app-specific para
 Workflow extractors retain survey semantics and current-principal authorization.
 Project create/restore navigation and entry forms use `can_create_project`; denied API writes return 403 with the existing audit denial.
 See [ADR 0045](ADR-0045-Integration-Branch-and-Project-Access-Compatibility).
+
+### Release SBOM compatibility
+
+Preserve the full-product workspace, human-readable license report and its generator when merging upstream packaging changes.
+CycloneDX application analysis misidentifies the local compatibility-module replacement; use its supported binary mode to inventory the actual linked modules.
+Build the `./cli` package to retain application module identity, and pass GOOS/GOARCH to give package URLs the correct target.
+Keep the existing Go/npm SPDX inventory and license workflow alongside these Go-only binary reports, and install the same pinned generator in both package workflows.
+See [ADR 0046](ADR-0046-Release-SBOM-Compatibility).
