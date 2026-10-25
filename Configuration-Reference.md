@@ -393,12 +393,26 @@ Running several nodes against one database. See [High availability](High-Availab
 |---|---|---|---|---|
 | `ha.enabled` | `SEMAPHORE_HA_ENABLED` | boolean | `false` | Enable High Availability (HA) mode. |
 | `ha.node_id` | `SEMAPHORE_HA_NODE_ID` | string | `""` | required stable operator-managed identity |
-| `ha.redis.addr` | `SEMAPHORE_HA_REDIS_ADDR` | string | `""` | Address of the Redis server used for HA. Example: `localhost:6379`. |
+| `ha.engine` | `SEMAPHORE_HA_ENGINE` | string | `redis` | Select `redis` or `redis_sentinel`. Empty selects `redis`. |
+| `ha.redis.addr` | `SEMAPHORE_HA_REDIS_ADDR` | string | `""` | Explicit standalone Redis endpoint. Hostnames without a port use `6379`. |
 | `ha.redis.db` | `SEMAPHORE_HA_REDIS_DB` | integer | `0` | Redis database number. |
 | `ha.redis.pass` | `SEMAPHORE_HA_REDIS_PASS` | string | `""` | Password for the Redis server. Secret: keep it out of shell history and version control. |
 | `ha.redis.user` | `SEMAPHORE_HA_REDIS_USER` | string | `""` | Username for the Redis server. |
 | `ha.redis.tls` | `SEMAPHORE_HA_REDIS_TLS` | boolean | `false` | Enable TLS for the Redis connection. |
 | `ha.redis.tls_skip_verify` | `SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | boolean | `false` | Skip TLS certificate verification for the Redis connection. |
+| `ha.redis_sentinel.master_name` | `SEMAPHORE_HA_REDIS_SENTINEL_MASTER_NAME` | string | `""` | Required monitored master name for Sentinel. Letters, digits, dots, underscores and hyphens. |
+| `ha.redis_sentinel.addrs` | `SEMAPHORE_HA_REDIS_SENTINEL_ADDRS` | string array | `[]` | Required explicit Sentinel `host:port` addresses; encode the environment value as a JSON array string. |
+| `ha.redis_sentinel.sentinel_user` | `SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_USER` | string | `""` | Sentinel-node ACL username. |
+| `ha.redis_sentinel.sentinel_pass` | `SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_PASS` | string | `""` | Sentinel-node password. Secret: supply through the deployment secret mechanism. |
+| `ha.redis_sentinel.db` | `SEMAPHORE_HA_REDIS_SENTINEL_DB` | integer | `0` | Database on the discovered Redis data nodes. |
+| `ha.redis_sentinel.user` | `SEMAPHORE_HA_REDIS_SENTINEL_USER` | string | `""` | Redis data-node ACL username, distinct from Sentinel credentials. |
+| `ha.redis_sentinel.pass` | `SEMAPHORE_HA_REDIS_SENTINEL_PASS` | string | `""` | Redis data-node password. Secret: supply through the deployment secret mechanism. |
+| `ha.redis_sentinel.tls` | `SEMAPHORE_HA_REDIS_SENTINEL_TLS` | boolean | `false` | TLS for Sentinel and data nodes, with minimum TLS 1.2 and certificate verification. |
+| `ha.redis_sentinel.tls_skip_verify` | `SEMAPHORE_HA_REDIS_SENTINEL_TLS_SKIP_VERIFY` | boolean | `false` | Explicitly disable certificate verification for both connection types. |
+
+Enabled HA requires a stable node ID and a reachable selected backend at startup.
+The unselected backend is ignored; populated endpoint fields produce a warning.
+See [Redis Sentinel](High-Availability#redis-sentinel) for certificate and failover requirements.
 
 ## Audit log
 

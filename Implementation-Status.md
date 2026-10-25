@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — Redis Sentinel compatibility
+  - [x] Discover promoted Redis primaries with separate Sentinel/data-node credentials and shared per-node connection ownership
+  - [x] Preserve SQL task/schedule/workflow authority, stable node IDs and bounded audit leases
+  - [x] Retain standalone Redis configuration and expose the selected backend in administrator diagnostics
+  - See [High availability](High-Availability#redis-sentinel) and [ADR 0047](ADR-0047-Redis-Sentinel-Compatibility).
+
 - [x] Maintenance — Release binary SBOM compatibility
   - [x] Generate a CycloneDX report for each release executable with the actual linked modules, build settings and hashes
   - [x] Install the pinned generator in both package workflows

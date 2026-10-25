@@ -34,11 +34,11 @@ Before setting up HA you need:
 
 * High Availability enabled in the server configuration.
 * A shared **PostgreSQL** or **MySQL** database accessible from all nodes.
-* A **Redis endpoint** accessible from all nodes. The shipped client is a single-endpoint client; these settings do not configure Redis Cluster or Sentinel discovery.
+* A **Redis endpoint** accessible from all nodes. Choose a single Redis address or Sentinel discovery. Redis Cluster is not supported by these settings.
 * A **load balancer** that supports HTTP and WebSocket traffic.
 * Two or more servers to run Semaphore instances.
 
-All Semaphore nodes must use the same database, Redis instance, and configuration (except for `ha.node_id`, which must be unique per node).
+All Semaphore nodes must use the same database, Redis backend, and configuration (except for `ha.node_id`, which must be unique per node).
 
 <a id="configuration"></a>
 
@@ -73,6 +73,48 @@ Enable HA by adding the `ha` block to your `config.json` on each node:
 ```
 
 Each node must have a unique `ha.node_id`. All other configuration should be identical across nodes.
+
+## Redis Sentinel
+
+The example uses YAML (`--config config.yaml`); the same keys also work in `config.json`.
+Set `ha.engine` to `redis_sentinel` to discover the current primary through Sentinel and reconnect after promotion without restarting Semaphore.
+An omitted or empty engine selects the existing single-address `redis` mode.
+
+```yaml
+ha:
+  enabled: true
+  node_id: node-1
+  engine: redis_sentinel
+  redis_sentinel:
+    master_name: semaphore
+    addrs:
+      - sentinel-1.example.com:26379
+      - sentinel-2.example.com:26379
+      - sentinel-3.example.com:26379
+    db: 0
+    tls: true
+```
+
+Supply data-node credentials through `SEMAPHORE_HA_REDIS_SENTINEL_USER` and `SEMAPHORE_HA_REDIS_SENTINEL_PASS`.
+Sentinel's own credentials use the distinct `SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_USER` and `SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_PASS` variables.
+Keep their values in the deployment's secret mechanism, outside committed configuration.
+The address environment variable is a JSON array string, for example `SEMAPHORE_HA_REDIS_SENTINEL_ADDRS='["sentinel-1.example.com:26379","sentinel-2.example.com:26379"]'`.
+
+Sentinel addresses require explicit ports.
+Master names accept letters, digits, dots, underscores and hyphens.
+Single-address `ha.redis.addr` retains its default port `6379` for a hostname, a hostname with an empty port, or a bracketed IPv6 address with an omitted or empty port; an empty address remains invalid for enabled HA.
+Unknown engines and unusable selected backends fail startup.
+Settings for the inactive backend are ignored, with a warning when its endpoint fields are populated.
+
+TLS covers both Sentinel and discovered data nodes and verifies certificates by default, with TLS 1.2 as the minimum version.
+The operating system trust store must trust the issuing CA, and data-node certificates must match the addresses Sentinel announces, including IP SANs when it announces IP addresses.
+`tls_skip_verify` explicitly disables that verification and defaults to `false`.
+
+Each server owns one shared connection pool for heartbeat, live-event and audit-lease consumers.
+Redis failure can temporarily delay notifications and coordinated readiness; SQL/API refresh remains the recovery path for durable task and workflow state.
+Redis replication and Sentinel promotion do not provide strong consistency for short-lived Redis leases.
+The cluster dashboard shows the configured Sentinel backend identity rather than a stale primary address.
+See [ADR 0047](ADR-0047-Redis-Sentinel-Compatibility) for the compatibility boundaries.
 
 ## Cluster membership dashboard
 

@@ -197,6 +197,16 @@ Git shared-checkout option. Intentional preparation cancellation retains confirm
 termination checks without a generic launch-failure message.
 See [ADR 0041](ADR-0041-Scoped-Execution-and-Repository-Boundaries).
 
+### Redis Sentinel and shared connection ownership
+
+Preserve `ha.engine` selection and separate Sentinel/data-node authentication in the selected Enhanced module.
+Create one server-owned Redis client before workers start; borrowers must not close its pool.
+Retain explicit stable node IDs, standalone hostname default-port compatibility and fail-closed startup.
+SQL remains authoritative for task state, schedule occurrences and workflow/task fencing.
+Audit lease operations retain bounded contexts and atomic renewal/release checks.
+Run real authenticated Sentinel failover and cluster browser checks alongside factory regressions; miniredis alone cannot prove discovery or promotion.
+See [High availability](High-Availability#redis-sentinel) and [ADR 0047](ADR-0047-Redis-Sentinel-Compatibility).
+
 ### SQLite transaction entry
 
 Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).
