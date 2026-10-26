@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — Initial API loading compatibility
+  - [x] Load identity, system metadata and saved preferences concurrently without publishing partial authentication state
+  - [x] Reuse task JWT policy in create/edit/copy forms while preserving task groups and permissions
+  - [x] Keep Ansible probing in administrator diagnostics and align both general-info API schemas
+  - See [ADR 0048](ADR-0048-Initial-API-Loading-Compatibility).
+
 - [x] Maintenance — Redis Sentinel compatibility
   - [x] Discover promoted Redis primaries with separate Sentinel/data-node credentials and shared per-node connection ownership
   - [x] Preserve SQL task/schedule/workflow authority, stable node IDs and bounded audit leases

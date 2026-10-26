@@ -211,6 +211,10 @@ See [High availability](High-Availability#redis-sentinel) and [ADR 0047](ADR-004
 
 Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).
 
+### Initial API loading and template JWT policy
+
+Keep user, system-info and user-options requests parallel, with state published only after all succeed. Read preferences from the Axios response body and attach rejection handlers immediately through `Promise.all`. Template create/edit/copy forms inherit task JWT settings through route and dialog props; they do not refetch `/api/info`. Preserve EX capability/global permission metadata, task-group controls and opaque browser sessions. Ansible diagnostics remain administrator-only at `/api/admin/info`; the general info payload no longer probes Ansible. See [ADR 0048](ADR-0048-Initial-API-Loading-Compatibility).
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.

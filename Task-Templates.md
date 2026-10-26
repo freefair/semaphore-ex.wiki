@@ -216,3 +216,7 @@ calls and older stored templates. See [Repositories](Repositories#shared-checkou
 Direct template API writes must explicitly clear `git_branch` and set
 `allow_override_branch_in_task` to false while the repository is shared; otherwise
 validation rejects the write. The form performs this normalization on save.
+
+## Task JWT policy in template forms
+
+Create, edit and copy dialogs use the task JWT policy loaded for the signed-in application. When issuance is enabled, the form exposes its audience and TTL controls and the configured maximum TTL hint. Task-group controls and template permissions continue to apply. These tokens are for task execution; browser sessions remain separate.
