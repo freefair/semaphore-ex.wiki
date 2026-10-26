@@ -18,6 +18,8 @@ Keep the retired documentation and commercial-module submodules absent. Their up
 
 The incoming documentation gitlink points to upstream documentation commit `83be1e0b8b7420907ff28d5de7d77a2be1026662`, which removes partial project-create/restore outcomes. EX still records those outcomes in its active handlers, so retain the existing EX audit documentation.
 
+The static production-bundle browser smoke test models the backend authentication boundary for all three bootstrap routes. `/api/user`, `/api/info` and `/api/user/options` each return HTTP 401 without a session. Mocking only the first route lets the others hit the static file server and return misleading HTTP 404 responses; the first rejection can then select the generic error screen. The fixture asserts that all three routes were exercised while retaining real login rendering, rejected-credential submission and console-error checks. Production behavior and test timeouts stay unchanged.
+
 ## Alternatives
 
 Serial loading preserves behavior but loses the upstream latency improvement. Fetching system information in every template form duplicates work and risks inconsistent snapshots. Removing EX metadata or task-group controls would violate existing contracts.
