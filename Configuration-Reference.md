@@ -77,7 +77,7 @@ Where the HTTP server listens and how users reach it. Set `web_host` to the URL 
 
 | Option | Environment variable | Type | Default | Description |
 |---|---|---|---|---|
-| `port` | `SEMAPHORE_PORT` | string | `:3000` | HTTP listening port, with or without a leading colon, for example `:3000`. Combined with interface for the bind address. |
+| `port` | `SEMAPHORE_PORT` | string or integer | `:3000` | HTTP listening port: `3000`, `"3000"`, and `":3000"` are equivalent in YAML/JSON. Environment values remain strings. Combined with `interface` for the bind address; an omitted or empty value uses port 3000. |
 | `tls.enabled` | `SEMAPHORE_TLS_ENABLED` | boolean | `false` | Enable or disable TLS (HTTPS) for secure communication with the Semaphore server. |
 | `tls.cert_file` | `SEMAPHORE_TLS_CERT_FILE` | string | `""` | Path to TLS certificate file. |
 | `tls.key_file` | `SEMAPHORE_TLS_KEY_FILE` | string | `""` | Path to TLS key file. |

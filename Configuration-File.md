@@ -50,6 +50,12 @@ schedule:
 max_parallel_tasks: 10
 ```
 
+The HTTP `port` accepts a whole number such as `3000` or a string such as `"3000"` or `":3000"`.
+All three forms select the same listener; `SEMAPHORE_PORT` overrides the file as a string.
+An omitted or empty port uses `3000`.
+Booleans, non-integral numbers, arrays and objects are rejected.
+Errors for unsupported port types do not echo the submitted value.
+
 Choose the database, paths, bind address and public URL for your deployment.
 The service account needs access to the configured directories and database.
 Supply `SEMAPHORE_DB_PASS`, `SEMAPHORE_COOKIE_HASH`, `SEMAPHORE_COOKIE_ENCRYPTION` and `SEMAPHORE_ACCESS_KEY_ENCRYPTION` from your secret store or service environment before startup.

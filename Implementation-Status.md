@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — HTTP listen-port compatibility
+  - [x] Accept integer and string ports in YAML/JSON while retaining environment overrides and defaults
+  - [x] Normalize server binding and fallback public URLs through the upstream port type
+  - [x] Reject unsupported port types without logging their contents
+  - See [Configuration](Configuration-File#server-example) and [ADR 0049](ADR-0049-Listen-Port-Compatibility).
+
 - [x] Maintenance — Initial API loading compatibility
   - [x] Load identity, system metadata and saved preferences concurrently without publishing partial authentication state
   - [x] Reuse task JWT policy in create/edit/copy forms while preserving task groups and permissions

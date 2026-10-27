@@ -215,6 +215,13 @@ Preserve immediate SQLite transaction entry through the driver connection option
 
 Keep user, system-info and user-options requests parallel, with state published only after all succeed. Read preferences from the Axios response body and attach rejection handlers immediately through `Promise.all`. Template create/edit/copy forms inherit task JWT settings through route and dialog props; they do not refetch `/api/info`. Preserve EX capability/global permission metadata, task-group controls and opaque browser sessions. Ansible diagnostics remain administrator-only at `/api/admin/info`; the general info payload no longer probes Ansible. See [ADR 0048](ADR-0048-Initial-API-Loading-Compatibility).
 
+### HTTP listen-port decoding
+
+Keep the upstream `ListenPort` type and its shared address normalization for server binding and the fallback public host.
+YAML/JSON accept integer and string ports; defaults and `SEMAPHORE_PORT` retain string-compatible reflection loading.
+Unsupported port types must produce a fixed diagnostic without copying their contents into startup logs.
+See [ADR 0049](ADR-0049-Listen-Port-Compatibility).
+
 ### Generated Frontend
 
 `api/router.go` embeds `api/public/*`.
