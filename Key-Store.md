@@ -194,6 +194,15 @@ import the value into the Key Store.
 
 [Read more...](Secrets-OpenBao)
 
+<a id="infisical-pam"></a>
+
+### Infisical PAM
+
+An Infisical PAM storage routes the SSH connections of tasks to selected hosts through the Infisical gateway,
+which injects the account credential. It holds no key values and cannot be referenced by keys.
+
+[Read more...](Infisical-PAM)
+
 <a id="aws-secrets-manager"></a>
 
 ### AWS Secrets Manager

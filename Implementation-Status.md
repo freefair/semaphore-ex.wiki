@@ -301,3 +301,4 @@ Use [Product capabilities](Product-Capabilities), [Product builds](Product-Build
 - [x] 072 — Policy guardrails
 - [x] 073 — Signed webhooks
 - [x] 074 — Artifact retention and provenance
+- [x] 075 — Infisical PAM SSH routing for local-executor tasks. Container tasks and a run against a licensed Infisical instance are open.
