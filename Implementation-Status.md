@@ -301,4 +301,5 @@ Use [Product capabilities](Product-Capabilities), [Product builds](Product-Build
 - [x] 072 — Policy guardrails
 - [x] 073 — Signed webhooks
 - [x] 074 — Artifact retention and provenance
-- [x] 075 — Infisical PAM SSH routing for local-executor tasks. Container tasks and a run against a licensed Infisical instance are open.
+- [x] 075 — Infisical PAM SSH routing for local-executor tasks. The execution review lists routed hosts. Container tasks and a run against a licensed Infisical instance are open.
+- [x] 076 — Task-private SSH control path for every local task. See [ADR-0051](ADR-0051-Task-Private-SSH-Control-Path).

@@ -203,6 +203,7 @@
 - [Inventory Host Snapshots](Inventory-Host-Snapshots)
 - [Host credential mapping compatibility](ADR-0027-Host-Credential-Mapping-Compatibility)
 - [Infisical PAM SSH routing decision](ADR-0050-Infisical-PAM-SSH-Routing)
+- [Task-private SSH control path decision](ADR-0051-Task-Private-SSH-Control-Path)
 - [Template Search](Template-Search)
 - [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle)
 - [Upstream Maintenance Tooling](Upstream-Maintenance-Tooling)

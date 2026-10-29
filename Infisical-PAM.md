@@ -32,6 +32,16 @@ Infisical PAM is a licensed Infisical feature and needs an Infisical gateway tha
 Host names are literal: wildcards are rejected, and each host may be routed by only one storage in a project.
 A host that also has a [task SSH key route](Key-Store#additional-keys-for-dependencies) or a [host mapping](Host-Config) fails the task while it is being prepared, before any command runs.
 
+## Before the task starts
+
+The [execution review](Execution-Preflight) in the task start dialog shows each Infisical storage that routes hosts as a reference of kind `secret_storage`: the storage name and its routes as `ssh: <host> → <account>, …`. A list longer than the 2 KiB display bound shows the number of hosts instead.
+For a workflow node that runs a template shared from another project, hosts, accounts and the storage name are hidden.
+A configuration the task would reject, such as a host routed by two storages or a storage without client secret, is shown as a denial (`infisical_pam_invalid`) with its reason.
+A template that runs in a container executor image gets a warning (`infisical_pam_skipped`), because container tasks do not apply the routes.
+A change to the routes, the connection settings or the client secret after the review makes the reviewed start stale.
+The review shows project members the same routes they can already read under **Key Store → Storages**.
+The task loads the routes again when it is dispatched, like host mappings and credentials, so a route removed after enqueue no longer applies.
+
 ## What happens during a task
 
 - After the task start is claimed, Semaphore loads the project's Infisical storages and decrypts the client secret, as it does for host mapping credentials.
@@ -44,7 +54,7 @@ A host that also has a [task SSH key route](Key-Store#additional-keys-for-depend
 - The first connection to a host logs in with the machine identity and opens a PAM session for its account with the reason `Semaphore EX task #<id> (project #<id>)`.
   Further connections in the same task reuse the session.
 - When the task ends, every session is ended through the gateway and the Infisical API, and the task directory is removed.
-- SSH multiplexing is forced into a private, short-lived directory of the task: every `ssh` started through the task wrapper uses it, and Ansible's control path settings are overridden.
+- SSH multiplexing uses the private, short-lived control path directory every local task gets ([ADR-0051](ADR-0051-Task-Private-SSH-Control-Path)): every `ssh` started through the task wrapper uses it, and Ansible's control path settings are overridden.
   No master connection of another task can carry the task's traffic, and no other task can reuse a connection opened through its sessions.
 - Ansible's `sftp` and `scp` transfers receive the routing configuration through `--ssh-common-args`, so file transfers to routed hosts also go through Infisical.
   Inventory variables such as `ansible_ssh_common_args` take precedence over that argument; do not override them for routed hosts.

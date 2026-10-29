@@ -13,6 +13,8 @@ The planner is read-only. It may inspect bounded database metadata, but it does 
 - contact a runner webhook, secret provider, Git server, image registry, or container control plane; or
 - call the secret-populating task-runner path.
 
+Each [Infisical PAM](Infisical-PAM) storage that routes hosts appears as one `secret_storage` reference whose binding target lists its routes as `ssh: <host> → <account>, …`, or the host count when the list exceeds the display string bound; cross-project workflow nodes omit the routes. Routing the task runner would reject becomes an `infisical_pam_invalid` denial with its validation reason; a template with a container executor image gets an `infisical_pam_skipped` warning. The planner reads the storage configuration and the credential record, but never decrypts the client secret.
+
 Placement candidates use stable reason codes such as `offline`, `capacity_exhausted`, `tag_mismatch`, and `executor_image_unsupported`. Existing human-readable placement explanations remain compatible.
 
 ## Preview and start
