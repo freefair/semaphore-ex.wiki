@@ -66,6 +66,7 @@ When a task waits for confirmation, an interactive client asks and answers the s
 
 Results go to standard output as a table, JSON (`-o json`) or YAML (`-o yaml`); messages and errors go to standard error.
 `--fields` selects fields, `--no-headers` drops the table header, `-q` prints only IDs.
+Task logs and table cells come from the server and may contain text written by playbooks or remote hosts; the client drops terminal control sequences from them and keeps only colours, and only on a colour terminal.
 `--no-input` (also set by `CI`) never prompts and fails instead; `-y` answers confirmations.
 
 | Code | Meaning |
