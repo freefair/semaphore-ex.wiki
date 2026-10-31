@@ -40,10 +40,10 @@ Some operations persist a resource before a later step fails. Their events descr
 |---|---|
 | `secret_failed` | An environment was saved or deleted, but a secret operation failed. |
 | `inventory_failed` | A template was created, but its generated inventory was not. |
-| `restore_failed` | A project was created from backup, but restoring its contents did not finish. |
-| `setup_failed` | A project was created, but its setup did not finish. |
 
-These events can accompany an HTTP error because the request completed only partly. Denied or stale operations are not successful resource mutations.
+These events can accompany an HTTP error because the request completed only partly.
+Project create and restore no longer keep a partly created project: a failed step deletes it again and records no event.
+The reasons `restore_failed` and `setup_failed` remain valid for events stored by earlier versions. Denied or stale operations are not successful resource mutations.
 
 Coverage remains distinct from the EX signed-webhook catalog and is not a complete history of every mutation. Direct CLI database commands bypass HTTP recording; workflow lifecycle, scheduled background secret sync, cache operations and other unintegrated paths must not be assumed to emit an event merely because related API operations do. See [the integration contract](ADR-0033-Resource-and-Task-Audit-Compatibility).
 

@@ -37,15 +37,22 @@ Project backup and restore preserve the workflow target by name but do not trans
 
 Users who can manage integrations but cannot list workflows can still manage template integrations. The workflow name is unavailable to them; a denied workflow list does not hide the integration page.
 
+## Auth secrets
+
+Token, HMAC, GitHub and Bitbucket authentication compare the request with one shared secret: the value of a String key or the password of a login/password key.
+Basic authentication needs a login as well and accepts only a login/password key.
+Saving an integration checks that the selected key belongs to the project, is a shared Key Store key and fits the authentication method; otherwise the request is rejected with HTTP 400.
+A key that cannot supply a nonempty secret at delivery time refuses the request, so an empty secret never matches a request without the header.
+
 ## HMAC authentication
 
 Select **HMAC** (`hmac`, SHA-256) or **HMAC (SHA-512)** (`hmac-sha512`) and set **Auth header** to the request header carrying the signature, for example `X-Signature`.
-Select a Key Store login/password credential; its password is the shared HMAC secret.
+Select a Key Store String key, whose value is the shared HMAC secret, or a login/password credential, whose password is used.
 The sender signs the exact request-body bytes and places the lowercase hexadecimal digest in that header without a `sha256=` or `sha512=` prefix.
 The GitHub and Bitbucket authentication modes keep their separate prefixed signature formats.
 
 SHA-512 requires a nonempty header name and a credential reference when the integration is saved.
-At delivery time, an absent credential, a credential of another type, or an empty password prevents task creation.
+At delivery time, an absent credential, a credential of another type, or an empty secret prevents task creation.
 Keep the shared secret outside request bodies and URLs.
 These integration signatures are separate from the versioned [Signed Webhooks](Signed-Webhooks) protocol used by workflow triggers and outbound deliveries.
 

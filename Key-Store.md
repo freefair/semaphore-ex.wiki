@@ -135,15 +135,22 @@ Login With Password is a username and password/access token combination that can
 * Authenticate to remote Git Repositories over HTTPS (although SSH is more secure)
 * Unlock Ansible vaults
 
-> **Tip**
->
-> This type of secret can be used as Personal Access Token (PAT) or secret string. Simply leave the Login field empty.
-
 <a id="3-none"></a>
 
 ### 3. None
 
 This is used as a filler for Repos that do not require authentication, like an Open-Source Repository on GitLab.
+
+<a id="4-string"></a>
+
+### 4. String
+
+A String key holds a single secret value without a login, such as a token, an API key or a password.
+It can be the shared secret of an [integration](Integrations) that uses token, HMAC, GitHub or Bitbucket authentication.
+It cannot serve as an SSH key, a sudo credential, a vault password or a host or URL credential mapping.
+A project backup carries a String key by name and type only; after a restore, its value must be entered again.
+
+The API accepts only the types SSH, Login With Password, None and String when a key is created or updated.
 
 <a id="secret-storages"></a>
 

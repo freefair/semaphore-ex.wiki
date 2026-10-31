@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Backup format 2, String secrets and API client
+  - [x] Import Semaphore UI format 2 backups while keeping versionless EX exports and immutable role IDs
+  - [x] Grant imported slug permissions only to roles of the same file or built-in roles and report the rest for manual assignment
+  - [x] Delete a project again when its restore or setup fails, and refuse a second permission entry per role and template
+  - [x] Accept String keys as integration secrets and reject unknown key types
+  - [x] Add the `semaphore client` REST API command line
+  - See [Projects](Projects#backup-and-restore), [Integrations](Integrations#auth-secrets), [CLI: Client](CLI-Client), and [ADR 0052](ADR-0052-Upstream-Backup-Format-2-Compatibility).
+
 - [x] Maintenance — HTTP listen-port compatibility
   - [x] Accept integer and string ports in YAML/JSON while retaining environment overrides and defaults
   - [x] Normalize server binding and fallback public URLs through the upstream port type

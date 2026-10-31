@@ -19,6 +19,12 @@ These are accepted by every command.
 | `--log-level` | string | — | Log level: DEBUG, INFO, WARN, ERROR, FATAL, PANIC |
 | `--no-config` | bool | — | Don't use configuration file |
 
+## `semaphore client`
+
+Manage a running server over its REST API with an API token. The subcommands,
+connection settings and exit codes are described in [CLI: Client](CLI-Client);
+`semaphore client <command> --help` lists every flag.
+
 ## `semaphore migrate`
 
 Execute migrations

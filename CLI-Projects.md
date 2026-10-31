@@ -70,6 +70,10 @@ semaphore project import --dir /path/to/backups
 Exactly one of `--file` or `--dir` is required — supplying both, or neither, is
 an error. `--project-name` may only be combined with `--file`.
 
+A failed import leaves no project behind. When an imported file grants template
+permissions to roles it does not define, the command lists those roles and their
+templates after the import; assign them in the UI.
+
 When importing a directory, files that fail to import are reported and skipped;
 the command continues with the rest and exits with a non-zero status only if
 nothing was imported.
