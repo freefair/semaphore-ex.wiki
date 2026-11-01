@@ -206,6 +206,7 @@
 - [Infisical PAM SSH routing decision](ADR-0050-Infisical-PAM-SSH-Routing)
 - [Task-private SSH control path decision](ADR-0051-Task-Private-SSH-Control-Path)
 - [Upstream backup format 2 compatibility decision](ADR-0052-Upstream-Backup-Format-2-Compatibility)
+- [Release line follows upstream base decision](ADR-0053-Release-Line-Follows-Upstream-Base)
 - [Template Search](Template-Search)
 - [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle)
 - [Upstream Maintenance Tooling](Upstream-Maintenance-Tooling)

@@ -6,14 +6,14 @@ Release assets use the prefix `semaphore-ex_`; the executable inside is still na
 
 ## Download and verify
 
-The commands below use the published release `v2.20.0-ex.2.1` as a pinned example.
+The commands below use the published release `v2.20.16-ex.2.1.7` as a pinned example.
 Choose an EX release from the release list and keep the archive, checksum file and signature on that same version.
 Native installations also need Git and the automation tools used by their tasks; see [Manual installation](Manual-Installation).
 
 ### Linux (x64)
 
 ```bash
-version=2.20.0-ex.2.1
+version=2.20.16-ex.2.1.7
 base="https://github.com/freefair/semaphore-ex/releases/download/v${version}"
 curl -fLO "${base}/semaphore-ex_${version}_linux_amd64.tar.gz"
 curl -fLO "${base}/semaphore-ex_${version}_checksums.txt"
@@ -37,11 +37,11 @@ The release page also lists other supported architectures.
 
 ### Windows (x64)
 
-Download `semaphore-ex_2.20.0-ex.2.1_windows_amd64.zip` and the matching signed checksum files from the same release.
+Download `semaphore-ex_2.20.16-ex.2.1.7_windows_amd64.zip` and the matching signed checksum files from the same release.
 Verify the signature with GnuPG and compare the archive's `Get-FileHash -Algorithm SHA256` value with the signed checksum entry before extracting.
 
 ```powershell
-Expand-Archive -Path .\semaphore-ex_2.20.0-ex.2.1_windows_amd64.zip -DestinationPath .\semaphore-ex
+Expand-Archive -Path .\semaphore-ex_2.20.16-ex.2.1.7_windows_amd64.zip -DestinationPath .\semaphore-ex
 Set-Location .\semaphore-ex
 .\semaphore.exe setup
 .\semaphore.exe server --config .\config.json
