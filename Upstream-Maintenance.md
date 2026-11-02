@@ -17,6 +17,8 @@ It is written for maintainers and coding agents that have the repository but no 
 
 The [ordered slice index](Implementation-Slices#ordered-slice-index) is the complete selected feature inventory.
 Each linked slice document is the canonical behavioral specification, dependency declaration, and acceptance-test contract for that feature.
+
+LDAP account linking retains EX's explicit directory profile match when incorporating upstream changes. See [ADR 0054](ADR-0054-Upstream-LDAP-Link-Compatibility).
 [ADR 0010](ADR-0010-Single-Product) supersedes the older dual-edition assumptions contained in historical slices.
 [STATUS.md](Implementation-Status) records whether the complete backlog and any current maintenance work are finished.
 
