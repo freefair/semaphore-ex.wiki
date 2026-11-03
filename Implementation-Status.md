@@ -2,6 +2,12 @@
 
 ## Delivery history
 
+- [x] Maintenance — Configurable session inactivity
+  - [x] Apply configurable inactivity alongside absolute session lifetime in both authentication paths
+  - [x] Preserve bounded durations, missing-auth defaults and the legacy maximum-lifetime environment fallback
+  - [x] Keep the exported default and LDAP identity profile policy compatible
+  - See [Local accounts](Local-Accounts#session-lifetime), [Configuration reference](Configuration-Reference), and [ADR 0055](ADR-0055-Session-Inactivity-Compatibility).
+
 - [x] Maintenance — Backup format 2, String secrets and API client
   - [x] Import Semaphore UI format 2 backups while keeping versionless EX exports and immutable role IDs
   - [x] Grant imported slug permissions only to roles of the same file or built-in roles and report the rest for manual assignment

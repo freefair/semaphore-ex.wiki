@@ -73,22 +73,32 @@ TOTP provisioning secret or recovery-code hash.
 
 ## Session lifetime
 
-A session expires after **seven days without activity**. That inactivity timeout is
-built in and not configurable.
+Two independent limits expire a login session. The first limit reached requires
+another sign-in, regardless of the login method.
 
-An absolute limit is, and it is measured from the moment of sign-in rather than from
-the last request, so an actively used session also ends:
+The inactivity timeout counts from the last authenticated request. Its default is
+168 hours (seven days). Configure both limits in hours:
 
-```json
-{
-  "auth": {
-    "max_session_life_hours": 12
-  }
-}
+```yaml
+auth:
+  session_inactivity_hours: 8
+  max_session_life_hours: 12
 ```
 
-The default, `0`, means no absolute limit. Set it where a shared workstation or a
-compliance rule requires people to re-authenticate on a schedule.
+`session_inactivity_hours: 0` retains the seven-day default; it does not disable
+inactivity expiry. `max_session_life_hours: 0` disables only the absolute limit.
+Positive values must fit a Go duration, at most 2562047 whole hours. Invalid values
+are rejected during startup.
+
+The absolute limit counts from sign-in, even when the session remains active.
+Background API polling in an open browser tab can refresh activity, so use an
+absolute limit when sessions must end on a fixed schedule.
+
+Use `SEMAPHORE_SESSION_INACTIVITY_HOURS` and `SEMAPHORE_SESSION_MAX_LIFE_HOURS`
+for environment configuration. See [Configuration reference](Configuration-Reference)
+for compatibility and precedence rules. The legacy
+`SEMAPHORE_AUTH_MAX_SESSION_LIFE_HOURS` remains a fallback; the new variable wins
+when both are set, including an explicit zero. Keep the same policy on every HA node.
 
 <a id="turn-password-sign-in-off"></a>
 

@@ -209,6 +209,16 @@ Audit lease operations retain bounded contexts and atomic renewal/release checks
 Run real authenticated Sentinel failover and cluster browser checks alongside factory regressions; miniredis alone cannot prove discovery or promotion.
 See [High availability](High-Availability#redis-sentinel) and [ADR 0047](ADR-0047-Redis-Sentinel-Compatibility).
 
+### Session timeout configuration
+
+Preserve nil-safe, bounded duration access and startup validation for both absolute
+session lifetime and inactivity. Keep the legacy maximum-lifetime environment key
+as a fallback; the canonical key wins even when explicitly zero. Authentication
+must use the configured inactivity timeout in both the API and session service.
+Keep the deprecated exported default constant for compatibility, not enforcement.
+See [ADR 0055](ADR-0055-Session-Inactivity-Compatibility) and
+[Local accounts](Local-Accounts#session-lifetime).
+
 ### SQLite transaction entry
 
 Preserve immediate SQLite transaction entry through the driver connection option. Deferred WAL read-modify-write transactions can fail promotion after a concurrent writer commits; increasing the busy timeout cannot fix that snapshot. Keep status and notification writes atomic. See [ADR 0031](ADR-0031-SQLite-Write-Transactions).

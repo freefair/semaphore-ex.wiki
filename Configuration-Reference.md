@@ -118,7 +118,8 @@ How users sign in. See [Authentication](Authentication) for the provider-side se
 
 | Option | Environment variable | Type | Default | Description |
 |---|---|---|---|---|
-| `auth.max_session_life_hours` | `SEMAPHORE_AUTH_MAX_SESSION_LIFE_HOURS` | integer | `0` | Absolute lifetime of a login session in hours, counted from the moment the user logged in. Once exceeded the session is rejected and expired, even if it was active recently, and the user must log in again. 0 (default) means no absolute limit: sessions then only expire after SessionInactivityTimeout without activity. |
+| `auth.max_session_life_hours` | `SEMAPHORE_SESSION_MAX_LIFE_HOURS` | integer | `0` | Absolute login-session lifetime from sign-in, in whole hours. Zero disables only this absolute limit. The legacy `SEMAPHORE_AUTH_MAX_SESSION_LIFE_HOURS` remains a fallback; the canonical variable wins when both are set, including zero; an empty or malformed canonical value fails startup. Values above 2562047 or below zero are rejected. |
+| `auth.session_inactivity_hours` | `SEMAPHORE_SESSION_INACTIVITY_HOURS` | integer | `0` | Login-session inactivity timeout in whole hours. Zero selects 168 hours (seven days); inactivity expiry cannot be disabled. Authenticated requests refresh activity. Values above 2562047 or below zero are rejected. |
 | `mfa.totp.enabled` | `SEMAPHORE_TOTP_ENABLED` | boolean | `false` | Legacy compatibility setting. The Enhanced persisted TOTP lifecycle controls enrollment and login enforcement. |
 | `mfa.totp.allow_recovery` | `SEMAPHORE_TOTP_ALLOW_RECOVERY` | boolean | `false` | Legacy compatibility setting. Enhanced recovery codes follow the persisted enrollment lifecycle instead. |
 | `mfa.totp.app_name` | `SEMAPHORE_TOTP_ISSUER` | string | `""` | Issuer label (Semaphore title) shown in TOTP authenticator apps. |
