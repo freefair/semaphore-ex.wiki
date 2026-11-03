@@ -75,6 +75,13 @@ Replacing the EX permission model with upstream numeric masks would change autho
 Retaining only the old EX side would omit workflow grants and narrow object visibility.
 Explicit translation at import boundaries and adapted new migrations preserve both feature sets.
 
+### Polymorphic survey defaults
+
+Survey defaults retain their string, string-array, or absent-value wire contract.
+The Swagger 2 property remains untyped because that format cannot express the primitive union.
+It omits `x-nullable`: the pinned Dredd parser converts that marker on an untyped property into a null-only constraint and rejects valid scalar and list defaults.
+The Go decoder and survey validator continue enforcing the actual accepted types and variable-specific rules.
+
 ## Verification contract
 
 Test old and new backup schemas, actual SQL export/restore, permission-bit collisions, explicit template denies, immutable role remapping, workflow grant scope, approval policy and separation of duties, hidden task visibility, and concurrent authorization changes.
