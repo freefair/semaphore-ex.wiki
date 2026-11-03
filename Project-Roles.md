@@ -24,6 +24,8 @@ The UI reads this catalog instead of maintaining a second checkbox model.
 | `project.resources.manage` | `4` | Create, update, and delete project resources |
 | `project.members.manage` | `8` | Manage project members and custom roles |
 | `project.resources.view` | `16` | View project resources |
+| `project.read` | `1048576` | Read project-wide resource collections |
+| `workflow.approve` | `2097152` | Be eligible for workflow approval, subject to approval policies |
 
 The `project_roles` capability gates every custom-role read and mutation.
 The clean-room Enhanced implementation exposes read and write access as active.
@@ -32,14 +34,15 @@ The unwired upstream compatibility provider returns `unavailable`, and its role 
 ## Built-in Compatibility
 
 Built-in roles remain deterministic and are not converted into custom-role rows.
-The new view bit makes the existing read behavior explicit; it does not remove access that the previous GET-compatible middleware allowed.
+The complete masks include workflow, credential, policy, task-group, project-read, and workflow-approval permissions.
+Workflow policies and explicit template denies still restrict access.
 
 | Built-in role | Effective permission bits |
 |---|---:|
-| Owner | `31` |
-| Manager | `21` |
-| Task Runner | `17` |
-| Guest | `16` |
+| Owner | `4194303` |
+| Manager | `4194293` |
+| Task Runner | `3182001` |
+| Guest | `3178544` |
 
 Clients continue sending the built-in slugs `owner`, `manager`, `task_runner`, and `guest` when assigning those roles.
 
@@ -85,7 +88,7 @@ Create accepts only a display name and numeric permission bitset:
 ```json
 {
   "name": "Resource viewer",
-  "permissions": 16
+  "permissions": 1048592
 }
 ```
 
@@ -95,7 +98,7 @@ Update includes the immutable ID and current revision:
 {
   "id": "role_0123456789abcdef0123456789abcdef",
   "name": "Resource operator",
-  "permissions": 20,
+  "permissions": 1048596,
   "revision": 1
 }
 ```
@@ -135,7 +138,8 @@ The current-member role response additionally exposes `role_name` for one role w
 ## Enforcement and Audit
 
 Repository access is the first complete resource path using the new view permission.
-`GET /api/project/{project_id}/repositories` requires `project.resources.view` even for direct API calls.
+`GET /api/project/{project_id}/repositories` requires both `project.read` and `project.resources.view`, including direct API calls.
+Without project-wide read, template and workflow lists expose only objects the member may read through an explicit grant, still constrained by template denies and workflow policies.
 Repository mutations continue requiring `project.resources.manage`, so a resource-viewer role can list repositories but receives `403` when attempting to create, update, or delete one.
 A role without the view bit receives `403` for the list route as well.
 
@@ -188,3 +192,5 @@ VUE_APP_OUTPUT_DIR=/tmp/semaphore-project-roles-build yarn build
 
 Browser acceptance uses two project members.
 An administrator creates and assigns a viewer role, the viewer lists repositories, a direct mutation is denied, and demoting the final project administrator is rejected.
+
+See [Workflow grants and read permissions](ADR-0056-Workflow-Grants-and-Read-Permissions) for the stable EX bit mapping and backup compatibility.

@@ -25,6 +25,20 @@ When you start a workflow, Semaphore creates a **workflow run**. The server
 drives progression: as tasks complete, approvals are resolved, or delays expire,
 downstream nodes are launched according to the edge conditions.
 
+## Workflow permissions
+
+A workflow administrator can open **Permissions** to grant a project or built-in role access to that workflow.
+The available grants are view, run, edit, and approve.
+An action grant includes visibility; removing visibility clears its actions.
+Project-wide workflow rights and workflow-specific grants combine, then the EX access policy narrows what the member may do.
+Editing a workflow does not itself permit changing its grants.
+
+Approval still requires the frozen approval role policy and separation-of-duties rules.
+An approval grant alone cannot override either rule.
+Members without project-wide read see only the templates and workflows they are allowed to read, and hidden build templates do not break the task dialog.
+
+See [ADR 0056](ADR-0056-Workflow-Grants-and-Read-Permissions) for the API bit values and migration contract.
+
 <a id="creating-a-workflow"></a>
 
 ## Creating a workflow

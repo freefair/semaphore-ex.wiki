@@ -2,6 +2,14 @@
 
 ## Delivery history
 
+- [x] Maintenance — Workflow grants and read permissions
+  - [x] Preserve EX permission bits, immutable role identities, template denies and workflow policies
+  - [x] Add workflow-scoped grants, project read and explicit workflow approval eligibility
+  - [x] Apply object visibility consistently to task history, events, live delivery and backup exports
+  - [x] Import upstream backup formats 2–4 through explicit translation and retain EX allow/deny round trips
+  - [x] Adapt the new canonical migrations without changing shipped migration identities
+  - See [Project roles](Project-Roles), [Workflows](Workflows#workflow-permissions), [Projects](Projects#backup-and-restore), and [ADR 0056](ADR-0056-Workflow-Grants-and-Read-Permissions).
+
 - [x] Maintenance — Configurable session inactivity
   - [x] Apply configurable inactivity alongside absolute session lifetime in both authentication paths
   - [x] Preserve bounded durations, missing-auth defaults and the legacy maximum-lifetime environment fallback

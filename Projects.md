@@ -69,10 +69,20 @@ A project can be exported to a JSON file and imported into the same or another S
 - **Import**: click the project name in the sidebar, choose **Restore project**, and upload the backup file.
 
 Both operations are also available from the command line, see [CLI: Projects](CLI-Projects).
+A full export requires access to every included template and workflow; hidden objects cause an authorization denial instead of being disclosed in the file.
 
 A restore creates the project completely or not at all. When an entry of the file cannot be restored, the new project is deleted again and the error names the entry, for example `error at templates[0]`. If that deletion fails as well, the response names the project that must be deleted by hand.
 
-Semaphore EX exports address project roles by their immutable IDs and restore them with fresh IDs ([ADR-0042](ADR-0042-Multiple-Role-Compatibility)).
-Backups exported by Semaphore UI in its format version 2, which refers to roles by slug, can be imported as well. Their template permissions are granted to roles defined in the same file and to the built-in roles only; a role of this instance that merely shares the slug never receives them. Permissions that cannot be assigned this way are not restored. The restore result lists them per role and template, and the dialog lets you assign them to a project, global or built-in role ([ADR-0052](ADR-0052-Upstream-Backup-Format-2-Compatibility)).
-Files with a newer format version are rejected.
+Semaphore EX exports use format version 4 with `permission_schema: semaphore-ex`.
+They address project roles by immutable ID, recreate project roles with fresh IDs, and preserve explicit template allows/denies and workflow grants.
+Restore EX exports only into Semaphore EX: upstream servers do not interpret the EX permission schema.
+Unversioned legacy EX backups remain readable and receive the same read/approval defaults as an ordinary schema upgrade.
+
+Upstream backup formats 2, 3, and 4 are supported through explicit permission translation; upstream numeric masks are not EX API masks.
+Slug-based grants bind to roles from the same file or to built-in roles only.
+An unrelated destination role with the same slug never receives access automatically.
+Unresolved grants are listed by role, template, and workflow, and the restore dialog lets you assign them explicitly.
+Unknown permission schemas and unsupported format versions are rejected.
+See [ADR 0056](ADR-0056-Workflow-Grants-and-Read-Permissions) for the compatibility contract.
+
 Integration aliases that are already taken on the instance, for example by the exported project itself, are skipped: an alias is a bearer URL and is never moved to another project.

@@ -536,3 +536,13 @@ CycloneDX application analysis misidentifies the local compatibility-module repl
 Build the `./cli` package to retain application module identity, and pass GOOS/GOARCH to give package URLs the correct target.
 Keep the existing Go/npm SPDX inventory and license workflow alongside these Go-only binary reports, and install the same pinned generator in both package workflows.
 See [ADR 0046](ADR-0046-Release-SBOM-Compatibility).
+
+### Workflow grants, visibility and backup schemas
+
+Preserve the stable EX permission bits when merging upstream workflow/read changes.
+Upstream bits `16/32/64/128` collide with EX view-resource/view-workflow/edit/start privileges.
+Use the EX aliases and new read/approve bits, and translate external backup masks by source schema.
+Canonical migrations `2.20.17` and `2.20.18` are adapted to immutable EX role IDs; shipped SQL and template allow/deny masks remain unchanged.
+Keep workflow policies, approval snapshots, separation of duties, administrator-only grant management and authorization transaction locks around the new grant authority.
+Task lists, direct logs, events and live updates require the same visibility decisions.
+See [ADR 0056](ADR-0056-Workflow-Grants-and-Read-Permissions).
