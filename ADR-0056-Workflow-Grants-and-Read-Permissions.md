@@ -80,6 +80,7 @@ Explicit translation at import boundaries and adapted new migrations preserve bo
 Survey defaults retain their string, string-array, or absent-value wire contract.
 The Swagger 2 property remains untyped because that format cannot express the primitive union.
 It omits `x-nullable`: the pinned Dredd parser converts that marker on an untyped property into a null-only constraint and rejects valid scalar and list defaults.
+A scalar example `"3"` matches the integer-variable example and keeps generated API requests valid without narrowing the response schema.
 The Go decoder and survey validator continue enforcing the actual accepted types and variable-specific rules.
 
 ## Verification contract
