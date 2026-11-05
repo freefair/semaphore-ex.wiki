@@ -19,6 +19,8 @@ Using integration, you can trigger a specific template or workflow by calling a 
 
 The alias represents a URL in the following format: `/api/integrations/<random_string>`. It accepts `GET`, `POST`, and `OPTIONS` requests.
 
+The API accepts an empty authentication method for unauthenticated aliases, or `token`, `hmac`, `hmac-sha512`, `github`, `bitbucket` or `basic`. Select the mode that matches the sender’s signature or credential format.
+
 ## Template and workflow targets
 
 Choose **Template** or **Workflow** in the integration form, then select a target in the same project. An integration has exactly one target. Switching to a workflow clears template-only task parameters; switching back requires a template selection. Workflow availability follows ordinary configuration and permissions, without a subscription or upgrade requirement.

@@ -40,6 +40,8 @@ cancellation without a stop request remains a failure.
 
 ## Frontend dependency compatibility
 
+The Vue CLI, ESLint 8 and NYC toolchain decision below is superseded by [ADR 0057](ADR-0057-Upstream-Frontend-Toolchain). The execution and authorization decisions still apply.
+
 Apply patched transitive packages through explicit npm overrides. Remove the
 unpatched `sprintf-js` chain by upgrading ESLint to the compatible 8.x toolchain
 and its Babel parser; keep the existing Vue CLI build. The reachable-source test

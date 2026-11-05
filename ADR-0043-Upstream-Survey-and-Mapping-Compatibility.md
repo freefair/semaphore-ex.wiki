@@ -32,6 +32,13 @@ permission checks, secret-reference handling and owner-controlled cross-project
 resources when adapting the upstream start dialog and service interfaces.
 
 Keep the EX directory service as the authority for provider-owned role grants.
+LDAP group mapping is available only through managed EX providers using immutable
+directory identities. The upstream legacy group-search options are recognized but
+non-empty values reject legacy LDAP login and linking with HTTP 503 and
+`LDAP_GROUP_MAPPING_UNSUPPORTED`; they are not translated into mutable-name grants.
+Managed authentication and local recovery remain independent of those options.
+The upstream name-only `SyncGroupRoles` compatibility method returns an error,
+rather than claiming reconciliation or changing grants.
 Adapt upstream mapping entry points to the immutable EX role identities and
 existing ownership rules instead of introducing a second grant engine.
 Manual changes must not silently seize or revoke directory-owned grants.

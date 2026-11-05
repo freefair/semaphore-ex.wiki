@@ -110,6 +110,12 @@ A dry-run returns a deterministic token and these result classes:
 - removals that would violate the last global or project administrator invariant.
 
 The administrative UI is part of the existing LDAP capability panel.
+Legacy `ldap_group_search_dn`, `ldap_group_search_filter`, and
+`ldap_group_name_attribute`, including their per-provider equivalents, do not
+configure this service. Non-empty legacy group settings reject legacy sign-in and
+linking with `LDAP_GROUP_MAPPING_UNSUPPORTED` (HTTP 503). Configure immutable
+user and group identities and mappings on the managed provider instead. Managed
+providers and the local recovery path remain available.
 It edits mappings, displays dry-run counts and blockers, requires the exact preview token for apply, exposes reconciliation history, and leaves unresolved items visible for remediation.
 
 ## Reconciliation safety

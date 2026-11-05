@@ -1,5 +1,7 @@
 <a id="current-slice"></a>
 
+The frontend uses the upstream Vue 3, Vuetify 4, Vite and Vitest stack. See [ADR 0057](ADR-0057-Upstream-Frontend-Toolchain). LDAP group-to-role mapping uses immutable IDs through [managed LDAP](LDAP#group-to-role-mapping).
+
 ## Delivery history
 
 - [x] Maintenance — Workflow grants and read permissions

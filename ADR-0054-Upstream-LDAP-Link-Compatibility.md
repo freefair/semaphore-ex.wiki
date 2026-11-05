@@ -5,6 +5,7 @@ Upstream removed the profile match requirement from explicit LDAP identity linki
 ## Decision
 
 Merge the upstream change while retaining the EX profile match in its managed LDAP service and legacy fallback. Keep the fallback helper in the EX integration file because upstream removed its shared definition. Preserve existing identity collision checks, authenticated session and TOTP policy.
+Legacy identity linking also rejects non-empty upstream legacy group-search settings with `LDAP_GROUP_MAPPING_UNSUPPORTED` (HTTP 503); configure group mappings through a managed LDAP provider.
 
 ## Verification
 

@@ -19,6 +19,7 @@ The [ordered slice index](Implementation-Slices#ordered-slice-index) is the comp
 Each linked slice document is the canonical behavioral specification, dependency declaration, and acceptance-test contract for that feature.
 
 LDAP account linking retains EX's explicit directory profile match when incorporating upstream changes. See [ADR 0054](ADR-0054-Upstream-LDAP-Link-Compatibility).
+LDAP group-to-role grants remain managed by EX using immutable directory IDs. Legacy upstream group-search settings are recognized but reject legacy login and linking; use the managed LDAP capability instead. See [ADR 0043](ADR-0043-Upstream-Survey-and-Mapping-Compatibility).
 [ADR 0010](ADR-0010-Single-Product) supersedes the older dual-edition assumptions contained in historical slices.
 [STATUS.md](Implementation-Status) records whether the complete backlog and any current maintenance work are finished.
 
@@ -546,3 +547,7 @@ Canonical migrations `2.20.17` and `2.20.18` are adapted to immutable EX role ID
 Keep workflow policies, approval snapshots, separation of duties, administrator-only grant management and authorization transaction locks around the new grant authority.
 Task lists, direct logs, events and live updates require the same visibility decisions.
 See [ADR 0056](ADR-0056-Workflow-Grants-and-Read-Permissions).
+
+### Frontend stack and build artifacts
+
+Port shared and EX components to the same Vue and Vuetify versions. Verify Vite production assets, hidden debug maps and Vitest component behavior together. See [ADR 0057](ADR-0057-Upstream-Frontend-Toolchain).
