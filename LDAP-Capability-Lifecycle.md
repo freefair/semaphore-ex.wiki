@@ -116,6 +116,12 @@ configure this service. Non-empty legacy group settings reject legacy sign-in an
 linking with `LDAP_GROUP_MAPPING_UNSUPPORTED` (HTTP 503). Configure immutable
 user and group identities and mappings on the managed provider instead. Managed
 providers and the local recovery path remain available.
+When the managed service is available, login metadata includes unsupported legacy
+providers so their configuration error can be shown. A managed provider with the
+same ID takes precedence even when inactive; IDs are compared case-insensitively
+for this exclusion. Legacy providers without group settings do not become active
+through this listing. Local password availability and recovery policy are determined
+by the managed providers, not by the error-only legacy entries.
 It edits mappings, displays dry-run counts and blockers, requires the exact preview token for apply, exposes reconciliation history, and leaves unresolved items visible for remediation.
 
 ## Reconciliation safety

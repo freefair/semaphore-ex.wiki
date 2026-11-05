@@ -6,9 +6,13 @@ connection, search, and bind readiness before it changes authentication behavior
 
 The legacy `ldap_enable`, flat `ldap_*`, and `ldap_providers` configuration fields
 remain parser compatibility paths. They do not create or activate the selected
-database-managed LDAP providers. Legacy LDAP authentication remains available when
-no legacy group-search setting is configured. LDAP group-to-role mappings require a
-managed LDAP provider. If `ldap_group_search_dn`, `ldap_group_search_filter`, or
+database-managed LDAP providers. When the managed LDAP service is unavailable,
+legacy LDAP authentication remains available if no legacy group-search setting is
+configured. When the managed service is available, its providers take precedence;
+legacy providers with unsupported group settings are listed only to expose the
+configuration error, unless a managed provider has the same ID. The match is
+case-insensitive and includes inactive managed providers. LDAP group-to-role
+mappings require a managed LDAP provider. If `ldap_group_search_dn`, `ldap_group_search_filter`, or
 `ldap_group_name_attribute` (or their `ldap_providers` equivalents) is non-empty,
 legacy sign-in and identity linking return `LDAP_GROUP_MAPPING_UNSUPPORTED` (HTTP
 503). Remove those settings and configure the managed provider and its group
