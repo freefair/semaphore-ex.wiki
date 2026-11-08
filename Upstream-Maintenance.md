@@ -398,7 +398,7 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
 11. Apply the existing publication authorization, verify the recorded origin tip again, push
     normally, read back the exact remote SHA, and wait for the required workflows.
 
-During a sync, omit upstream Dev jobs that fetch the private PRO module to publish separate server or runner images. The EX Full Product Build workflow builds and smoke-tests both images from the committed Go workspace, as specified in [ADR 0010](ADR-0010-Single-Product).
+When merging upstream Dev changes, omit jobs that select a commercial edition or fetch the private PRO module to publish separate images. Keep server and runner builds on the committed Go workspace, as specified in [ADR 0010](ADR-0010-Single-Product). The EX Full Product Build workflow smoke-tests both images.
 
 The merge preview never chooses a semantic resolution. Avoid blanket side selection,
 automatic placeholder approval, and unrelated refactoring. Implement future feature
