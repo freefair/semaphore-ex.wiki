@@ -47,8 +47,9 @@ The compatibility mapping view adapts onto namespaced existing OIDC mappings.
 Canonical `2.20.14` retains string role identities and validates virtual built-in
 roles in the service instead of attaching a foreign key to a nonexistent row.
 
-Adopt the upstream five-second default for requesting new runner jobs while
-retaining the independent one-second progress/heartbeat cadence. Apply the
+Adopt the upstream five-second default for requesting new runner jobs.
+[ADR 0058](ADR-0058-Runner-Authentication-and-Heartbeat) supersedes the original
+progress cadence and describes how job polls maintain the heartbeat. Apply the
 configured three-second default separately to TCP connection, TLS handshake,
 response-header wait and response-body reading. Uploads retain their existing
 unbounded transfer duration. Preserve EX custom-CA failure handling, redirect

@@ -182,7 +182,9 @@ generating setup snippets (config file, Docker, and environment-variable example
 
 Zero, negative or overflowing intervals fall back to five seconds. A malformed integer environment value fails configuration parsing.
 
-Task progress uses a separate one-second cadence and also serves as the runner heartbeat.
+Job polls provide the heartbeat. Choose a poll interval comfortably below the server's `runners.offline_timeout_sec`. Allow room for network delays and for a poll that skips a fresh heartbeat. The server normally persists the heartbeat every third of the offline timeout, up to 45 seconds. It writes sooner on restart, on a pending cache-clear request, or when reported health, capabilities or policy compliance change.
+
+Active jobs report progress every second. A connected, idle local executor reports every 30 seconds. Docker and Kubernetes executors keep the one-second cadence for reconciliation, telemetry and remediation.
 
 ### Connection timeout (`connection.timeout_seconds`)
 

@@ -2,6 +2,8 @@
 
 The frontend uses the upstream Vue 3, Vuetify 4, Vite and Vitest stack. See [ADR 0057](ADR-0057-Upstream-Frontend-Toolchain). LDAP group-to-role mapping uses immutable IDs through [managed LDAP](LDAP#group-to-role-mapping).
 
+Runner authentication and heartbeat compatibility follow [ADR 0058](ADR-0058-Runner-Authentication-and-Heartbeat). [Local accounts](Local-Accounts#change-a-local-password) documents password confirmation on both API routes.
+
 ## Delivery history
 
 - [x] Maintenance — Workflow grants and read permissions

@@ -20,6 +20,12 @@ Semaphore does not enforce a password policy — no minimum length, no complexit
 expiry. If you need one, use a directory or an identity provider, which is where such
 policies belong.
 
+## Change a local password
+
+Send the new `password` and the existing `current_password` when changing your own password through the profile API. This applies to administrators and to both the profile update and dedicated password endpoint. A missing or incorrect current password rejects the change. Profile edits that omit the new password require no password confirmation.
+
+An authorized user manager can reset another local user's password. Only a built-in administrator can reset another built-in administrator's password. External accounts manage their passwords at their identity provider.
+
 <a id="manage-accounts"></a>
 
 ## Manage accounts
