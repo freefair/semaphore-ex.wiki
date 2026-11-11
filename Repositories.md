@@ -104,6 +104,8 @@ See [the compatibility contract](ADR-0034-HEC-and-Repository-Compatibility).
 
 4. Click Save once everything is configured.
 
+When creating a repository through the API, use the same project ID in the URL and the request body. If you have permission to create repositories in the URL project but the body names a different project, Semaphore EX returns HTTP 400 without creating a repository in either project.
+
 <a id="editing-an-existing-repository"></a>
 
 ## Editing an Existing Repository
