@@ -239,17 +239,9 @@ Concurrency, retention, and the environment task processes run in.
 | `apps.<id>.args` | — | array | `[]` | Array of command arguments supplied to this application. Use separate strings for separate arguments; keep secrets out of arguments. |
 | `env_vars` | `SEMAPHORE_ENV_VARS` | object | `{}` | JSON map which contains environment variables exposed to task runs. |
 | `forwarded_env_vars` | `SEMAPHORE_FORWARDED_ENV_VARS` | array | `[]` | JSON array of host environment variable names forwarded into task runs and child Git processes. Proxy variables require explicit entries here or values in `env_vars`; include `NO_PROXY` for internal destinations. |
-| `process.user` | `SEMAPHORE_PROCESS_USER` | string | `""` | User under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.uid` | `SEMAPHORE_PROCESS_UID` | integer | Unset; see description | ID of user under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.chroot` | `SEMAPHORE_PROCESS_CHROOT` | string | `""` | Chroot directory for wrapped processes. |
-| `process.gid` | `SEMAPHORE_PROCESS_GID` | integer | Unset; see description | ID for group under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.no_new_privs` | `SEMAPHORE_PROCESS_NO_NEW_PRIVS` | boolean | `false` | Set the `no_new_privs` flag so wrapped processes cannot gain new privileges. |
-| `process.app_namespaces.user` | `SEMAPHORE_PROCESS_APP_NS_USER` | boolean | `false` | Isolates UIDs/GIDs (CLONE_NEWUSER). Enables unprivileged use of the other namespaces. |
-| `process.app_namespaces.mount` | `SEMAPHORE_PROCESS_APP_NS_MOUNT` | boolean | `false` | Hides host mount points such as secret tmpfs (CLONE_NEWNS). |
-| `process.app_namespaces.pid` | `SEMAPHORE_PROCESS_APP_NS_PID` | boolean | `false` | Hides host processes from child apps (CLONE_NEWPID). |
-| `process.app_namespaces.ipc` | `SEMAPHORE_PROCESS_APP_NS_IPC` | boolean | `false` | Isolates SysV IPC and POSIX message queues (CLONE_NEWIPC). |
-| `process.app_namespaces.uts` | `SEMAPHORE_PROCESS_APP_NS_UTS` | boolean | `false` | Isolates hostname and domain (CLONE_NEWUTS). |
 | `schedule.timezone` | `SEMAPHORE_SCHEDULE_TIMEZONE` | string | `UTC` | Timezone used for scheduling tasks and cron jobs. Default: UTC |
+
+Local tasks inherit the service identity and isolation settings. When upgrading a configuration that uses the former `process` section or `SEMAPHORE_PROCESS_*` variables, move its restrictions to the server or runner service before removing those settings. See [Security](Security#running-untrusted-code--playbooks).
 
 ## Runners
 

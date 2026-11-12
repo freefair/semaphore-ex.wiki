@@ -103,6 +103,8 @@ Keep its fail-closed checks when merging authentication changes; invalid configu
 Upstream migration `2.20.6` removes the obsolete event backup table and retains its intentionally empty rollback.
 See [ADR 0024](ADR-0024-Upstream-HMAC-and-Migration-Compatibility) for the merge decisions and verification contract.
 
+Local task execution inherits the service identity. Preserve rejection of active legacy process restrictions, owner-only SSH sockets and task-private control directories. See [ADR 0059](ADR-0059-Local-Task-Process-Identity).
+
 ### Project host mappings and task SSH routing
 
 Preserve project host/URL credential mappings together with EX task-scoped SSH identity selection.

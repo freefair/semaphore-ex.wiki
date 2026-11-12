@@ -27,7 +27,7 @@ bounded host/group records. Vault prompt responses are converted to private
 temporary password files for inventory resolution; values are removed from the
 environment before the inventory subprocess and playbook run.
 
-The local resolver directory and script retain private permissions and are owned by the configured process user, allowing the Ansible subprocess to read them after changing user.
+The local resolver directory and script retain private permissions and are owned by the service account that runs the local Ansible subprocess.
 
 ## Persistence and history
 

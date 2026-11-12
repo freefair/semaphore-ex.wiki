@@ -12,6 +12,8 @@ Check the target release notes and [changelog](https://github.com/freefair/semap
 4. Prevent new tasks and allow active work to finish before replacing a single-node server or runner. For clusters use the [HA operator runbooks](High-Availability#operator-runbooks).
 5. Verify the new package/archive against its signed release checksums as described in [Binary installation](Binary-Installation#download-and-verify).
 
+If a server or runner sets `process.user`, `process.uid`, `process.gid`, `process.chroot`, `process.no_new_privs` or process namespaces, migrate those restrictions to the service manager or container runtime before upgrading. Check the corresponding `SEMAPHORE_PROCESS_*` environment variables as well. Startup refuses active legacy restrictions. See [Security](Security#running-untrusted-code--playbooks).
+
 Server startup applies pending migrations. Treat the upgraded database as part of the new version: replacing only the executable with an older binary is not a database rollback.
 Restore a matching backup when an older application cannot use the migrated schema.
 See [Migration policy](Migration-Policy) and [Encryption keys](Security-Encryption).

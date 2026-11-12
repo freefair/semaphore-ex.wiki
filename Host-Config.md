@@ -1,7 +1,7 @@
 ## Quick start
 
 1. Create the required project credential in **Key Store**.
-2. Open **Host config** in the project and select **Add mapping**.
+2. Open **Host config** (marked **Beta** in the project navigation) and select **Add mapping**.
 3. Choose **Host** for an SSH hostname, or **URL** for an HTTP(S) repository URL or prefix.
 4. Select the credential and save. A URL prefix ending in `/` can cover a group of repositories; Git selects the longest matching prefix.
 

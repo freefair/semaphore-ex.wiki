@@ -11,6 +11,8 @@ Semaphore runners operate on the same principle as GitLab or GitHub Actions runn
 
 For end users, working with Semaphore with or without runners appears the same.
 
+A local task on a runner inherits the runner service account and its OS restrictions. Before upgrading a runner that uses the former `process` settings, follow the [service identity migration](Security#running-untrusted-code--playbooks).
+
 Tasks use the local server executor unless effective remote mode, template/inventory runner tags, or a requested executor image selects remote execution. Registering a runner alone does not enable remote mode.
 For default remote execution set `runners.default_global_runners_mode: require` (or `prefer`; both currently select remote execution). `disable` turns off that default, while an empty value falls back to the deprecated `use_remote_runner`.
 Remote placement considers eligible project and global runners and prefers project scope, then fewer unfinished assignments, then lower runner ID. The mode names do not exclude project runners or override that ordering.

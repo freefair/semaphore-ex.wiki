@@ -75,9 +75,9 @@ Semaphore runs user-defined playbooks and commands, which can be risky:
 
 - **Least privilege**<br />With the Docker and Kubernetes executors you choose the image, the network, and the service account, so a task is given only what it needs.
 
-- **Chroot execution**<br />Semaphore can execute tasks inside a chroot jail to further isolate the execution environment from the host system.
+- **Local service identity**<br />Local Ansible, Terraform/OpenTofu, shell and Git processes inherit the account and restrictions of the service that executes them. Configure the server or runner with a dedicated OS account. For systemd, set `User=`, `Group=` and, where appropriate, `NoNewPrivileges=yes`. For a container, configure a non-root runtime user.
 
-- **Task process user**<br />Tasks can be executed under a dedicated non-root system user (e.g., `semaphore`) to reduce the impact of potential exploits. This is optional and can be configured based on system policies.
+When upgrading, move any required chroot or namespace isolation to the service manager or container runtime as well. Startup reports active legacy `process` settings by name. Apply the equivalent restrictions on every affected server and runner, remove the legacy file settings and environment variables, and then restart each service. See [ADR 0059](ADR-0059-Local-Task-Process-Identity).
 <!-- - **Resource Limits**: To prevent abuse, CPU and memory limits can be applied. -->
 
 <a id="secure-deployment"></a>

@@ -62,3 +62,7 @@ telegram_token: <token>
 ### Per-project Chat IDs
 
 Each project can use a unique Chat ID.  This allows you to separate notifications by project rather than have them all go to the same chat. This overrides the global Chat ID from above.
+
+### Task messages
+
+The default message shows the template name, task ID, result and author. It includes the version and description when available. The task ID links to the task when `web_host` provides an absolute HTTP or HTTPS URL. Otherwise, Telegram receives the task ID as plain text. For scheduled tasks, the author includes the schedule name when available and falls back to `schedule` when the schedule cannot be found.

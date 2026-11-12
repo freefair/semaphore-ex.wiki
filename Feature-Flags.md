@@ -82,19 +82,13 @@ For `<id>` entries, set the member in the configuration file or in the parent JS
 | `ha.redis.tls` | `SEMAPHORE_HA_REDIS_TLS` | `false` | [High availability](High-Availability): TLS for Redis. |
 | `ha.redis.tls_skip_verify` | `SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | `false` | [High availability](High-Availability): skip Redis certificate verification when `true`. |
 
-## Runner and process options
+## Runner options
 
 | Configuration key | Environment variable | Default | Feature and effect |
 |---|---|---|---|
 | `runner.one_off` | `SEMAPHORE_RUNNER_ONE_OFF` | `false` | [Runners](Runners): use one-off runner execution and exit behavior. |
 | `runner.connection.skip_tls_verify` | `SEMAPHORE_RUNNER_SKIP_TLS_VERIFY` | `false` | [Runner connections](Runners): skip server certificate verification when `true`. |
 | `runner.executor.docker.tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | [Docker executor](Docker-Executor): verify TLS certificates for a TCP Docker connection. |
-| `process.no_new_privs` | `SEMAPHORE_PROCESS_NO_NEW_PRIVS` | `false` | [Process isolation](Security): prevent wrapped processes from gaining new privileges. |
-| `process.app_namespaces.user` | `SEMAPHORE_PROCESS_APP_NS_USER` | `false` | [Process isolation](Security): isolate user and group identities. |
-| `process.app_namespaces.mount` | `SEMAPHORE_PROCESS_APP_NS_MOUNT` | `false` | [Process isolation](Security): isolate mounts. |
-| `process.app_namespaces.pid` | `SEMAPHORE_PROCESS_APP_NS_PID` | `false` | [Process isolation](Security): isolate process IDs. |
-| `process.app_namespaces.ipc` | `SEMAPHORE_PROCESS_APP_NS_IPC` | `false` | [Process isolation](Security): isolate IPC. |
-| `process.app_namespaces.uts` | `SEMAPHORE_PROCESS_APP_NS_UTS` | `false` | [Process isolation](Security): isolate hostname and domain. |
 
 ## Compatibility flags
 
