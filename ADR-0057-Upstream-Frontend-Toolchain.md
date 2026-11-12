@@ -13,3 +13,5 @@ This decision supersedes the frontend toolchain section of [ADR 0041](ADR-0041-S
 ## Verification
 
 Run the complete frontend suite and product build with the pinned Node version. Exercise the affected controls and permission boundaries at desktop and mobile widths, and check the production asset and debug-map artifacts before publication.
+
+The Full Product Build artifact job runs its browser smoke test on the Ubuntu 24.04 x64 runner. Keep the runner image compatible with the Chromium binaries and native dependencies in the Playwright lockfile when updating either pin.
