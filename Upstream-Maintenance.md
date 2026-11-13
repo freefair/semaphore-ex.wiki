@@ -354,8 +354,9 @@ Use [Editing the Wiki](Editing-the-Wiki) for publication; product maintenance do
 
 ## Merge Procedure
 
-Routine updates merge upstream into the long-lived root `develop`; Wiki changes are committed directly on `master`
-branches. Both published histories remain intact. Rebases and force-pushes are
+Routine updates merge the newest final upstream release tag (`vX.Y.Z`) into the long-lived root
+`develop`, not upstream `develop`; Wiki changes are committed directly on `master`
+branches. See [ADR 0060](ADR-0060-Release-Based-Upstream-Sync). Both published histories remain intact. Rebases and force-pushes are
 exceptions requiring a separate explicit request. Older personal skill instructions
 that prescribe rebasing do not override this repository policy.
 
@@ -369,11 +370,17 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
 
 1. Verify the repository, worktrees, remotes, and branch names. Preserve unrelated
    tracked and untracked work; review unpublished commits before including them.
-2. Run the repository-owned assessment and retain its output:
+2. Check for a new upstream release and run the repository-owned assessment
+   against it. Retain its output:
 
    ```bash
+   GIT_SSH_COMMAND='ssh -o IdentitiesOnly=yes' git fetch --tags upstream
+   go run ./tools/releaseline -mode latest -head develop
    bash tools/upstream-sync/preflight.sh --fetch --output /tmp/semaphore-assessment .
    ```
+
+   `merged: true` means there is nothing to integrate; the sync ends without changes.
+   The preflight assesses the newest final release tag unless `--upstream-ref` names another.
 
 3. Read the exact ref records, seam/schema diffs, incoming migration decisions,
    and product conflict previews. Confirm ancestry and expected origin tips.
@@ -383,8 +390,12 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
 5. Review incoming documentation changes and adapt relevant English content directly
    in the Wiki checkout. Verify, commit and publish its `master` branch once
    authorized; do not merge the retired docs fork.
-6. Merge the recorded product upstream SHA into `develop` with
-   `git merge --no-ff --no-commit <recorded-root-upstream-sha>`.
+6. Merge the recorded upstream release tag into `develop` with
+   `git merge --no-ff --no-commit vX.Y.Z`. Release branches carry backports of
+   upstream `develop` work the fork may already contain; `git log --cherry-mark
+   --right-only --no-merges develop...vX.Y.Z` marks them with `=`. Keep the fork
+   version for conflicts that come only from such backports and integrate the
+   commits marked `>` deliberately.
 7. Resolve each conflict against the relevant slice specs and current upstream
    behavior. Keep permissions, configured enablement, credentials, and durable
    lifecycle transitions authoritative.
@@ -399,6 +410,10 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
     committing the merge and any separate compatibility changes.
 11. Apply the existing publication authorization, verify the recorded origin tip again, push
     normally, read back the exact remote SHA, and wait for the required workflows.
+12. Release: add the CHANGELOG section for `go run ./tools/releaseline -mode next -head develop`,
+    push it, wait for green Dev and Full Product Build on that commit, then tag and publish
+    the release as described in `maintenance/RELEASING.md`. The scheduled automation does
+    this without a manual step.
 
 When merging upstream Dev changes, omit jobs that select a commercial edition or fetch the private PRO module to publish separate images. Keep server and runner builds on the committed Go workspace, as specified in [ADR 0010](ADR-0010-Single-Product). The EX Full Product Build workflow smoke-tests both images.
 

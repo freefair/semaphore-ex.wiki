@@ -35,8 +35,11 @@ compiles through embedding, but fails both the inventory check and the behavior 
 
 The application repository provides:
 
-- `tools/upstream-sync/preflight.sh`: exact product ref capture, optional fetch,
-  upstream seam and migration diffs, explicit incoming migration decisions, and
+- `tools/releaseline`: the newest final upstream release tag and whether `develop`
+  contains it (`-mode latest`), the upstream release a branch is based on (`-mode base`),
+  and the next EX release tag (`-mode next`).
+- `tools/upstream-sync/preflight.sh`: exact product ref capture against the newest final
+  upstream release tag (or `--upstream-ref`), optional fetch, upstream seam and migration diffs, explicit incoming migration decisions, and
   isolated merge conflict previews. Staged and unstaged inputs have retained binary patches and fingerprints; untracked source must be staged first. It does not change branch tips or worktrees.
 - `tools/upstream-sync/verify.sh`: ordered local verification with retained logs,
   exit codes, timings, source fingerprints, an immutable baseline SHA, and checksum manifests. Build failures

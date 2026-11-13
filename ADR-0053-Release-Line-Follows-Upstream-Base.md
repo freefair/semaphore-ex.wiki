@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted; the way the base line is determined is superseded by [ADR 0060](ADR-0060-Release-Based-Upstream-Sync).
 
 ## Context
 
