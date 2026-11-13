@@ -208,6 +208,7 @@
 - [Upstream backup format 2 compatibility decision](ADR-0052-Upstream-Backup-Format-2-Compatibility)
 - [Release line follows upstream base decision](ADR-0053-Release-Line-Follows-Upstream-Base)
 - [Release-based upstream sync decision](ADR-0060-Release-Based-Upstream-Sync)
+- [Usable UX over minimal UI change decision](ADR-0061-Usable-UX-Over-Minimal-UI-Change)
 - [Template Search](Template-Search)
 - [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle)
 - [Upstream Maintenance Tooling](Upstream-Maintenance-Tooling)
