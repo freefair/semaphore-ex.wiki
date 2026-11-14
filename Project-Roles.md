@@ -13,19 +13,84 @@ The unwired upstream compatibility implementation retains shared interfaces and 
 
 ## Permission Contract
 
-The backend owns the assignable permission catalog.
-Each catalog entry has a stable ID, English description, project scope, numeric permission bit, and a typed list of capability prerequisites.
+The backend owns the assignable permission catalog (`GET /api/project/{project_id}/roles/permissions`, and `GET /api/roles/project-permissions` for the project part of global roles).
+Each entry has a stable ID, an English description, a resource `group` and an `action`; both are empty strings for permissions that do not belong to a resource type.
 The UI reads this catalog instead of maintaining a second checkbox model.
 
-| Stable ID | Permission bit | Meaning |
-|---|---:|---|
-| `project.tasks.run` | `1` | Run project tasks |
-| `project.settings.update` | `2` | Update project settings |
-| `project.resources.manage` | `4` | Create, update, and delete project resources |
-| `project.members.manage` | `8` | Manage project members and custom roles |
-| `project.resources.view` | `16` | View project resources |
-| `project.read` | `1048576` | Read project-wide resource collections |
-| `workflow.approve` | `2097152` | Be eligible for workflow approval, subject to approval policies |
+Project resources are granted per resource type and action. This was decided for the UX overhaul under [ADR 0061](ADR-0061-Usable-UX-Over-Minimal-UI-Change), choosing the safest model over the simplest:
+
+| Stable ID | Group | Action | Meaning |
+|---|---|---|---|
+| `project.templates.view` | `templates` | `view` | View templates |
+| `project.templates.create` | `templates` | `create` | Create templates |
+| `project.templates.update` | `templates` | `update` | Update templates |
+| `project.templates.delete` | `templates` | `delete` | Delete templates |
+| `project.inventories.view` | `inventories` | `view` | View inventories |
+| `project.inventories.create` | `inventories` | `create` | Create inventories |
+| `project.inventories.update` | `inventories` | `update` | Update inventories |
+| `project.inventories.delete` | `inventories` | `delete` | Delete inventories |
+| `project.repositories.view` | `repositories` | `view` | View repositories |
+| `project.repositories.create` | `repositories` | `create` | Create repositories |
+| `project.repositories.update` | `repositories` | `update` | Update repositories |
+| `project.repositories.delete` | `repositories` | `delete` | Delete repositories |
+| `project.access_keys.view` | `access_keys` | `view` | View access key metadata |
+| `project.access_keys.create` | `access_keys` | `create` | Create access keys |
+| `project.access_keys.update` | `access_keys` | `update` | Update access keys |
+| `project.access_keys.delete` | `access_keys` | `delete` | Delete access keys |
+| `project.access_keys.use` | `access_keys` | `use` | Use access keys in task configuration and execution |
+| `project.environments.view` | `environments` | `view` | View variable groups |
+| `project.environments.create` | `environments` | `create` | Create variable groups |
+| `project.environments.update` | `environments` | `update` | Update variable groups |
+| `project.environments.delete` | `environments` | `delete` | Delete variable groups |
+| `project.schedules.view` | `schedules` | `view` | View schedules |
+| `project.schedules.create` | `schedules` | `create` | Create schedules |
+| `project.schedules.update` | `schedules` | `update` | Update schedules |
+| `project.schedules.delete` | `schedules` | `delete` | Delete schedules |
+| `project.integrations.view` | `integrations` | `view` | View integrations |
+| `project.integrations.create` | `integrations` | `create` | Create integrations |
+| `project.integrations.update` | `integrations` | `update` | Update integrations |
+| `project.integrations.delete` | `integrations` | `delete` | Delete integrations |
+| `project.views.view` | `views` | `view` | View template views |
+| `project.views.create` | `views` | `create` | Create template views |
+| `project.views.update` | `views` | `update` | Update template views |
+| `project.views.delete` | `views` | `delete` | Delete template views |
+
+`project.access_keys.use` is separate from managing keys: it lets a role select keys in task configuration and execution without seeing or changing them.
+
+The remaining project and workflow permissions:
+
+| Stable ID | Group | Action | Meaning |
+|---|---|---|---|
+| `project.tasks.run` | `` | `` | Run project tasks |
+| `project.read` | `` | `` | Read project |
+| `workflow.approve` | `` | `` | Approve workflows |
+| `project.settings.update` | `` | `` | Update project settings |
+| `project.members.manage` | `` | `` | Manage project members and roles |
+| `workflow.view` | `` | `` | View workflows and workflow runs |
+| `workflow.edit` | `` | `` | Create and edit workflows |
+| `workflow.start` | `` | `` | Start workflows |
+| `workflow.stop` | `` | `` | Stop workflow runs |
+| `workflow.administer` | `` | `` | Administer workflows |
+| `project.credentials.granted.list` | `` | `` | List safe metadata for granted global credentials |
+| `project.credentials.granted.consume` | `` | `` | Use granted global credentials at runtime |
+| `project.deployment_windows.override` | `` | `` | Override a blocked deployment window with an emergency reference |
+| `project.policy_guardrails.manage` | `` | `` | Manage project policy guardrails |
+| `project.policy_guardrails.rollback` | `` | `` | Rollback project policy guardrails with a break-glass reason |
+| `project.task_groups.read` | `` | `` | List task concurrency groups available to this project |
+| `project.task_groups.create` | `` | `` | Create project-owned task concurrency groups |
+| `project.task_groups.update` | `` | `` | Update project-owned task concurrency groups |
+| `project.task_groups.delete` | `` | `` | Delete project-owned task concurrency groups |
+| `project.task_groups.share` | `` | `` | Grant other projects access to task concurrency groups |
+
+The coarse IDs `project.resources.view` and `project.resources.manage` are retired. Role writes that name them are refused with `400`.
+
+### Masks and permission ID lists
+
+Permissions are stored as a bit mask that now uses bits up to 2^54.
+Browsers parse JSON numbers as doubles, which drop the low bits of such masks, and their bitwise operators work on 32 bits.
+Every response that carries a project mask therefore also carries `permission_ids` in catalog order: the current user's role (`GET /api/project/{project_id}/role`), project members, and project and global roles.
+Role create and update accept `permission_ids`; when present they are authoritative, unknown or retired IDs and a contradicting `permissions` mask return `400` naming the cause.
+Numeric masks stay for existing clients. A legacy mask that still carries a coarse bit is expanded to the complete fine-grained set wherever it enters (role writes and reads, restore, import, resolution); upstream checks of the coarse bit mean the complete historic set.
 
 The `project_roles` capability gates every custom-role read and mutation.
 The clean-room Enhanced implementation exposes read and write access as active.
@@ -33,18 +98,21 @@ The unwired upstream compatibility provider returns `unavailable`, and its role 
 
 ## Built-in Compatibility
 
-Built-in roles remain deterministic and are not converted into custom-role rows.
-The complete masks include workflow, credential, policy, task-group, project-read, and workflow-approval permissions.
+Built-in roles remain deterministic and are not converted into custom-role rows. They carry the fine-grained resource permissions:
+
+| Built-in role | Resource permissions | All permissions |
+|---|---|---:|
+| Owner | every view, create, update and delete, and using keys | 53 |
+| Manager | as Owner | 51 |
+| Task Runner | every view | 17 |
+| Guest | every view | 11 |
+
+Read `permission_ids` of `GET /api/project/{project_id}/roles/all` for the exact lists; numeric masks are not a stable reference.
 Workflow policies and explicit template denies still restrict access.
-
-| Built-in role | Effective permission bits |
-|---|---:|
-| Owner | `4194303` |
-| Manager | `4194293` |
-| Task Runner | `3182001` |
-| Guest | `3178544` |
-
 Clients continue sending the built-in slugs `owner`, `manager`, `task_runner`, and `guest` when assigning those roles.
+
+Migration `v2.20.18-ex1.3` maps every stored custom role to the equivalent fine-grained set and restores the original masks on rollback.
+It grants view permissions exactly where an old route allowed the read, so no assignment gains or loses access.
 
 ## Persistence and Concurrency
 
@@ -137,11 +205,9 @@ The current-member role response additionally exposes `role_name` for one role w
 
 ## Enforcement and Audit
 
-Repository access is the first complete resource path using the new view permission.
-`GET /api/project/{project_id}/repositories` requires both `project.read` and `project.resources.view`, including direct API calls.
-Without project-wide read, template and workflow lists expose only objects the member may read through an explicit grant, still constrained by template denies and workflow policies.
-Repository mutations continue requiring `project.resources.manage`, so a resource-viewer role can list repositories but receives `403` when attempting to create, update, or delete one.
-A role without the view bit receives `403` for the list route as well.
+Every guarded project route requires its specific permission; a router walk in the tests fails when a guarded route has no entry in the permission matrix.
+Reads keep the boundaries they had before the split: GET and HEAD below a project need `project.read`, template, workflow and view lists follow membership and template grants, and environments, keys, schedules, integrations, repositories and inventory hosts additionally need their view permission.
+Template-scoped routes merge only that template's view, run, update and delete permissions into the request, so a template grant never reaches another resource type.
 
 Membership mutation checks the resulting effective permissions inside the same serialized SQL boundary.
 Removing, deleting, or demoting the final member with `project.members.manage` returns `LAST_PROJECT_ADMINISTRATOR`, including when a system administrator makes the request.
@@ -153,13 +219,11 @@ The existing event log remains active for project membership mutations.
 
 ## User Interface
 
-The implementation reuses the existing Roles and Team pages.
-The Roles page reads the permission catalog, uses immutable IDs for edit and delete actions, sends revisions, and shows a permission-denied state for direct navigation without member-management access.
-The Team page selects multiple built-in or custom roles as chips and displays their combined project permissions. Rapid edits are queued with revision protection.
-The Roles tab and repository navigation are hidden when the corresponding backend permission is absent.
-
-No new navigation hierarchy, settings page, or alternate role editor is introduced.
-This keeps the shared UI close to upstream while making backend enforcement authoritative.
+- Roles are edited in a matrix of resource types (rows) and actions (columns), with the remaining project and workflow permissions below it, for project roles and for the project part of global roles. The form sends `permission_ids` only.
+- The Roles tab lists custom roles and, read-only, the built-in roles. Generated role IDs are not shown.
+- The Team page shows each member's permissions grouped by resource, says that roles combine, and reports a role change in the member's row. "Show effective permissions" lists every effective permission with the role that grants it, including roles from directory group mappings (`GET /api/project/{project_id}/users/{user_id}/effective-permissions`).
+- Navigation shows each page to the people the server lets read it; list pages offer create, edit and delete according to the permission of their own resource type.
+- A permission has one name everywhere: "Task Templates: View" in the matrix, the summaries and the effective view.
 
 Global delegation and per-template inherit, allow, and deny evaluation are documented separately in [Global and Template Roles](Global-Template-Roles).
 

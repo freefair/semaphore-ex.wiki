@@ -44,19 +44,38 @@ stops new directory login without deleting linked-account history.
 
 ## Verify before activation
 
-Use the panel's **Test** action before activation. It reports safe, redacted
-connection, search, and bind diagnostics. If LDAP is unavailable, Semaphore retains
-the designated local administrator recovery path. Keep that local recovery path
-tested before enabling or changing the provider.
+Administration > Authentication guides the setup in five numbered steps: connection,
+people, groups, test, and turning sign-in on. Active Directory and OpenLDAP presets
+fill in the usual attributes.
+
+Save the settings, then run **Test sign-in** with a directory account and the
+password of a local administrator. The test reports each stage (connection and
+service account, finding the person, checking the password, local recovery login)
+and, on failure, the stage that failed with a redacted reason that is also logged.
+Continuation references are ignored when exactly one person matches; referrals are
+never followed. If LDAP is unavailable, Semaphore retains the designated local
+administrator recovery path.
+
+Turning sign-in on needs a successful test from the last 15 minutes and at least
+one enabled group mapping. Directory sign-in only admits people who match an
+enabled mapping; everybody else is refused with a message that names the missing
+group access. People who lose every mapping lose their managed roles, sessions and
+API tokens at the next reconciliation, including people removed from the directory.
 
 <a id="group-to-role-mapping"></a>
 
 ## Group-to-role mapping
 
-Enhanced administrators can map an LDAP group to an explicit global or project role.
-Configure the group search base, static user and group filters, immutable group
-identity attribute, membership attribute, and maximum nested depth before adding a
-mapping.
+Enhanced administrators can map an LDAP group to an explicit global or project role
+under Administration > Group mappings. Pick the group by searching the directory by
+name; the mapping stores the immutable group ID and shows the name. A project mapping
+can target built-in or custom project roles; a global mapping targets a stored global
+role. Configure the group search base, static user and group filters, immutable group
+identity attribute, group name attribute, membership attribute, and maximum nested
+depth before adding a mapping.
+
+Applying mappings skips directory people who have no account here yet and reports
+them, instead of blocking the whole apply.
 
 Use **Preview** to inspect additions, removals, unresolved users or groups,
 collisions, and protected-administrator blockers without changing access. Semaphore

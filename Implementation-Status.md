@@ -6,6 +6,18 @@ Runner authentication and heartbeat compatibility follow [ADR 0058](ADR-0058-Run
 
 ## Delivery history
 
+- [x] UX overhaul — usable administration, authentication and permissions
+  - [x] Administration area with its own sections; settings moved out of System information
+  - [x] LDAP setup in five numbered steps with presets, per-stage diagnostics and directory group search
+  - [x] Directory sign-in only through an enabled group mapping; lost mappings revoke roles, sessions and API tokens
+  - [x] Project permissions per resource type and action, with a migration that keeps every role's access
+  - [x] Permission ID lists in the API for browsers; role matrix, grouped summaries and effective permissions in the UI
+  - [x] User deactivation, password changes that end sessions, truthful test alerts, safe schedule defaults
+  - [x] Task summary names why a task failed before any host ran; activity filter by person
+  - [x] WCAG 2.2 AA on the overhauled pages (axe-core scan without violations, light theme)
+  - [x] Seven-task usability rerun with first-time participants
+  - See [Project roles](Project-Roles), [LDAP](LDAP), [Administration](Administration), [ADR 0061](ADR-0061-Usable-UX-Over-Minimal-UI-Change), and [ADR 0062](ADR-0062-Fork-Owned-Frontend).
+
 - [x] Maintenance — Workflow grants and read permissions
   - [x] Preserve EX permission bits, immutable role identities, template denies and workflow policies
   - [x] Add workflow-scoped grants, project read and explicit workflow approval eligibility
