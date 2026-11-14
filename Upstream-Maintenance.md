@@ -39,8 +39,8 @@ When upstream introduces a new function in the replaceable `pro` seam, implement
   Redis and in-memory state coordinate work but do not replace conditional database writes.
 - Secret values remain write-only or execution-local.
   APIs, logs, task summaries, audit records, notifications, artifacts, and diagnostics expose references or fingerprints, never resolved plaintext.
-- Shared upstream UI remains structurally close to upstream.
-  Feature-specific rendering and orchestration belong in focused components behind narrow integration hooks.
+- The frontend is fork-owned ([ADR 0062](ADR-0062-Fork-Owned-Frontend)).
+  Views are reworked where usable UX needs it ([ADR 0061](ADR-0061-Usable-UX-Over-Minimal-UI-Change)); upstream frontend changes are ported, not merged textually.
 - Unselected capabilities remain absent even though the product has no editions.
   This includes Terraform state, SOPS, the separate P07 OIDC edition gate, and unimplemented external cloud secret providers.
 
@@ -255,8 +255,7 @@ Task-summary persistence lives in the selected Enhanced SQL module and its facto
 The selected UI uses `EnhancedTaskSummary.vue`; the upstream `AnsibleStageView.vue` remains unwired compatibility source.
 Fork-only root declarations use focused same-package `_ex.go` files when moving modules would change public type identity or introduce dependency cycles.
 Keep existing authorization, SQL transaction, admission, fencing, and redaction calls at their authoritative integration points.
-Vue option additions live under `web/src/lib/enhanced`, while new rendering uses focused components and fork messages live under `web/src/lang/enhanced`.
-Shared hosts explicitly select these additions.
+The frontend under `web/` is fork-owned ([ADR 0062](ADR-0062-Fork-Owned-Frontend)). Views and components are reworked wherever usable UX needs it ([ADR 0061](ADR-0061-Usable-UX-Over-Minimal-UI-Change)); fork messages live under `web/src/lang/enhanced`.
 Fork build tasks live in `Taskfile.ex.yml`, included with their original task names.
 
 ### Dredd Fixtures
@@ -340,8 +339,8 @@ Upstream's generic `generate_ssh_key` create/update flag is not a second product
 Review automatically merged access-key model, SQL, encryption, and UI changes together; retain the focused generated-key controls instead of duplicating them in shared hosts.
 See [ADR 0019](ADR-0019-SSH-Key-Contracts).
 
-Preserve new upstream fields, loading states, and permission handling in shared host views.
-Insert selected behavior through existing focused components and narrow props/events.
+Upstream frontend changes are requirements, not text to splice ([ADR 0062](ADR-0062-Fork-Owned-Frontend)).
+Build new upstream fields, loading states, and permission handling into the fork's views; resolve a `web/` conflict with the fork's version that carries the upstream behavior.
 For the workflow editor, upstream navigation and responsive/collapsible behavior must coexist with version, parameter, RBAC, and validation controls.
 For task details, keep upstream schedule/integration origin rendering while runner-attempt orchestration stays in `TaskRunnerDetails`.
 
@@ -398,7 +397,12 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
    commits marked `>` deliberately.
 7. Resolve each conflict against the relevant slice specs and current upstream
    behavior. Keep permissions, configured enablement, credentials, and durable
-   lifecycle transitions authoritative.
+   lifecycle transitions authoritative. Before committing the merge, work through
+   every line of the preflight's `root/upstream-web-commits.txt` (`>` commits,
+   `=` hints to confirm, `M` upstream merge resolutions), decide each as ported,
+   adapted, present or rejected, record one line per entry in the merge commit
+   message, and verify adapted areas task-based in the browser
+   ([ADR 0062](ADR-0062-Fork-Owned-Frontend)).
 8. Preserve the separation of upstream and EX registries, SQL directories and
    history tables. Keep upstream identities canonical, declare each EX upstream
    anchor, and update the format-2 ownership ledger. Verify the interleaved plan
@@ -418,9 +422,10 @@ read-only. See [ADR 0039](ADR-0039-Autonomous-Upstream-Sync).
 When merging upstream Dev changes, omit jobs that select a commercial edition or fetch the private PRO module to publish separate images. Keep server and runner builds on the committed Go workspace, as specified in [ADR 0010](ADR-0010-Single-Product). The EX Full Product Build workflow smoke-tests both images.
 
 The merge preview never chooses a semantic resolution. Avoid blanket side selection,
-automatic placeholder approval, and unrelated refactoring. Implement future feature
-behavior in the existing Enhanced module and focused UI components; shared hosts
-receive only the smallest necessary integration.
+automatic placeholder approval, and unrelated refactoring. Implement future backend
+behavior in the existing Enhanced module; shared backend files receive only the
+smallest necessary integration. The frontend is fork-owned
+([ADR 0062](ADR-0062-Fork-Owned-Frontend)).
 
 See [maintenance tooling](Upstream-Maintenance-Tooling) and the application
 repository's `maintenance/README.md` for executable checks and inventory updates.
@@ -457,8 +462,8 @@ The primary agent integrates the evidence and runs the non-security release gate
 Use focused components in `web/src/components/enhanced` for fork-only rendering and
 explicit option/state spreads in `web/src/lib/enhanced`. Preserve update ordering,
 keyboard focus, disabled controls and the host's network/lifecycle responsibilities.
-Keep upstream controls visible in their original host, using slots for surrounding
-fork content. A complete fork-owned transaction can live in a same-package helper
+Place a control where its users look for it, even when that moves it out of its
+upstream host ([ADR 0061](ADR-0061-Usable-UX-Over-Minimal-UI-Change)). A complete fork-owned transaction can live in a same-package helper
 when its locks, error handling and caller order remain intact.
 
 The root API and embedded Swagger surface each retain their own public entry and

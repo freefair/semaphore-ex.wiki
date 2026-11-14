@@ -36,5 +36,5 @@ Fixing individual findings inside the existing surfaces addresses symptoms only;
 ## Consequences
 
 Enhanced features may be moved out of System Information and other unrelated surfaces into places of their own; such moves are product changes, not upstream syncs.
-Shared navigation files receive the entries needed for those places, which adds small, recurring merge points with upstream.
+The frontend is fork-owned and upstream frontend changes are ported rather than merged textually; see [ADR 0062](ADR-0062-Fork-Owned-Frontend).
 UI slices are accepted only after task-based browser verification, in addition to unit tests.
