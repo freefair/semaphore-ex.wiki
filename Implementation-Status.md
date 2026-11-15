@@ -330,7 +330,7 @@ Use [Product capabilities](Product-Capabilities), [Product builds](Product-Build
 - [x] 058 — Opsgenie delivery
 - [x] 059 — ServiceNow delivery
 - [x] 060 — Global credential grants
-- [x] 061 — Credential resolution and audit. Variable Groups pass granted global credentials to every task as extra or environment variables; schedules and integrations consume them through a fenced credential principal. Global Infisical connections supply values within administrator scopes and PAM routes for selected projects. See [ADR-0063](ADR-0063-Global-Secrets-For-Tasks). Reading from a licensed Infisical instance is verified against a protocol fake, not a live instance.
+- [x] 061 — Credential resolution and audit. Variable Groups pass granted global credentials to every task as extra or environment variables; schedules and integrations consume them through a fenced credential principal. Global Infisical connections supply values within administrator scopes and PAM routes for selected projects. Connections are tested and browsed by name; global connections are Infisical, Vault or OpenBao; project Infisical storages supply Key Store values. See [ADR-0063](ADR-0063-Global-Secrets-For-Tasks) and [ADR-0064](ADR-0064-Browse-Secret-Stores). DVLS, AWS Secrets Manager and Azure Key Vault storages are not browsable. Reading from a licensed Infisical instance is verified against a protocol fake, not a live instance.
 - [x] 062 — Server-generated SSH keys
 - [x] 063 — Template search
 - [x] 064 — Per-schedule timezones

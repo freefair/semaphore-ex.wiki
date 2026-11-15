@@ -212,6 +212,7 @@
 - [Usable UX over minimal UI change decision](ADR-0061-Usable-UX-Over-Minimal-UI-Change)
 - [Fork-owned frontend decision](ADR-0062-Fork-Owned-Frontend)
 - [Global secrets for tasks decision](ADR-0063-Global-Secrets-For-Tasks)
+- [Browse secret stores decision](ADR-0064-Browse-Secret-Stores)
 - [Template Search](Template-Search)
 - [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle)
 - [Upstream Maintenance Tooling](Upstream-Maintenance-Tooling)

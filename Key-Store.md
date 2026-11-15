@@ -187,7 +187,8 @@ and SSH and Login With Password keys must be wrapped in a small JSON document.
 
 Keys can hold a value-free reference to one field in an external HashiCorp Vault KV v2
 secret. Semaphore resolves that field only while preparing a task; it does not import
-the value into the Key Store.
+the value into the Key Store. The key form picks the mount, secret and field from the storage
+by name; **Enter by hand** remains for tokens that may read but not list.
 
 [Read more...](Secrets-Hashicorp-Vault)
 
@@ -205,8 +206,10 @@ import the value into the Key Store.
 
 ### Infisical PAM
 
-An Infisical PAM storage routes the SSH connections of tasks to selected hosts through the Infisical gateway,
-which injects the account credential. It holds no key values and cannot be referenced by keys.
+An Infisical storage routes the SSH connections of tasks to selected hosts through the Infisical gateway,
+which injects the account credential, and supplies key values: a key with the storage as its source picks
+an Infisical project, environment, folder and secret by name and reads the current or a pinned version
+whenever the key is used. Such keys are read-only.
 
 [Read more...](Infisical-PAM)
 

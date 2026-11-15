@@ -3,6 +3,7 @@
 Semaphore EX can route the SSH connections of a task through [Infisical PAM](https://infisical.com/docs/documentation/platform/pam/overview).
 The Infisical gateway authenticates to the target with the PAM account's credential, so neither Semaphore nor the runner holds the target password, key or certificate.
 The integration is optional: projects without an Infisical storage, or with a storage that routes no hosts, behave exactly as before.
+The same storage can also supply [Key Store](Key-Store#infisical-pam) values from Infisical secrets, picked by name.
 
 ## What it covers
 
