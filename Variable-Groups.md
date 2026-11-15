@@ -90,6 +90,23 @@ resource "hcloud_server" "webserver" {
 }
 ```
 
+## Global credentials
+
+A Variable Group can pass [global credentials](Global-Credential-Grants) to its tasks. A global credential is configured once for the server, by an administrator, and granted to projects; its value can be stored in Semaphore or read from Vault, OpenBao or [Infisical](Global-Secret-Storages) when the task starts.
+
+1. Open the Variable Group and the **Secrets** tab.
+2. Under **Global credentials**, add a row: the name, the target and the credential.
+   - **Environment variable:** the task's process receives `NAME=value`, for example `TF_VAR_license_key` for Terraform. Letters, digits and `_`, not starting with a digit.
+   - **Extra variable:** Ansible receives the value in the encrypted secret extra variables, Terraform and OpenTofu as `TF_VAR_<name>`, other applications as an environment variable of that name. Lowercase letters, digits and `_`, starting with a letter.
+3. Save the Variable Group.
+
+The list offers the credentials granted to the project for both reference and consume. Adding or changing a row needs the project permissions to list and consume granted credentials; without them the rows are shown read-only.
+The Variable Group stores only the reference. The value is resolved for every task at dispatch, after the grant and the starting user's permissions are checked again, and redacted in the task log. A global credential never becomes a command-line argument.
+
+A task is blocked, with the name in the log, when a reference has the same name as a secret of its Variable Groups, a workflow input or a survey answer, and when its credential no longer exists. Names may not differ only by case. A later Variable Group of a template replaces an earlier reference of the same name.
+Schedules and integrations have no starting user. The user who last created or changed a schedule or integration answers for it: its tasks receive the value only when that user is active, may run the template and consume granted credentials, and the credential's grant allows *schedules and integrations*. That responsibility covers the schedule or integration exactly as the user saved it; a later change by someone else or a failed change ends it, and the tasks are blocked until someone allowed to consume the credential saves the schedule or integration again. Two people changing the same schedule or integration at the same moment: the second receives *409 Conflict* and saves again.
+References are not part of project backups.
+
 ## Runtime secret references
 
 For a secret backed by Vault/OpenBao, configure a provider in **Key Store → Storages** first.

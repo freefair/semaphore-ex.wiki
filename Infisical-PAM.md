@@ -23,6 +23,8 @@ Infisical PAM is a licensed Infisical feature and needs an Infisical gateway tha
 
 ## Configure the storage
 
+To configure Infisical once for several projects, use a [global secret storage](Global-Secret-Storages) instead: its routes apply to the projects selected there, together with each project's own storages.
+
 1. Open **Key Store → Storages** and create a storage of type **Infisical PAM**.
 2. Set the Infisical URL (HTTPS, for example `https://app.infisical.com`) and, for a private CA, the CA certificate.
 3. Enter the machine identity client ID and choose the client secret source: **Store in DB**, **From ENV** or **From File**, as for other storages.

@@ -51,6 +51,7 @@ The operations are:
 |---|---|
 | `reference` (`1`) | The project may list and select value-free metadata. |
 | `consume` (`2`) | The runtime resolver may consume the credential immediately before an authorized task dispatch. |
+| schedules and integrations (`4`) | Tasks without a starting user, such as schedules and integrations, may consume the credential. Requires `consume`. |
 
 A project selection is effective only when the credential is enabled, the grant is active, the `reference` operation is present, and the expiry is strictly later than the server's current UTC time.
 Revocation and disable are reversible.
@@ -60,6 +61,7 @@ Credential deletion requires the credential to be disabled and every grant to be
 ## Execution-Time Resolution
 
 Workflow secret parameters can allow either a project access key or a global credential reference.
+[Variable Groups](Variable-Groups#global-credentials) can reference a granted credential as an extra variable or an environment variable for every task of a template; adding such a reference requires the list and consume permissions and a grant with both operations.
 A global selection is persisted on the task as a private map from parameter name to credential ID; the task row, workflow snapshot, task API, and runner-visible task DTO never contain the value.
 
 The resolver performs the following steps immediately before local execution or authenticated runner dispatch:
@@ -71,8 +73,8 @@ The resolver performs the following steps immediately before local execution or 
 5. Repeat the authorization and version checks so a concurrent revoke, disable, expiry, or rotation wins before dispatch.
 6. Persist a value-free audit record before injecting through the task-only secret channel.
 
-An actorless scheduled or integration task cannot consume a global credential.
-It is recorded with `actor_id: 0`, outcome `denied`, and reason `actor_required`, then becomes `blocked` without dispatch.
+A scheduled or integration task has no starting user. The user who last created, changed or activated the schedule, or created or changed the integration, answers for it: the resolver checks that user's template-run and consume permissions as for a starting user, and the grant must carry the schedules-and-integrations operation in addition. The usage record names that user.
+A trigger without such a user, or a grant without the operation, is recorded with outcome `denied` and reason `actor_required`; the task becomes `blocked` without dispatch.
 Other authorization, provider, audit, or injection failures also block the task with a stable remediation message that contains no provider response or credential coordinates.
 
 ## Global Vault and OpenBao Providers
@@ -102,6 +104,12 @@ The provider ID is normalized to one deterministic process environment variable:
 Token authentication supplies the token, AppRole supplies the Secret ID, and Kubernetes authentication supplies the service-account JWT through that variable.
 Invalid provider IDs, environment-name collisions, unsafe addresses or auth mounts, missing bootstrap material, and provider failures all fail closed.
 Only loopback providers may use plain HTTP; non-loopback providers require HTTPS.
+
+## Global Infisical Connections
+
+External global credentials can also reference a secret in a [global Infisical connection](Global-Secret-Storages) that administrators manage in the UI.
+The connection reads only inside the secret scopes an administrator set for it.
+The reference uses provider `infisical`, the connection's provider ID `storage-<id>`, the Infisical project ID as `mount`, the environment slug as `environment`, the folder relative to the root as `path` (empty for the root), the secret name as `field` and an optional `version` (`0` reads the current version).
 
 ## Permission Boundaries
 
