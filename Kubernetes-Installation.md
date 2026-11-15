@@ -11,7 +11,7 @@ There is therefore no EX chart repository or supported `helm install` command to
 | Server | `ghcr.io/freefair/semaphore-ex` |
 | Remote runner | `ghcr.io/freefair/semaphore-ex-runner` |
 
-Pin the chosen EX release tag, for example `v2.20.24-ex.2.1.8`, instead of relying on a changing `latest` tag.
+Pin the chosen EX release tag, for example `v2.20.24-ex.2.1.10`, instead of relying on a changing `latest` tag.
 Use [Semaphore EX releases](https://github.com/freefair/semaphore-ex/releases) to select a release.
 The server and runner are separate workloads with different startup configuration.
 
