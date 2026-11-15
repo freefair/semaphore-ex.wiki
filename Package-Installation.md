@@ -8,23 +8,23 @@ Plan a backed-up migration before replacing an existing installation.
 ## Verify the package
 
 Choose a release and architecture, download its matching checksum file and signature, and follow [signature verification](Binary-Installation#download-and-verify) before installing.
-These examples use the published EX release `v2.20.24-ex.2.1.10`.
+These examples use the published EX release `v2.20.24-ex.2.1.11`.
 Replace `amd64` with `arm64` for an ARM64 host.
 
 ### Debian / Ubuntu (x64)
 
 ```bash
-curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.24-ex.2.1.10/semaphore-ex_2.20.24-ex.2.1.10_linux_amd64.deb
+curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.24-ex.2.1.11/semaphore-ex_2.20.24-ex.2.1.11_linux_amd64.deb
 # Verify the downloaded package against the signed checksum file first.
-sudo apt install ./semaphore-ex_2.20.24-ex.2.1.10_linux_amd64.deb
+sudo apt install ./semaphore-ex_2.20.24-ex.2.1.11_linux_amd64.deb
 ```
 
 ### RHEL / Rocky Linux / AlmaLinux / Fedora (x64)
 
 ```bash
-curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.24-ex.2.1.10/semaphore-ex_2.20.24-ex.2.1.10_linux_amd64.rpm
+curl -fLO https://github.com/freefair/semaphore-ex/releases/download/v2.20.24-ex.2.1.11/semaphore-ex_2.20.24-ex.2.1.11_linux_amd64.rpm
 # Verify the downloaded package against the signed checksum file first.
-sudo dnf install ./semaphore-ex_2.20.24-ex.2.1.10_linux_amd64.rpm
+sudo dnf install ./semaphore-ex_2.20.24-ex.2.1.11_linux_amd64.rpm
 ```
 
 <a id="debian--ubuntu-arm64"></a>

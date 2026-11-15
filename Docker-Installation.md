@@ -2,7 +2,7 @@
 
 Use `ghcr.io/freefair/semaphore-ex` for the server and `ghcr.io/freefair/semaphore-ex-runner` for remote runners.
 Pin both to an EX release tag for controlled upgrades; `latest` follows the current final EX image.
-The example below pins the published `v2.20.24-ex.2.1.10` release and uses SQLite for a single-node installation.
+The example below pins the published `v2.20.24-ex.2.1.11` release and uses SQLite for a single-node installation.
 
 ## Compose setup
 
@@ -15,7 +15,7 @@ Create `compose.yaml`:
 ```yaml
 services:
   semaphore:
-    image: ghcr.io/freefair/semaphore-ex:v2.20.24-ex.2.1.10
+    image: ghcr.io/freefair/semaphore-ex:v2.20.24-ex.2.1.11
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"

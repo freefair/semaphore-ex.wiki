@@ -34,7 +34,7 @@ Keep configuration and data outside the extracted release directory.
 
 ## Containers
 
-Pin the server and runner images to the selected EX release tag, such as `v2.20.24-ex.2.1.10`.
+Pin the server and runner images to the selected EX release tag, such as `v2.20.24-ex.2.1.11`.
 For an existing Compose deployment:
 
 ```bash

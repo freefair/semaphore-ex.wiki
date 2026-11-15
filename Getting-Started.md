@@ -24,7 +24,7 @@ Create `compose.yaml`:
 ```yaml
 services:
   semaphore:
-    image: ghcr.io/freefair/semaphore-ex:v2.20.24-ex.2.1.10
+    image: ghcr.io/freefair/semaphore-ex:v2.20.24-ex.2.1.11
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
