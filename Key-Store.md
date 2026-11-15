@@ -207,7 +207,8 @@ import the value into the Key Store.
 ### Infisical PAM
 
 An Infisical storage routes the SSH connections of tasks to selected hosts through the Infisical gateway,
-which injects the account credential, and supplies key values: a key with the storage as its source picks
+which injects the account credential. With **Supply Key Store values** switched on, off by default, it also
+supplies key values: a key with the storage as its source picks
 an Infisical project, environment, folder and secret by name and reads the current or a pinned version
 whenever the key is used. Such keys are read-only.
 

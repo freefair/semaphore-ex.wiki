@@ -25,7 +25,7 @@ Referencing a secret in Infisical, Vault or OpenBao required typing identifiers 
 
 **Credential sources and trust.** A global connection may read its credential from an environment variable or a file of the server, except variables starting with `SEMAPHORE_`, which hold the server's own settings. Creating, editing and testing global connections is limited to administrators, who can already run tasks on the server and read its environment; the prefix rule is defence in depth, not an allow-list. Delegating connection management to non-administrators would require an operator-configured allow-list of credential sources first.
 
-**Project Infisical as value source.** A Key Store key can reference a secret of a project Infisical storage. The reference reuses the runtime secret reference: mount is the project ID, path the environment slug optionally followed by a folder, field the secret name.
+**Project Infisical as value source.** A Key Store key can reference a secret of a project Infisical storage whose **Supply Key Store values** option is on. The option is off by default, so a machine identity set up for SSH routing does not expose its secrets to everyone who may create keys. The reference reuses the runtime secret reference: mount is the project ID, path the environment slug optionally followed by a folder, field the secret name.
 
 ## Alternatives
 
