@@ -56,7 +56,7 @@ The operations are:
 A project selection is effective only when the credential is enabled, the grant is active, the `reference` operation is present, and the expiry is strictly later than the server's current UTC time.
 Revocation and disable are reversible.
 Grant deletion requires the grant to be revoked first.
-Credential deletion requires the credential to be disabled and every grant to be deleted.
+Credential deletion is one confirmed step: the dialog lists the credential's grants and the Variable Group references the deletion leaves broken, and requires the credential's name (`confirm_name` in `DELETE /api/global-credentials/{id}`). Grants and credential are deleted in one transaction. The references stay in their Variable Groups, are marked as broken and block a task until a credential or secret is chosen again. The list of projects and Variable Groups (`GET /api/global-credentials/{id}/dependents`) requires both metadata and grant permissions; metadata-only administrators confirm against the impact counts.
 
 ## Execution-Time Resolution
 
@@ -117,7 +117,7 @@ Credential permissions are independent from legacy system and project-resource p
 
 | Permission | Scope | Allows |
 |---|---|---|
-| `global.credentials.metadata.manage` | Global | Detailed metadata reads, display-name changes, enable/disable, and guarded deletion. |
+| `global.credentials.metadata.manage` | Global | Detailed metadata reads, display-name changes, enable/disable, and confirmed deletion together with grants. |
 | `global.credentials.rotate` | Global | Rotation with new write-only material. |
 | `global.credentials.grant` | Global | Grant listing, creation, update, revoke, restore, deletion, and the project selector capped at 200 ID/name entries. |
 | `project.credentials.granted.list` | Project | Listing and selecting safe granted metadata for that project. |

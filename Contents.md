@@ -213,6 +213,8 @@
 - [Fork-owned frontend decision](ADR-0062-Fork-Owned-Frontend)
 - [Global secrets for tasks decision](ADR-0063-Global-Secrets-For-Tasks)
 - [Browse secret stores decision](ADR-0064-Browse-Secret-Stores)
+- [Direct project secret reads decision](ADR-0065-Direct-Project-Secret-Reads)
+- [Upstream dialog frame decision](ADR-0066-Upstream-Dialog-Frame)
 - [Template Search](Template-Search)
 - [TOTP Capability Lifecycle](TOTP-Capability-Lifecycle)
 - [Upstream Maintenance Tooling](Upstream-Maintenance-Tooling)

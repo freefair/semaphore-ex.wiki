@@ -214,6 +214,12 @@ whenever the key is used. Such keys are read-only.
 
 [Read more...](Infisical-PAM)
 
+<a id="global-secret-storages"></a>
+
+### Global secret storages
+
+When a [global secret storage](Global-Secret-Storages#projects-that-read-secrets-directly) grants the project direct reads with **Schedules, integrations and Key Store** allowed, it appears in the storage list of the **Storage** tab as *&lt;name&gt; (global)*. The key then picks a secret of the storage inside the project's scopes and reads it whenever the key is used. Such keys are read-only. Creating one, or changing its source, needs the project permissions to list and consume granted credentials; people who may only view keys see that a key reads a global storage, not where.
+
 <a id="aws-secrets-manager"></a>
 
 ### AWS Secrets Manager
