@@ -4,6 +4,8 @@ The frontend uses the upstream Vue 3, Vuetify 4, Vite and Vitest stack. See [ADR
 
 Runner authentication and heartbeat compatibility follow [ADR 0058](ADR-0058-Runner-Authentication-and-Heartbeat). [Local accounts](Local-Accounts#change-a-local-password) documents password confirmation on both API routes.
 
+Inventory file paths follow [ADR 0067](ADR-0067-Inventory-Path-Validation). Direct project secret reads and confirmed credential deletion follow [ADR 0065](ADR-0065-Direct-Project-Secret-Reads); fork dialogs follow [ADR 0066](ADR-0066-Upstream-Dialog-Frame).
+
 ## Delivery history
 
 - [x] UX overhaul — usable administration, authentication and permissions

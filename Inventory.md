@@ -32,7 +32,7 @@ for freshness, permissions, executor support, and historical-data coverage.
 |---|---|
 | `static` | Inventory in INI format edited in the web UI. |
 | `static-yaml` | Inventory in YAML format edited in the web UI. Use it for plugin inventories such as [NetBox](NetBox-Inventory) or [Consul](Consul-Inventory). |
-| `file` | Path to an inventory file. A relative path points into the repository of the template, an absolute path to a file on the server. Optionally select a separate **Inventory repository** if the file lives in another Git repository. |
+| `file` | Path to an inventory file. The path must be relative and remain inside the selected repository, or the template repository when none is selected. To read a server-local file, create a local repository pointing to its containing directory and select it. |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Not an Ansible inventory: a workspace for [Terraform/OpenTofu](Terraform-Workspaces) and [Terragrunt](Terragrunt) templates. |
 
 Only a `file` inventory keeps an inventory repository association. Changing to
@@ -52,7 +52,7 @@ inside their private bundle.
 2. Click on the Inventory tab and click New Inventory
 3. Name the Inventory and select the correct user credential from the dropdown. Select the correct sudo credential, if needed
 4. Select the Inventory type
-  * If you select file, use the absolute path to the file. If this file is located in your git repo, then use relative path. Ex. `inventory/linux-hosts.yaml`
+  * If you select file, select its repository and enter a relative path, for example `inventory/linux-hosts.yaml`. For `/etc/ansible/hosts`, create a local repository at `/etc/ansible`, select it and enter `hosts`.
   * If you select static or static-yaml, paste in or type your Inventory into the form
 5. Click Create.
 
@@ -75,3 +75,11 @@ If you are not sure which resources are being used in an environment, follow ste
 1. Click on the Inventory tab
 2. Click the trash can icon next to the Inventory
 3. Click Yes if you are sure you want to remove the Inventory
+
+## File-path validation
+
+Create, update and execution reject absolute inventory paths and paths that leave the repository, including Windows and POSIX interpretations of backslashes. Previously stored invalid paths must be corrected before their next run.
+
+When `dirs.repos` is configured, local repositories must lie within that directory. The same check applies to template and inventory repositories before local or container preparation. Leaving it empty retains unrestricted local repository locations. These are lexical path checks, not a filesystem sandbox or a symlink-containment guarantee. Task code and local repository content remain trusted operator inputs.
+
+See [ADR 0067](ADR-0067-Inventory-Path-Validation).

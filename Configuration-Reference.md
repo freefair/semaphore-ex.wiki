@@ -98,7 +98,7 @@ Directories used for repositories, task workspaces, secret files and SSH sockets
 | `secrets_path` | `SEMAPHORE_SECRETS_PATH` | string | `""` | Legacy top-level setting for backwards compatibility. Users should prefer configuring dirs.secrets instead. |
 | `home_dir_mode` | `SEMAPHORE_HOME_DIR_MODE` | string | `template_dir` | Task HOME handling: `project_home` uses the project temp directory; `template_dir` and `user_home` preserve the process HOME. Only `template_dir` additionally sets ANSIBLE_HOME to the per-template `_home/.ansible` directory, separate from the repository checkout. Default: `template_dir`. One of `user_home`, `project_home`, `template_dir`. |
 | `dirs.secrets` | `SEMAPHORE_SECRETS_PATH` | string | `/tmp/semaphore` | Path to directory where secrets are stored (for example Vault token files). Default: `/tmp/semaphore`. Legacy top-level `secrets_path` is still accepted when `dirs.secrets` is unset or left at the default. |
-| `dirs.repos` | `SEMAPHORE_REPOS_DIR` | string | `""` | Parsed compatibility field without a repository-path consumer in the published implementation. Repository checkout paths still use tmp_path through GetProjectTmpDir; setting this field does not relocate them. |
+| `dirs.repos` | `SEMAPHORE_REPOS_DIR` | string | `""` | Allowed root for local template and inventory repositories. An empty value permits any local path. Checked on save and before local/container preparation; each runner uses its own configuration. Does not relocate Git checkouts or provide symlink isolation. |
 | `dirs.ssh_agent_sockets` | `SEMAPHORE_SSH_AGENT_SOCKETS_DIR` | string | `/tmp/semaphore` | Path to directory where SSH agent sockets are stored. Default: /tmp/semaphore |
 
 ## Encryption

@@ -31,4 +31,4 @@ Deleting the Variable Group references together with the credential would let ta
 Direct reads have no per-secret usage ledger; the task log names the reference when a read is refused, never its location.
 A project's grant must allow unattended use before its schedules, integrations and Key Store keys can read from the storage.
 Removing a project's grant, narrowing its scopes or the storage's scopes, or deleting the storage blocks tasks and keys that read from it at their next use.
-Project backups do not export the new references.
+Project backups do not export the new references. Global-source keys restore as empty placeholders that need to be bound again. Editing a storage preserves an existing narrower project scope while it remains inside the storage scopes; narrowing or removing the outer scope does not silently widen the project grant.

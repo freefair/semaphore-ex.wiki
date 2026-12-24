@@ -260,3 +260,5 @@ The separate **Consume granted credentials** permission controls runtime use and
 
 A revoked, expired, or disabled grant disappears from the list immediately.
 Rotation keeps the same credential ID, so projects do not need a copied replacement value.
+
+Project backups keep global-storage keys as empty placeholders with their names and types. They omit the global storage location and source reference. After restoration, an authorized user must bind the key again before a task can use it.

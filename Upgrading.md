@@ -52,3 +52,11 @@ A rolling HA upgrade additionally requires the documented drain/readiness proced
 Check startup logs for successful migrations, sign in, and inspect authenticated `GET /api/info` for version and source identity.
 Confirm runners reconnect, expected features and roles are available, and an appropriate non-destructive task completes in your environment.
 Check external integrations used by that task, including secret providers and notifications.
+
+## Inventory file paths
+
+Inventory file paths must be relative to a repository. Before upgrading from a version that accepted absolute paths, create a local repository pointing to the containing folder, select it in the inventory and use the relative filename. For example, replace `/etc/ansible/hosts` with repository `/etc/ansible` and inventory path `hosts`.
+
+If `dirs.repos` is configured, ensure template and inventory local repositories lie inside it on each server and runner. Validation happens on save and again during local or container preparation. Existing invalid paths fail before task preparation rather than being read. See [Inventory](Inventory#file-path-validation).
+
+Project backups do not transfer global secret-storage key references. Restored keys are empty placeholders and must be bound again by an authorized user.
