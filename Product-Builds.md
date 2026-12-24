@@ -25,7 +25,7 @@ These fields do not select features or authorize operations.
 
 ## Local Build
 
-Use Go 1.26.10 and Node.js 24.19.0 to reproduce the CI build. The root and contract-test Go workspaces require Go 1.26.10 or later. Check the active tools before installing dependencies and building the product.
+Use Go 1.26.12 and Node.js 24.19.0 to reproduce the CI build. The root and contract-test Go workspaces require Go 1.26.10 or later. Check the active tools before installing dependencies and building the product.
 
 ```bash
 go version
